@@ -425,18 +425,38 @@ public class SmartPlannerController : Controller
 
     internal int CalculateHospitalitySlots(SmartPlannerInputViewModel input)
     {
-        int totalScore = input.HistoryScore + input.NatureScore +
-                         input.CultureScore + input.FoodScore + input.NightlifeScore;
+        ArgumentNullException.ThrowIfNull(input);
 
-        int hospitalityScore = input.FoodScore + input.NightlifeScore;
+        // Pocetna prosirena verzija: validacija i odvojeni prolazi kroz ocjene.
+        var scores = new List<int>
+        {
+            input.HistoryScore,
+            input.NatureScore,
+            input.CultureScore,
+            input.FoodScore,
+            input.NightlifeScore
+        };
 
-        if (totalScore == 0)
-            return 1;
+        for (int i = 0; i < scores.Count; i++)
+        {
+            if (scores[i] < 1 || scores[i] > 5)
+                throw new ArgumentOutOfRangeException(nameof(input), "Ocjene moraju biti od 1 do 5.");
+        }
 
-        double ratio = (double)hospitalityScore / totalScore;
-        int slots = (int)Math.Round(ratio * LocationsPerDay);
+        int totalScore = scores.Sum();
+        int hospitalityScore = 0;
+        for (int i = 0; i < scores.Count; i++)
+        {
+            if (i == 3)
+                hospitalityScore += scores[i];
+            else if (i == 4)
+                hospitalityScore += scores[i];
+        }
 
-        return Math.Clamp(slots, 1, 3);
+        int slots = (int)Math.Round((double)hospitalityScore / totalScore * LocationsPerDay);
+        if (slots > 3)
+            return 3;
+        return Math.Max(1, slots);
     }
 
     internal static double Haversine(double lat1, double lon1, double lat2, double lon2)
