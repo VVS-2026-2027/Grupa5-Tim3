@@ -121,7 +121,7 @@ Početni commit označava verziju metode čije su performanse izmjerene; benchma
 
 ## 4. Refaktoring
 
-**Finalni Git commit hash (nakon refaktoringa):** `[nakon refaktoringa]`
+**Finalni Git commit hash (nakon refaktoringa):** `1ee71e6`
 
 ### 4.1. Pregled refaktoring koraka po checklisti
 
