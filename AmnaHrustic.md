@@ -15,30 +15,24 @@ Izvorna metoda na osnovu odnosa ocjena za hranu i noćni život prema ukupnom zb
 
 ### 1.1. Poređenje ručnog proračuna i IDE alata
 
-| Metrika | Ručni proračun | Code Metrics (Visual Studio) | Napomena / razlika |
+| Metrika | Ručni proračun | Rezultat IDE alata (Code Metrics) | Napomena / Razlika |
 | :--- | :---: | :---: | :--- |
-| Ciklomatska kompleksnost, V(G) | **8** | **8** | Rezultati se podudaraju. |
-| Broj linija izvornog koda (LOC) | — | **35** | Vrijednost za analiziranu metodu. |
-| Indeks održavanja (MI) | — | **56** | Početno stanje. |
-| Class Coupling | — | **8** | Vrijednost za analiziranu metodu. |
-| Dubina nasljeđivanja | — | — | Nije prikazana u redu metode. |
-| Broj izvršivih linija koda | — | **12** | Dodatna metrika iz IDE alata. |
-
-Na kontrolnom grafu označeno je **18 čvorova (N)** i **24 grane (E)**. Za jedan povezani graf vrijedi:
-
-**V(G) = E − N + 2 = 24 − 18 + 2 = 8.**
+| **Ciklomatska kompleksnost ($V(G)$)** | `8` | `8` | `Identično; V(G) = 24 − 18 + 2 = 8.` |
+| **Broj linija koda (LOC)** | - | `35` | - |
+| **Indeks održavanja (MI)** | - | `56` | - |
+| **Dubina nasljeđivanja / Coupling** | - | `8 (Class Coupling; dubina nasljeđivanja nije prikazana za metodu)` | - |
 
 ### 1.2. Kontrolni graf i IDE Code Metrics
 
-**Rukom nacrtan kontrolni graf (CFG):**
+- **Rukom nacrtan kontrolni graf (CFG):**
 
 ![Kontrolni graf metode CalculateHospitalitySlots](dodatak_izvjestaju/amna/kontrolni_graf.png)
 
-**Screenshot IDE Code Metrics alata:**
+- **Screenshot IDE Code Metrics alata:**
 
 ![Početni Code Metrics](dodatak_izvjestaju/amna/code_metrics_pocetak.png)
 
-**Izvodljive putanje kroz nacrtani kontrolni graf:**
+- **Raspisane putanje u kontrolom grafu:**
 
 Radi preglednosti, neka je `V = B → C → D → E` jedna uspješna iteracija validacije, a `V^k` njeno ponavljanje `k` puta. U nastavku je `k ∈ {0, 1, 2, 3, 4}`.
 
@@ -51,7 +45,9 @@ Oznake `V^k` i `(...)^3` skraćuju ponavljanje istih čvorova u petljama. Buduć
 
 ### 1.3. Diskusija kvaliteta koda
 
-Ciklomatska kompleksnost 8 pokazuje da metoda sadrži više mogućih tokova izvršavanja koje treba testirati. Indeks održavanja 56 ukazuje na prostor za pojednostavljenje koda. Dva prolaska kroz ocjene i privremena lista pogodni su za poređenje prije i nakon optimizacije.
+**Kratka analiza (maksimalno 3 rečenice):** McCabe 8 znači da metoda ima više tokova koje treba pokriti testovima. MI 56 ukazuje na prostor za pojednostavljenje, naročito zbog ponavljanja prolazaka kroz ocjene. Poklapanje ručne i IDE metrike potvrđuje proračun složenosti prikazanog CFG-a.
+
+---
 
 ## 2. White-box testiranje
 
@@ -59,44 +55,39 @@ Ciklomatska kompleksnost 8 pokazuje da metoda sadrži više mogućih tokova izvr
 
 ### 2.1. Primijenjene tehnike i pokrivenost (Code Coverage)
 
-| Tehnika testiranja | Primjenjiva? | Obrazloženje / obuhvat | Primjer unit test metode u kodu (sufiks iza `CalculateHospitalitySlots_`) |
-| :--- | :---: | :--- | :--- |
-| Statement coverage | Da | Testirane su redovne naredbe i izuzeci. | `SveOcjeneTri_VracaDvaMjesta`, `OcjenaNula_BacaArgumentOutOfRange` |
-| Branch (Decision) coverage | Da | Testirani su prolaz i prekid validacije te oba ishoda ograničenja rezultata. | `HranaINocniZivotPet_VracaMaksimalnoTri`, `HranaINocniZivotJedan_VracaMinimalnoJedan` |
-| Condition coverage | Da | Testirana su oba uslova `score < 1` i `score > 5` te grananja po indeksima 3 i 4. | `OcjenaNula_BacaArgumentOutOfRange`, `OcjenaSest_BacaArgumentOutOfRange`, `SveOcjeneTri_VracaDvaMjesta` |
-| MC/DC coverage | Da | Parovi testova pokazuju nezavisan uticaj svakog od uslova `score < 1` i `score > 5` na odluku o neispravnoj ocjeni. | `OcjeneUNormalnomRasponu_NeBacaIzuzetak` uz testove za ocjene 0 i 6 |
-| Loop coverage | Da | Provjeren je redovan završetak petlji i prekid validacije na prvoj i petoj ocjeni. | `PrvaOcjenaNevalidna_ValidacijaOdmahPrestaje`, `PetaOcjenaNevalidna_ValidacijaStizeDoKrajaPetlje` |
-| Data flow coverage | Da | Provjereni su odabrani tokovi vrijednosti od ocjena preko zbira i omjera do rezultata. | `SveOcjeneTri_VracaDvaMjesta`, `HranaINocniZivotJedan_VracaMinimalnoJedan` |
-| Path coverage | Da | Pokrivene su reprezentativne putanje; testovi ne dokazuju iscrpnu pokrivenost svih putanja. | `Kombinacije_OcekivaniRezultat`, testovi neispravnih ocjena |
+| Tehnika testiranja | Primjenjiva? (Da/Ne) | Obrazloženje (ako nije primjenjiva) |Naziv unit test metoda u kodu |
+| :--- | :---: | :--- | :---: |
+| **Statement coverage** | `Da` | `/` | `CalculateHospitalitySlots_SveOcjeneTri_VracaDvaMjesta`, `CalculateHospitalitySlots_OcjenaNula_BacaArgumentOutOfRange` |
+| **Branch (Decision) coverage** | `Da` | `/` | `CalculateHospitalitySlots_HranaINocniZivotPet_VracaMaksimalnoTri`, `CalculateHospitalitySlots_HranaINocniZivotJedan_VracaMinimalnoJedan` |
+| **Condition coverage** | `Da` | `/` | `CalculateHospitalitySlots_OcjenaNula_BacaArgumentOutOfRange`, `CalculateHospitalitySlots_OcjenaSest_BacaArgumentOutOfRange` |
+| **MCDC coverage** | `Da` | `/` | `CalculateHospitalitySlots_OcjeneUNormalnomRasponu_NeBacaIzuzetak`, `CalculateHospitalitySlots_OcjenaNula_BacaArgumentOutOfRange`, `CalculateHospitalitySlots_OcjenaSest_BacaArgumentOutOfRange` |
+| **Loop coverage** | `Da` | `/` | `CalculateHospitalitySlots_PrvaOcjenaNevalidna_ValidacijaOdmahPrestaje`, `CalculateHospitalitySlots_PetaOcjenaNevalidna_ValidacijaStizeDoKrajaPetlje` |
+| **Data flow coverage** | `Da` | `/` | `CalculateHospitalitySlots_SveOcjeneTri_VracaDvaMjesta`, `CalculateHospitalitySlots_HranaINocniZivotJedan_VracaMinimalnoJedan` |
+| **Path coverage** | `Da` | `/` | `CalculateHospitalitySlots_Kombinacije_OcekivaniRezultat`, `CalculateHospitalitySlots_OcjenaSest_BacaArgumentOutOfRange` |
 
-### 2.2. Dizajnirani testni slučajevi (pregled)
+### 2.2. Dizajnirani testni slučajevi (Pregled)
 
-Ulazi su prikazani redom: **historija, priroda, kultura, hrana, noćni život**. U testovima se ista ocjena dodjeljuje obama pitanjima odgovarajuće kategorije.
-
-| ID | Naziv unit testa (sufiks iza `CalculateHospitalitySlots_`) | Ulazi | Očekivani rezultat | Putanja / grana CFG-a |
+| ID testa | Naziv unit test metode u kodu | Ulazni parametri | Očekivani izlaz / ponašanje | Koju granu / putanju pokriva (čvorovi sa CFG-a) |
 | :--- | :--- | :--- | :--- | :--- |
-| TC-01 | `SveOcjeneTri_VracaDvaMjesta` | `3,3,3,3,3` | `2` | P3 |
-| TC-02 | `HranaINocniZivotPet_VracaMaksimalnoTri` | `1,1,1,5,5` | `3` | P4 |
-| TC-03 | `HranaINocniZivotJedan_VracaMinimalnoJedan` | `5,5,5,1,1` | `1` | P3 |
-| TC-04 | `OcjenaNula_BacaArgumentOutOfRange` | `0,3,3,3,3` | `ArgumentOutOfRangeException` | P1(0) |
-| TC-05 | `OcjenaSest_BacaArgumentOutOfRange` | `3,3,3,6,3` | `ArgumentOutOfRangeException` | P2(3) |
-| TC-06 | `OcjeneUNormalnomRasponu_NeBacaIzuzetak` | `3,3,3,3,3` | `2`, bez izuzetka | P3 |
-| TC-07 | `PetaOcjenaNevalidna_ValidacijaStizeDoKrajaPetlje` | `3,3,3,3,0` | `ArgumentOutOfRangeException` | P1(4) |
-| TC-08 | `PrvaOcjenaNevalidna_ValidacijaOdmahPrestaje` | `6,3,3,3,3` | `ArgumentOutOfRangeException` | P2(0) |
-| TC-09 | `NullUlaz_BacaArgumentNullException` | `null` | `ArgumentNullException` | Početna provjera, prije petlji |
-| TC-10 | `Kombinacije_OcekivaniRezultat` | Pet kombinacija putem `[DataRow]` | `1`, `2` ili `3` | P3 i P4 |
-
-**Rezultat:** 14 uspješnih testnih izvršavanja, 0 neuspješnih i 0 preskočenih (devet pojedinačnih testova i pet `DataRow` izvršavanja).
+| **TC-01** | `CalculateHospitalitySlots_SveOcjeneTri_VracaDvaMjesta` | `3,3,3,3,3` | `2` | `P3` |
+| **TC-02** | `CalculateHospitalitySlots_HranaINocniZivotPet_VracaMaksimalnoTri` | `1,1,1,5,5` | `3` | `P4` |
+| **TC-03** | `CalculateHospitalitySlots_HranaINocniZivotJedan_VracaMinimalnoJedan` | `5,5,5,1,1` | `1` | `P3` |
+| **TC-04** | `CalculateHospitalitySlots_OcjenaNula_BacaArgumentOutOfRange` | `0,3,3,3,3` | `ArgumentOutOfRangeException` | `P1(0)` |
+| **TC-05** | `CalculateHospitalitySlots_OcjenaSest_BacaArgumentOutOfRange` | `3,3,3,6,3` | `ArgumentOutOfRangeException` | `P2(3)` |
+| **TC-06** | `CalculateHospitalitySlots_OcjeneUNormalnomRasponu_NeBacaIzuzetak` | `3,3,3,3,3` | `2` | `P3` |
+| **TC-07** | `CalculateHospitalitySlots_PetaOcjenaNevalidna_ValidacijaStizeDoKrajaPetlje` | `3,3,3,3,0` | `ArgumentOutOfRangeException` | `P1(4)` |
+| **TC-08** | `CalculateHospitalitySlots_PrvaOcjenaNevalidna_ValidacijaOdmahPrestaje` | `6,3,3,3,3` | `ArgumentOutOfRangeException` | `P2(0)` |
+| **TC-09** | `CalculateHospitalitySlots_NullUlaz_BacaArgumentNullException` | `null` | `ArgumentNullException` | početna provjera prije petlje |
+| **TC-10** | `CalculateHospitalitySlots_Kombinacije_OcekivaniRezultat` | pet `DataRow` kombinacija | `1`, `2` ili `3` | `P3/P4` |
 
 ### 2.3. Dokaz izvršavanja i pokrivenosti
+ **Screenshot Test Runner-a i Code Coverage alata:**
 
-**Screenshot rezultata testiranja:**
+  ![Test Explorer – 14 uspješnih izvršavanja](dodatak_izvjestaju/amna/white_box_testovi.png)
 
-![Rezultati white-box testova u Test Exploreru](dodatak_izvjestaju/amna/white_box_testovi.png)
+  ![Code Coverage – 100% linija i 100% blokova za analiziranu metodu](dodatak_izvjestaju/amna/code_coverage.png)
 
-**Rezultat Code Coverage alata:** Metoda `CalculateHospitalitySlots()` ostvarila je 100% pokrivenosti linija i 100% pokrivenosti blokova. Svih 14 white-box testnih izvršavanja uspješno je prošlo.
-
-![Rezultati Code Coverage alata](dodatak_izvjestaju/amna/code_coverage.png)
+---
 
 ## 3. Code Tuning (Optimizacija performansi)
 
@@ -104,20 +95,20 @@ Ulazi su prikazani redom: **historija, priroda, kultura, hrana, noćni život**.
 
 ### 3.1. Pregled primijenjenih tehnika i rezultata mjerenja
 
-| Faza / tehnika tuninga | Git commit hash | Opis izmjene | Vrijeme izvršavanja | Alocirana memorija | McCabe V(G) | MI |
-| :--- | :--- | :--- | :---: | :---: | :---: | :---: |
-| **0. Baseline (prije tuninga)** | `b18d20e` | Početna proširena metoda. | **42,527 ms / 250.000 poziva** | **32.000.040 B ukupno (128 B/pozivu)** | **8** | **56** |
-| **1. Jedan prolaz** | `8981821` | Spajanje validacije i sabiranja u jedan prolaz. | 27,715 ms / 250.000 poziva | 32.000.040 B (128 B/pozivu) | 7 | 56 |
-| **2. Niz umjesto liste** | `0f446f3` | Zamjena `List<int>` nizom `int[]`. | 16,068 ms / 250.000 poziva | 12.000.040 B (48 B/pozivu) | 7 | 56 |
-| **3. stackalloc / Span<int>** | `83d80f8` | Zamjena heap niza memorijom na stogu korištenjem Span<int>. | 6,969 ms / 250.000 poziva | 40 B ukupno (≈0 B/pozivu) | 7 | 56 |
+| Faza / Tehnika tuninga | Git Commit Hash | Opis izmjene (1 rečenica) | Vrijeme izvršavanja ($\mu s$ / $ms$) | Alocirana memorija (B / KB) | McCabe ($V(G)$) | Indeks održavanja (MI) |
+| :--- | :---: | :--- | :---: | :---: | :---: | :---: |
+| **0. Baseline (prije tuninga)** | `b18d20e` | Početno stanje metode | `42,527 ms / 250.000 poziva` | `32.000.040 B (128 B/pozivu)` | `8` | `56` |
+| **1. Jedan prolaz** | `8981821` | Validacija i sabiranje su spojeni u jedan prolaz kroz ocjene. | `27,715 ms / 250.000 poziva` | `32.000.040 B (128 B/pozivu)` | `7` | `56` |
+| **2. Niz umjesto liste** | `0f446f3` | `List<int>` zamijenjen je nizom `int[]`. | `16,068 ms / 250.000 poziva` | `12.000.040 B (48 B/pozivu)` | `7` | `56` |
+| **3. stackalloc / Span<int>** | `83d80f8` | `int[]` zamijenjen je memorijom na stogu preko `stackalloc` i `Span<int>`. | `6,969 ms / 250.000 poziva` | `40 B ukupno (≈0 B/pozivu)` | `7` | `56` |
 
-Početni commit označava verziju metode čije su performanse izmjerene; benchmark test dodan je nakon tog commita.
-
-### 3.2. Diskusija (performanse vs. kvalitet koda)
+### 3.2. Diskusija (Performanse vs. Kvalitet koda)
 
 **Git commit hash sa implementiranim promjenama:** `83d80f8`
 
 **Kratka analiza (maksimalno 4 rečenice):** Primjenom tri tehnike tuninga vrijeme izvršavanja smanjeno je sa 42,527 ms na 6,969 ms za 250.000 poziva, odnosno za 83,6%. Spajanjem prolaza smanjena je ciklomatska kompleksnost sa 8 na 7, dok su zamjena liste nizom i korištenje `stackalloc` dodatno poboljšali performanse. Alocirana memorija smanjena je sa 128 B po pozivu na praktično 0 B po pozivu. Indeks održavanja ostao je 56, što pokazuje da optimizacije nisu poboljšale ovu metriku.
+
+---
 
 ## 4. Refaktoring
 
@@ -127,21 +118,21 @@ Početni commit označava verziju metode čije su performanse izmjerene; benchma
 
 | Redni br. | Naziv refaktoring tehnike | Stavka iz checkliste (Predavanje 8-1) | Kratki opis promjene u kodu |
 | :---: | :--- | :--- | :--- |
-| 1 | Extract Method | Routine Level Refactorings – Extract a routine (slajd 24) | Validacija i sabiranje ocjena izdvojeni su u pomoćnu metodu `SumAndValidateScores()`. |
-| 2 | Replace Magic Numbers | Data Level Refactorings – Replace a magic number with a named constant (slajd 18) | Uvedene su imenovane konstante `MinScore`, `MaxScore`, `MinSlots`, `MaxSlots` i `FirstHospitalityIndex`. |
-| 3 | Simplify Algorithm | Routine Level Refactorings – Substitute a simple algorithm for a complex algorithm (slajd 24) | Grananje za ograničavanje rezultata zamijenjeno je pozivom `Math.Clamp()`, a provjera indeksa pojednostavljena. |
+| **1.** | `Extract Method` | `Routine Level Refactorings – Extract a routine (slajd 24)` | `Validacija i sabiranje ocjena izdvojeni su u SumAndValidateScores().` |
+| **2.** | `Replace Magic Number` | `Data Level Refactorings – Replace a magic number with a named constant (slajd 18)` | `Uvedene su konstante MinScore, MaxScore, MinSlots, MaxSlots i FirstHospitalityIndex.` |
+| **3.** | `Simplify Algorithm` | `Routine Level Refactorings – Substitute a simple algorithm for a complex algorithm (slajd 24)` | `Grananje zamijenjeno sa Math.Clamp(), a indeksna provjera pojednostavljena.` |
 
-### 4.2. Poređenje metrika (poslije tuninga vs. poslije refaktoringa)
+### 4.2. Poređenje metrika (Poslije tuninga vs. Poslije refaktoringa)
 
-| Metrika (Code Metrics) | Poslije Code Tuninga (faza 3) | Poslije Refaktoringa (faza 4) | Promjena (Δ) |
+| Metrika (Code Metrics) | Poslije Code Tuninga (Faza 3) | Poslije Refaktoringa (Faza 4) | Promjena ($\Delta$) |
 | :--- | :---: | :---: | :---: |
-| Ciklomatska kompleksnost V(G) | 7 | 1 | -6 |
-| Broj linija koda (LOC) | 41 | 27 | -14 |
-| Indeks održavanja (MI) | 56 | 65 | +9 |
+| **Ciklomatska kompleksnost ($V(G)$)** | `7` | `1` | `-6` |
+| **Broj linija koda (LOC)** | `41` | `27` | `-14` |
+| **Indeks održavanja (MI)** | `56` | `65` | `+9` |
 
-Pomoćna metoda `SumAndValidateScores()` ima McCabe 5, MI 60 i LOC 29. Dio logike je izdvojen iz glavne metode, pa se poređenje u tabeli odnosi na glavnu metodu.
+ **Screenshot finalnog stanja Code Metrics alata:**
 
-![Završni Code Metrics](dodatak_izvjestaju/amna/refaktoring_code_metrics.png)
+  ![Završni Code Metrics – refaktorisana metoda i pomoćna metoda](dodatak_izvjestaju/amna/refaktoring_code_metrics.png)
 
 ### 4.3. Zaključak o refaktoringu
 
