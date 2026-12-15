@@ -107,8 +107,8 @@ Ulazi su prikazani redom: **historija, priroda, kultura, hrana, noćni život**.
 | Faza / tehnika tuninga | Git commit hash | Opis izmjene | Vrijeme izvršavanja | Alocirana memorija | McCabe V(G) | MI |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: |
 | **0. Baseline (prije tuninga)** | `b18d20e` | Početna proširena metoda. | **42,527 ms / 250.000 poziva** | **32.000.040 B ukupno (128 B/pozivu)** | **8** | **56** |
-| **1. Jedan prolaz** | [nakon commita] | Spajanje validacije i sabiranja u jedan prolaz. | 27,715 ms / 250.000 poziva | 32.000.040 B (128 B/pozivu) | 7 | 56 |
-| **2. Niz umjesto liste** | `[nakon commita]` | Zamjena `List<int>` nizom `int[]`. | `[izmjeriti]` | `[izmjeriti]` | `[izmjeriti]` | `[izmjeriti]` |
+| **1. Jedan prolaz** | `8981821` | Spajanje validacije i sabiranja u jedan prolaz. | 27,715 ms / 250.000 poziva | 32.000.040 B (128 B/pozivu) | 7 | 56 |
+| **2. Niz umjesto liste** | [nakon commita] | Zamjena `List<int>` nizom `int[]`. | 16,068 ms / 250.000 poziva | 12.000.040 B (48 B/pozivu) | 7 | 56 |
 | **3. `stackalloc` / `Span<int>`** | `[nakon commita]` | Upotreba memorije na stogu za privremene ocjene. | `[izmjeriti]` | `[izmjeriti]` | `[izmjeriti]` | `[izmjeriti]` |
 
 Početni commit označava verziju metode čije su performanse izmjerene; benchmark test dodan je nakon tog commita.

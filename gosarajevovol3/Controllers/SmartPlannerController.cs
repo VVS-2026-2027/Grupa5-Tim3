@@ -502,6 +502,48 @@ public class SmartPlannerController : Controller
         return Math.Max(1, slots);
     }
 
+    // Code Tuning 2: niz int[] umjesto List<int>.
+    internal int CalculateHospitalitySlots2(SmartPlannerInputViewModel input)
+    {
+        ArgumentNullException.ThrowIfNull(input);
+
+        int[] scores =
+        {
+            input.HistoryScore,
+            input.NatureScore,
+            input.CultureScore,
+            input.FoodScore,
+            input.NightlifeScore
+        };
+
+        int totalScore = 0;
+        int hospitalityScore = 0;
+
+        for (int i = 0; i < scores.Length; i++)
+        {
+            int score = scores[i];
+
+            if (score < 1 || score > 5)
+                throw new ArgumentOutOfRangeException(
+                    nameof(input), "Ocjene moraju biti od 1 do 5.");
+
+            totalScore += score;
+
+            if (i == 3)
+                hospitalityScore += score;
+            else if (i == 4)
+                hospitalityScore += score;
+        }
+
+        int slots = (int)Math.Round(
+            (double)hospitalityScore / totalScore * LocationsPerDay);
+
+        if (slots > 3)
+            return 3;
+
+        return Math.Max(1, slots);
+    }
+
     internal static double Haversine(double lat1, double lon1, double lat2, double lon2)
     {
         const double R = 6371000.0;
