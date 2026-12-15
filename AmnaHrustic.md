@@ -94,7 +94,9 @@ Ulazi su prikazani redom: **historija, priroda, kultura, hrana, noćni život**.
 
 ![Rezultati white-box testova u Test Exploreru](dodatak_izvjestaju/amna/white_box_testovi.png)
 
-**Rezultat Code Coverage alata:** `[dopuniti nakon mjerenja pokrivenosti i dodati dokaz ako je dostupan]`
+**Rezultat Code Coverage alata:** Metoda `CalculateHospitalitySlots()` ostvarila je 100% pokrivenosti linija i 100% pokrivenosti blokova. Svih 14 white-box testnih izvršavanja uspješno je prošlo.
+
+![Rezultati Code Coverage alata](dodatak_izvjestaju/amna/code_coverage.png)
 
 ## 3. Code Tuning (Optimizacija performansi)
 
