@@ -109,13 +109,13 @@ Ulazi su prikazani redom: **historija, priroda, kultura, hrana, noćni život**.
 | **0. Baseline (prije tuninga)** | `b18d20e` | Početna proširena metoda. | **42,527 ms / 250.000 poziva** | **32.000.040 B ukupno (128 B/pozivu)** | **8** | **56** |
 | **1. Jedan prolaz** | `8981821` | Spajanje validacije i sabiranja u jedan prolaz. | 27,715 ms / 250.000 poziva | 32.000.040 B (128 B/pozivu) | 7 | 56 |
 | **2. Niz umjesto liste** | `0f446f3` | Zamjena `List<int>` nizom `int[]`. | 16,068 ms / 250.000 poziva | 12.000.040 B (48 B/pozivu) | 7 | 56 |
-| **3. stackalloc / Span<int>** | [nakon commita] | Zamjena heap niza memorijom na stogu korištenjem Span<int>. | 6,969 ms / 250.000 poziva | 40 B ukupno (≈0 B/pozivu) | 7 | 56 |
+| **3. stackalloc / Span<int>** | `83d80f8` | Zamjena heap niza memorijom na stogu korištenjem Span<int>. | 6,969 ms / 250.000 poziva | 40 B ukupno (≈0 B/pozivu) | 7 | 56 |
 
 Početni commit označava verziju metode čije su performanse izmjerene; benchmark test dodan je nakon tog commita.
 
 ### 3.2. Diskusija (performanse vs. kvalitet koda)
 
-**Git commit hash sa implementiranim promjenama:** `[nakon treće optimizacije]`
+**Git commit hash sa implementiranim promjenama:** `83d80f8`
 
 **Kratka analiza (maksimalno 4 rečenice):** Primjenom tri tehnike tuninga vrijeme izvršavanja smanjeno je sa 42,527 ms na 6,969 ms za 250.000 poziva, odnosno za 83,6%. Spajanjem prolaza smanjena je ciklomatska kompleksnost sa 8 na 7, dok su zamjena liste nizom i korištenje `stackalloc` dodatno poboljšali performanse. Alocirana memorija smanjena je sa 128 B po pozivu na praktično 0 B po pozivu. Indeks održavanja ostao je 56, što pokazuje da optimizacije nisu poboljšale ovu metriku.
 
@@ -127,20 +127,22 @@ Početni commit označava verziju metode čije su performanse izmjerene; benchma
 
 | Redni br. | Naziv refaktoring tehnike | Stavka iz checkliste (Predavanje 8-1) | Kratki opis promjene u kodu |
 | :---: | :--- | :--- | :--- |
-| 1 | `[nakon implementacije]` | `[provjeriti u Predavanju 8-1]` | `[opis stvarne promjene]` |
-| 2 | `[nakon implementacije]` | `[provjeriti u Predavanju 8-1]` | `[opis stvarne promjene]` |
-| 3 | `[nakon implementacije]` | `[provjeriti u Predavanju 8-1]` | `[opis stvarne promjene]` |
+| 1 | Extract Method | Routine Level Refactorings – Extract a routine (slajd 24) | Validacija i sabiranje ocjena izdvojeni su u pomoćnu metodu `SumAndValidateScores()`. |
+| 2 | Replace Magic Numbers | Data Level Refactorings – Replace a magic number with a named constant (slajd 18) | Uvedene su imenovane konstante `MinScore`, `MaxScore`, `MinSlots`, `MaxSlots` i `FirstHospitalityIndex`. |
+| 3 | Simplify Algorithm | Routine Level Refactorings – Substitute a simple algorithm for a complex algorithm (slajd 24) | Grananje za ograničavanje rezultata zamijenjeno je pozivom `Math.Clamp()`, a provjera indeksa pojednostavljena. |
 
 ### 4.2. Poređenje metrika (poslije tuninga vs. poslije refaktoringa)
 
 | Metrika (Code Metrics) | Poslije Code Tuninga (faza 3) | Poslije Refaktoringa (faza 4) | Promjena (Δ) |
 | :--- | :---: | :---: | :---: |
-| Ciklomatska kompleksnost V(G) | `[izmjeriti]` | `[izmjeriti]` | `[izračunati]` |
-| Broj linija koda (LOC) | `[izmjeriti]` | `[izmjeriti]` | `[izračunati]` |
-| Indeks održavanja (MI) | `[izmjeriti]` | `[izmjeriti]` | `[izračunati]` |
+| Ciklomatska kompleksnost V(G) | 7 | 1 | -6 |
+| Broj linija koda (LOC) | 41 | 27 | -14 |
+| Indeks održavanja (MI) | 56 | 65 | +9 |
 
-**Screenshot finalnih Code Metrics:** `[dodati nakon mjerenja]`
+Pomoćna metoda `SumAndValidateScores()` ima McCabe 5, MI 60 i LOC 29. Dio logike je izdvojen iz glavne metode, pa se poređenje u tabeli odnosi na glavnu metodu.
+
+![Završni Code Metrics](dodatak_izvjestaju/amna/refaktoring_code_metrics.png)
 
 ### 4.3. Zaključak o refaktoringu
 
-**Kratka analiza (maksimalno 3 rečenice):** `[napisati nakon refaktoringa i poređenja stvarnih metrika]`
+**Kratka analiza (maksimalno 3 rečenice):** Refaktoringom je ciklomatska kompleksnost glavne metode smanjena sa 7 na 1, a indeks održavanja povećan sa 56 na 65. Izdvajanjem validacije i sabiranja u pomoćnu metodu kod je organizovan u jasnije cjeline, dok je korištenjem konstanti i `Math.Clamp()` poboljšana čitljivost. Iako je glavna metoda kraća, dio logike premješten je u pomoćnu metodu koja ima McCabe kompleksnost 5.

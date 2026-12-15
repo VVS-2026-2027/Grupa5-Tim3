@@ -224,7 +224,7 @@ public class SmartPlannerController : Controller
         {
             var currentDate = input.ArrivalDate.Date.AddDays(day - 1);
 
-            int hospitalitySlots = CalculateHospitalitySlots(input);
+            int hospitalitySlots = CalculateHospitalitySlotsRefactored(input);
             int attractionSlots = LocationsPerDay - hospitalitySlots;
 
             var attrPool = attractions
@@ -584,6 +584,64 @@ public class SmartPlannerController : Controller
             return 3;
 
         return Math.Max(1, slots);
+    }
+
+    // Refaktoring: izdvajanje sabiranja i validacije,
+    // imenovane konstante i jednostavniji uslovi.
+    internal int CalculateHospitalitySlotsRefactored(
+        SmartPlannerInputViewModel input)
+    {
+        ArgumentNullException.ThrowIfNull(input);
+
+        const int MinSlots = 1;
+        const int MaxSlots = 3;
+
+        ReadOnlySpan<int> scores = stackalloc int[]
+        {
+            input.HistoryScore,
+            input.NatureScore,
+            input.CultureScore,
+            input.FoodScore,
+            input.NightlifeScore
+        };
+
+        int totalScore = SumAndValidateScores(
+            scores, nameof(input), out int hospitalityScore);
+
+        int slots = (int)Math.Round(
+            (double)hospitalityScore / totalScore * LocationsPerDay);
+
+        return Math.Clamp(slots, MinSlots, MaxSlots);
+    }
+
+    // Extract Method: validacija i sabiranje ocjena.
+    private static int SumAndValidateScores(
+        ReadOnlySpan<int> scores,
+        string parameterName,
+        out int hospitalityScore)
+    {
+        const int MinScore = 1;
+        const int MaxScore = 5;
+        const int FirstHospitalityIndex = 3;
+
+        int totalScore = 0;
+        hospitalityScore = 0;
+
+        for (int i = 0; i < scores.Length; i++)
+        {
+            int score = scores[i];
+
+            if (score < MinScore || score > MaxScore)
+                throw new ArgumentOutOfRangeException(
+                    parameterName, "Ocjene moraju biti od 1 do 5.");
+
+            totalScore += score;
+
+            if (i >= FirstHospitalityIndex)
+                hospitalityScore += score;
+        }
+
+        return totalScore;
     }
 
     internal static double Haversine(double lat1, double lon1, double lat2, double lon2)
