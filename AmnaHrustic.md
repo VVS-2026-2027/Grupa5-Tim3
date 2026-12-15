@@ -108,8 +108,8 @@ Ulazi su prikazani redom: **historija, priroda, kultura, hrana, noćni život**.
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: |
 | **0. Baseline (prije tuninga)** | `b18d20e` | Početna proširena metoda. | **42,527 ms / 250.000 poziva** | **32.000.040 B ukupno (128 B/pozivu)** | **8** | **56** |
 | **1. Jedan prolaz** | `8981821` | Spajanje validacije i sabiranja u jedan prolaz. | 27,715 ms / 250.000 poziva | 32.000.040 B (128 B/pozivu) | 7 | 56 |
-| **2. Niz umjesto liste** | [nakon commita] | Zamjena `List<int>` nizom `int[]`. | 16,068 ms / 250.000 poziva | 12.000.040 B (48 B/pozivu) | 7 | 56 |
-| **3. `stackalloc` / `Span<int>`** | `[nakon commita]` | Upotreba memorije na stogu za privremene ocjene. | `[izmjeriti]` | `[izmjeriti]` | `[izmjeriti]` | `[izmjeriti]` |
+| **2. Niz umjesto liste** | `0f446f3` | Zamjena `List<int>` nizom `int[]`. | 16,068 ms / 250.000 poziva | 12.000.040 B (48 B/pozivu) | 7 | 56 |
+| **3. stackalloc / Span<int>** | [nakon commita] | Zamjena heap niza memorijom na stogu korištenjem Span<int>. | 6,969 ms / 250.000 poziva | 40 B ukupno (≈0 B/pozivu) | 7 | 56 |
 
 Početni commit označava verziju metode čije su performanse izmjerene; benchmark test dodan je nakon tog commita.
 
@@ -117,7 +117,7 @@ Početni commit označava verziju metode čije su performanse izmjerene; benchma
 
 **Git commit hash sa implementiranim promjenama:** `[nakon treće optimizacije]`
 
-**Kratka analiza (maksimalno 4 rečenice):** `[napisati nakon poređenja stvarnih mjerenja i Code Metrics rezultata]`
+**Kratka analiza (maksimalno 4 rečenice):** Primjenom tri tehnike tuninga vrijeme izvršavanja smanjeno je sa 42,527 ms na 6,969 ms za 250.000 poziva, odnosno za 83,6%. Spajanjem prolaza smanjena je ciklomatska kompleksnost sa 8 na 7, dok su zamjena liste nizom i korištenje `stackalloc` dodatno poboljšali performanse. Alocirana memorija smanjena je sa 128 B po pozivu na praktično 0 B po pozivu. Indeks održavanja ostao je 56, što pokazuje da optimizacije nisu poboljšale ovu metriku.
 
 ## 4. Refaktoring
 
