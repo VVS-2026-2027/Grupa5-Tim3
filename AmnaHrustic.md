@@ -97,24 +97,26 @@ Oznake `V^k` i `(...)^3` skraćuju ponavljanje istih čvorova u petljama. Buduć
 
 | Faza / Tehnika tuninga | Git Commit Hash | Opis izmjene (1 rečenica) | Vrijeme izvršavanja ($\mu s$ / $ms$) | Alocirana memorija (B / KB) | McCabe ($V(G)$) | Indeks održavanja (MI) |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: |
-| **0. Baseline (prije tuninga)** | `b18d20e` | Početno stanje metode | `42,527 ms / 250.000 poziva` | `32.000.040 B (128 B/pozivu)` | `8` | `56` |
-| **1. Jedan prolaz** | `8981821` | Validacija i sabiranje su spojeni u jedan prolaz kroz ocjene. | `27,715 ms / 250.000 poziva` | `32.000.040 B (128 B/pozivu)` | `7` | `56` |
-| **2. Niz umjesto liste** | `0f446f3` | `List<int>` zamijenjen je nizom `int[]`. | `16,068 ms / 250.000 poziva` | `12.000.040 B (48 B/pozivu)` | `7` | `56` |
-| **3. stackalloc / Span<int>** | `83d80f8` | `int[]` zamijenjen je memorijom na stogu preko `stackalloc` i `Span<int>`. | `6,969 ms / 250.000 poziva` | `40 B ukupno (≈0 B/pozivu)` | `7` | `56` |
+| **0. Baseline (prije tuninga)** | `b18d20e` | Početno stanje metode | `48,197 ms / 250.000 poziva` | `32.000.040 B (128 B/pozivu)` | `8` | `56` |
+| **1. Jedan prolaz** | `8981821` | Validacija i sabiranje su spojeni u jedan prolaz kroz ocjene. | `44,004 ms / 250.000 poziva` | `32.000.040 B (128 B/pozivu)` | `7` | `56` |
+| **2. Niz umjesto liste** | `0f446f3` | `List<int>` zamijenjen je nizom `int[]`. | `22,188 ms / 250.000 poziva` | `12.000.040 B (48 B/pozivu)` | `7` | `56` |
+| **3. stackalloc / Span<int>** | `83d80f8` | `int[]` zamijenjen je memorijom na stogu preko `stackalloc` i `Span<int>`. | `7,598 ms / 250.000 poziva` | `40 B ukupno (≈0 B/pozivu)` | `7` | `56` |
 
-**Dokazi ponovljenih mjerenja performansi (Release konfiguracija):**
+**Dokazi mjerenja performansi (Release konfiguracija, 17.12.2026):**
 
-![Tuning 1 – ponovljeno mjerenje](dodatak_izvjestaju/amna/tuning1_performanse.png)
+![Baseline – mjerenje performansi](dodatak_izvjestaju/amna/baseline_performanse.png)
 
-![Tuning 2 – ponovljeno mjerenje](dodatak_izvjestaju/amna/tuning2_performanse.png)
+![Tuning 1 – mjerenje performansi](dodatak_izvjestaju/amna/tuning1_performanse.png)
 
-![Tuning 3 – ponovljeno mjerenje](dodatak_izvjestaju/amna/tuning3_performanse.png)
+![Tuning 2 – mjerenje performansi](dodatak_izvjestaju/amna/tuning2_performanse.png)
+
+![Tuning 3 – mjerenje performansi](dodatak_izvjestaju/amna/tuning3_performanse.png)
 
 ### 3.2. Diskusija (Performanse vs. Kvalitet koda)
 
 **Git commit hash sa implementiranim promjenama:** `83d80f8`
 
-**Kratka analiza (maksimalno 4 rečenice):** Primjenom tri tehnike tuninga vrijeme izvršavanja smanjeno je sa 42,527 ms na 6,969 ms za 250.000 poziva, odnosno za 83,6%. Spajanjem prolaza smanjena je ciklomatska kompleksnost sa 8 na 7, dok su zamjena liste nizom i korištenje `stackalloc` dodatno poboljšali performanse. Alocirana memorija smanjena je sa 128 B po pozivu na praktično 0 B po pozivu. Indeks održavanja ostao je 56, što pokazuje da optimizacije nisu poboljšale ovu metriku.
+**Kratka analiza (maksimalno 4 rečenice):** Primjenom tri tehnike tuninga vrijeme izvršavanja smanjeno je sa 48,197 ms na 7,598 ms za 250.000 poziva, odnosno za 84,2%. Spajanjem prolaza smanjena je ciklomatska kompleksnost sa 8 na 7, dok su zamjena liste nizom i korištenje `stackalloc` dodatno poboljšali performanse. Alocirana memorija smanjena je sa 128 B po pozivu na praktično 0 B po pozivu. Indeks održavanja ostao je 56, što pokazuje da optimizacije nisu poboljšale ovu metriku.
 
 ---
 
