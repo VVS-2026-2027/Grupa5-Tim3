@@ -90,6 +90,43 @@ public class NPSScraper
         return playUrls;
     }
 
+    // VVS projekat II - code tuning, tehnika 2: TUNING LOGICKIH IZRAZA.
+    // "Prekinuti testiranje kada je odgovor poznat" / uklanjanje dupliranog testa:
+    // u GetPlayUrls2 se za svaki novi link hash racuna dva puta (seenUrls.Contains pa seenUrls.Add).
+    // HashSet.Add vec vraca false kada element postoji, pa je test duplikata spojen sa dodavanjem u jedan poziv.
+    // Redoslijed u && je zadrzan: jeftina poredjenja stringova (razlicita duzina -> odmah false) idu prije racunanja hash-a.
+    public async Task<List<string>> GetPlayUrls3()
+    {
+        List<string> playUrls = new List<string>();
+        HashSet<string> seenUrls = new HashSet<string>();
+        try
+        {
+            string htmlContent = await _httpClient.GetStringAsync(BaseUrl);
+            var doc = new HtmlDocument();
+            doc.LoadHtml(htmlContent);
+            var linkNodes = doc.DocumentNode.SelectNodes("//a[contains(@href, '/repertoar/')]");
+            if (linkNodes != null)
+            {
+                foreach (HtmlNode node in linkNodes)
+                {
+                    string href = node.GetAttributeValue("href", string.Empty).Trim();
+                    if (href.StartsWith("/")) href = "https://nps.ba" + href;
+
+                    if (href != "https://nps.ba/repertoar" && href != "https://nps.ba/repertoar/" &&
+                        seenUrls.Add(href))
+                    {
+                        playUrls.Add(href);
+                    }
+                }
+            }
+        }
+        catch
+        {
+        }
+
+        return playUrls;
+    }
+
     public async Task<Event?> ScrapePlayDetails(string url)
     {
         try
