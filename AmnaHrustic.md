@@ -58,12 +58,12 @@ Oznake `V^k` i `(...)^3` skraćuju ponavljanje istih čvorova u petljama. Buduć
 | Tehnika testiranja | Primjenjiva? (Da/Ne) | Obrazloženje (ako nije primjenjiva) |Naziv unit test metoda u kodu |
 | :--- | :---: | :--- | :---: |
 | **Statement coverage** | `Da` | `/` | `CalculateHospitalitySlots_SveOcjeneTri_VracaDvaMjesta`, `CalculateHospitalitySlots_OcjenaNula_BacaArgumentOutOfRange` |
-| **Branch (Decision) coverage** | `Da` | `/` | `CalculateHospitalitySlots_HranaINocniZivotPet_VracaMaksimalnoTri`, `CalculateHospitalitySlots_HranaINocniZivotJedan_VracaMinimalnoJedan` |
+| **Branch (Decision) coverage** | `Da` | `/` | `CalculateHospitalitySlots_HranaINocniZivotPet_VracaMaksimalnoTri`, `CalculateHospitalitySlots_HranaINocniZivotJedan_VracaMinimalnoJedan`, `CalculateHospitalitySlots_OcjenaNula_BacaArgumentOutOfRange`, `CalculateHospitalitySlots_OcjenaSest_BacaArgumentOutOfRange` |
 | **Condition coverage** | `Da` | `/` | `CalculateHospitalitySlots_OcjenaNula_BacaArgumentOutOfRange`, `CalculateHospitalitySlots_OcjenaSest_BacaArgumentOutOfRange` |
 | **MCDC coverage** | `Da` | `/` | `CalculateHospitalitySlots_OcjeneUNormalnomRasponu_NeBacaIzuzetak`, `CalculateHospitalitySlots_OcjenaNula_BacaArgumentOutOfRange`, `CalculateHospitalitySlots_OcjenaSest_BacaArgumentOutOfRange` |
-| **Loop coverage** | `Da` | `/` | `CalculateHospitalitySlots_PrvaOcjenaNevalidna_ValidacijaOdmahPrestaje`, `CalculateHospitalitySlots_PetaOcjenaNevalidna_ValidacijaStizeDoKrajaPetlje` |
-| **Data flow coverage** | `Da` | `/` | `CalculateHospitalitySlots_SveOcjeneTri_VracaDvaMjesta`, `CalculateHospitalitySlots_HranaINocniZivotJedan_VracaMinimalnoJedan` |
-| **Path coverage** | `Da` | `/` | `CalculateHospitalitySlots_Kombinacije_OcekivaniRezultat`, `CalculateHospitalitySlots_OcjenaSest_BacaArgumentOutOfRange` |
+| **Loop coverage** | `Da` | `Prva petlja prekida se pri neispravnoj ocjeni ili završava nakon pet provjera. Druga petlja za ispravne ulaze uvijek izvršava pet iteracija.` | `CalculateHospitalitySlots_PrvaOcjenaNevalidna_ValidacijaOdmahPrestaje`, `CalculateHospitalitySlots_PetaOcjenaNevalidna_ValidacijaStizeDoKrajaPetlje`, `CalculateHospitalitySlots_SveOcjeneTri_VracaDvaMjesta` |
+| **Data flow coverage** | `Da` | `Provjereni su tokovi definicije i upotrebe (DU): totalScore → izračun slots; hospitalityScore → izračun slots; slots → provjera ograničenja rezultata.` | `CalculateHospitalitySlots_SveOcjeneTri_VracaDvaMjesta`, `CalculateHospitalitySlots_HranaINocniZivotJedan_VracaMinimalnoJedan`, `CalculateHospitalitySlots_HranaINocniZivotPet_VracaMaksimalnoTri` |
+| **Path coverage** | `Da` | `/` | `CalculateHospitalitySlots_Kombinacije_OcekivaniRezultat`, `CalculateHospitalitySlots_OcjenaSest_BacaArgumentOutOfRange`, `Refactoring_NeispravneOcjene_IstiTipIzuzetka` |
 
 ### 2.2. Dizajnirani testni slučajevi (Pregled)
 
@@ -101,6 +101,14 @@ Oznake `V^k` i `(...)^3` skraćuju ponavljanje istih čvorova u petljama. Buduć
 | **1. Jedan prolaz** | `8981821` | Validacija i sabiranje su spojeni u jedan prolaz kroz ocjene. | `27,715 ms / 250.000 poziva` | `32.000.040 B (128 B/pozivu)` | `7` | `56` |
 | **2. Niz umjesto liste** | `0f446f3` | `List<int>` zamijenjen je nizom `int[]`. | `16,068 ms / 250.000 poziva` | `12.000.040 B (48 B/pozivu)` | `7` | `56` |
 | **3. stackalloc / Span<int>** | `83d80f8` | `int[]` zamijenjen je memorijom na stogu preko `stackalloc` i `Span<int>`. | `6,969 ms / 250.000 poziva` | `40 B ukupno (≈0 B/pozivu)` | `7` | `56` |
+
+**Dokazi ponovljenih mjerenja performansi (Release konfiguracija):**
+
+![Tuning 1 – ponovljeno mjerenje](dodatak_izvjestaju/amna/tuning1_performanse.png)
+
+![Tuning 2 – ponovljeno mjerenje](dodatak_izvjestaju/amna/tuning2_performanse.png)
+
+![Tuning 3 – ponovljeno mjerenje](dodatak_izvjestaju/amna/tuning3_performanse.png)
 
 ### 3.2. Diskusija (Performanse vs. Kvalitet koda)
 
