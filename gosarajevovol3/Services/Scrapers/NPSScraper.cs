@@ -53,6 +53,43 @@ public class NPSScraper
         return playUrls;
     }
 
+    // VVS projekat II - code tuning, tehnika 1: TUNING PETLJE (minimiziranje posla unutar petlje).
+    // playUrls.Contains(href) je linearna pretraga liste unutar petlje -> ukupno O(n^2).
+    // Uveden je pomocni indeks HashSet<string> seenUrls: provjera duplikata je O(1), ukupno O(n).
+    // Lista playUrls ostaje zbog redoslijeda i povratnog tipa.
+    public async Task<List<string>> GetPlayUrls2()
+    {
+        List<string> playUrls = new List<string>();
+        HashSet<string> seenUrls = new HashSet<string>();
+        try
+        {
+            string htmlContent = await _httpClient.GetStringAsync(BaseUrl);
+            var doc = new HtmlDocument();
+            doc.LoadHtml(htmlContent);
+            var linkNodes = doc.DocumentNode.SelectNodes("//a[contains(@href, '/repertoar/')]");
+            if (linkNodes != null)
+            {
+                foreach (HtmlNode node in linkNodes)
+                {
+                    string href = node.GetAttributeValue("href", string.Empty).Trim();
+                    if (href.StartsWith("/")) href = "https://nps.ba" + href;
+
+                    if (href != "https://nps.ba/repertoar" && href != "https://nps.ba/repertoar/" &&
+                        !seenUrls.Contains(href))
+                    {
+                        seenUrls.Add(href);
+                        playUrls.Add(href);
+                    }
+                }
+            }
+        }
+        catch
+        {
+        }
+
+        return playUrls;
+    }
+
     public async Task<Event?> ScrapePlayDetails(string url)
     {
         try
