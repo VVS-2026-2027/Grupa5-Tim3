@@ -10,6 +10,14 @@ public class NPSScraper
     private readonly HttpClient _httpClient;
     private const string BaseUrl = "https://nps.ba/repertoar";
 
+
+    // VVS projekat II - refaktoring (Replace a magic number with a named constant): konstante za GetPlayUrls4.
+    private const string SiteRoot = "https://nps.ba";
+    private const string RepertoireRootUrl = SiteRoot + "/repertoar";
+    private const string RepertoireRootUrlWithSlash = RepertoireRootUrl + "/";
+    private const string RepertoirePathMarker = "/repertoar/";
+    private const string AnchorTag = "a";
+    private const string HrefAttribute = "href";
     public NPSScraper() : this(new HttpClient())
     {
     }
@@ -127,64 +135,98 @@ public class NPSScraper
         return playUrls;
     }
 
-    // VVS projekat II - code tuning, tehnika 3: CODE TUNING SPECIFICAN ZA .NET ("oprez sa sistemskim rutinama").
-    // a) XPath upit SelectNodes("//a[contains(...)]") se pri svakom pozivu parsira i izvrsava kroz XPathNavigator,
-    //    sto je najveci dio vremena petlje i ~60 KB alokacija. LINQ Descendants() nije rjesenje (ugnijezdeni iteratori alociraju jos vise).
-    //    Zamijenjen je rucnim obilaskom DOM stabla sa eksplicitnim Stack<HtmlNode> i for petljama po indeksu (bez alokacija enumeratora).
-    //    Djeca se stavljaju na stek obrnutim redom, pa je redoslijed isti kao kod XPath-a (redoslijed u dokumentu).
-    //    Kao XPath contains(@href, ...), filter gleda PRVI href atribut; adresa se cita sa GetAttributeValue (zadnji href) kao u originalu.
-    // b) href.StartsWith("/") sa string argumentom koristi kulturno-osjetljivo poredjenje (ICU);
-    //    StartsWith('/') sa char argumentom je ordinalno poredjenje jednog znaka.
-    //    Jedina razlika u ponasanju: href koji pocinje nevidljivim znakom (npr. U+200B) original je "dopunjavao"
-    //    u neispravnu adresu "https://nps.ba\u200B/...", jer ICU takve znakove ignorise; ordinalno poredjenje to ne radi.
+    // VVS projekat II - code tuning, tehnika 3: CODE TUNING SPECIFICAN ZA .NET, nakon toga REFAKTORING.
+    // Tuning: XPath zamijenjen rucnim obilaskom DOM-a (eksplicitni stek, bez alokacija iteratora),
+    // StartsWith("/") (kulturno-osjetljivo) zamijenjen sa StartsWith('/') (ordinalno).
+    // Refaktoring: metoda je podijeljena na male, imenovane metode (vidi izvjestaj, poglavlje 4).
     public async Task<List<string>> GetPlayUrls4()
     {
-        List<string> playUrls = new List<string>();
-        HashSet<string> seenUrls = new HashSet<string>();
         try
         {
-            string htmlContent = await _httpClient.GetStringAsync(BaseUrl);
-            var doc = new HtmlDocument();
-            doc.LoadHtml(htmlContent);
-
-            var stack = new Stack<HtmlNode>();
-            stack.Push(doc.DocumentNode);
-            while (stack.Count > 0)
-            {
-                HtmlNode node = stack.Pop();
-                HtmlNodeCollection children = node.ChildNodes;
-                for (int i = children.Count - 1; i >= 0; i--) stack.Push(children[i]);
-
-                if (node.Name != "a") continue;
-
-                string? firstHref = null;
-                HtmlAttributeCollection attributes = node.Attributes;
-                for (int a = 0; a < attributes.Count; a++)
-                {
-                    if (attributes[a].Name == "href")
-                    {
-                        firstHref = attributes[a].Value;
-                        break;
-                    }
-                }
-
-                if (firstHref == null || !firstHref.Contains("/repertoar/", StringComparison.Ordinal)) continue;
-
-                string href = node.GetAttributeValue("href", string.Empty).Trim();
-                if (href.StartsWith('/')) href = "https://nps.ba" + href;
-
-                if (href != "https://nps.ba/repertoar" && href != "https://nps.ba/repertoar/" &&
-                    seenUrls.Add(href))
-                {
-                    playUrls.Add(href);
-                }
-            }
+            HtmlDocument repertoire = await LoadDocumentAsync(BaseUrl);
+            return ExtractPlayUrls(repertoire);
         }
         catch
         {
+            return new List<string>();
+        }
+    }
+
+    private async Task<HtmlDocument> LoadDocumentAsync(string url)
+    {
+        string html = await _httpClient.GetStringAsync(url);
+        var document = new HtmlDocument();
+        document.LoadHtml(html);
+        return document;
+    }
+
+    /// <summary>Jedinstvene apsolutne adrese predstava, redoslijedom kojim se linkovi pojavljuju na stranici.</summary>
+    internal static List<string> ExtractPlayUrls(HtmlDocument document)
+    {
+        var playUrls = new List<string>();
+        var seenUrls = new HashSet<string>();
+        foreach (HtmlNode anchor in AnchorsInDocumentOrder(document.DocumentNode))
+        {
+            if (!LinksToRepertoire(anchor)) continue;
+
+            string url = ToAbsoluteUrl(anchor.GetAttributeValue(HrefAttribute, string.Empty).Trim());
+            if (!IsRepertoireRoot(url) && seenUrls.Add(url))
+            {
+                playUrls.Add(url);
+            }
         }
 
         return playUrls;
+    }
+
+    /// <summary>Svi &lt;a&gt; elementi u redoslijedu iz dokumenta (isti redoslijed kao XPath "//a").</summary>
+    private static IEnumerable<HtmlNode> AnchorsInDocumentOrder(HtmlNode root)
+    {
+        var stack = new Stack<HtmlNode>();
+        stack.Push(root);
+        while (stack.Count > 0)
+        {
+            HtmlNode node = stack.Pop();
+            PushChildrenInReverseOrder(node, stack);
+            if (node.Name == AnchorTag) yield return node;
+        }
+    }
+
+    private static void PushChildrenInReverseOrder(HtmlNode node, Stack<HtmlNode> stack)
+    {
+        HtmlNodeCollection children = node.ChildNodes;
+        for (int i = children.Count - 1; i >= 0; i--)
+        {
+            stack.Push(children[i]);
+        }
+    }
+
+    /// <summary>Isto kao XPath contains(@href, '/repertoar/'): gleda se PRVI href atribut elementa.</summary>
+    private static bool LinksToRepertoire(HtmlNode anchor)
+    {
+        string? firstHref = FirstHrefValue(anchor);
+        return firstHref != null && firstHref.Contains(RepertoirePathMarker, StringComparison.Ordinal);
+    }
+
+    private static string? FirstHrefValue(HtmlNode element)
+    {
+        HtmlAttributeCollection attributes = element.Attributes;
+        for (int i = 0; i < attributes.Count; i++)
+        {
+            if (attributes[i].Name == HrefAttribute) return attributes[i].Value;
+        }
+
+        return null;
+    }
+
+    private static string ToAbsoluteUrl(string href)
+    {
+        return href.StartsWith('/') ? SiteRoot + href : href;
+    }
+
+    private static bool IsRepertoireRoot(string url)
+    {
+        return url == RepertoireRootUrl || url == RepertoireRootUrlWithSlash;
     }
 
     public async Task<Event?> ScrapePlayDetails(string url)
