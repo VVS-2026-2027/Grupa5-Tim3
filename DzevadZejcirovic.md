@@ -1,0 +1,157 @@
+# Izvještaj – Projektni zadatak II (Verifikacija i validacija softvera)
+
+* **Ime i prezime studenta:** Dzevad Zejcirovic
+* **Broj indeksa:** 20070
+* **Tim / Grupa:** Grupa5-Tim3
+* **Analizirana metoda:** `SmartPlannerController.HaversineRuta(IReadOnlyList<(double Lat, double Lon)>, double)` 
+
+
+> **Napomena za studente:** Popunjavajte isključivo polja označena u uglastim zagradama `[...]`. Držite se ograničenja broja rečenica - duži generički tekstovi se neće čitati niti bodovati. Svi dokazi (slike, logovi) moraju biti commitovani u repozitorij u folderu `/dodatak_izvjestaju/ime_studenta`.
+
+---
+
+## 0. Proširenje metode
+
+Originalni Haversine ima ciklomatsku kompleksnost 1 i nema ni if ni petlju. Prije analize proširen je u HaversineRuta: ista formula, ali za niz tačaka, uz provjeru širine i dužine, zbir duž rute i ograničenje predugog segmenta. 
+
+## 1. McCabe metrika i kontrolni graf 
+
+**Početni Git commit hash (baseline):** `[unijeti hash, npr. a1b2c3d]`
+
+### 1.1. Poređenje ručnog proračuna i IDE alata
+
+| Metrika | Ručni proračun | Rezultat IDE alata (Code Metrics) | Napomena / Razlika |
+| :--- | :---: | :---: | :--- |
+| **Ciklomatska kompleksnost ($V(G)$)** | `[broj]` | `[broj]` | `[npr. Identično / Razlika zbog...]` |
+| **Broj linija koda (LOC)** | - | `[broj]` | - |
+| **Indeks održavanja (MI)** | - | `[broj]` | - |
+| **Dubina nasljeđivanja / Coupling** | - | `[broj]` | - |
+
+### 1.2. Kontrolni graf i IDE Code Metrics
+* **Rukom nacrtan kontrolni graf (CFG):** 
+  *(slika)*
+* **Screenshot IDE Code Metrics alata:**
+
+  ![Code Metrics](dodatak_izvjestaju/dzevad/code_metrics.png)
+* **Raspisane putanje u kontrolom grafu:** 
+
+Graf ima 16 čvorova. A je ulaz. B pita da li je lista null, C da li ima manje od dvije tačke. Ako je bilo koji odgovor da, ide se na Z i metoda vrati 0. Inače D je uslov i < Count. Kad petlja završi, Y vrati zbir. U tijelu petlje E i F provjeravaju širine, G i H dužine. Neispravna koordinata vraća tok na D bez računanja. I računa udaljenost segmenta. J pita da li je limit uključen, K da li je segment duži od limita. Ako jeste, L u zbir doda samo limit. Ako nije, M pita da li je udaljenost veća od nule i N je dodaje. Poslije L ili N tok se vraća na D.
+
+Pošto broj tačaka nije ograničen, ispod su samo putevi koji prvi put otvaraju novu granu.
+
+P1. Lista je null: A → B → Z, rezultat 0.
+
+P2. U listi je jedna tačka, npr. (43.85, 18.42): A → B → C → Z, rezultat 0.
+
+P3. Dva ispravna mjesta, limit 0. Tačke (43.8568075, 18.4207024) i (43.8668075, 18.4207024): A → B → C → D → E → F → G → H → I → J → M → N → D → Y. Rezultat je ista dužina koju vraća stari Haversine.
+
+P4. Prva širina je 91: A → B → C → D → E → D → Y, rezultat 0.
+
+P5. Druga širina je −91, prva je u opsegu: A → B → C → D → E → F → D → Y, rezultat 0.
+
+P6. Prva dužina je 181: A → B → C → D → E → F → G → D → Y, rezultat 0.
+
+P7. Druga dužina je −181: A → B → C → D → E → F → G → H → D → Y, rezultat 0.
+
+P8. Iste tačke kao u P3, limit 100, segment je duži: A → B → C → D → E → F → G → H → I → J → K → L → D → Y, rezultat 100.
+
+P9. Iste tačke, limit 5000, segment staje u limit: A → B → C → D → E → F → G → H → I → J → K → M → N → D → Y, rezultat je puna dužina.
+
+P10. Ista tačka upisana dva puta, limit 0, udaljenost je 0: A → B → C → D → E → F → G → H → I → J → M → D → Y, zbir ostaje 0.
+
+P11. Tri tačke, prva širina 91, druge dvije ispravne: A → B → C → D → E → D → E → F → G → H → I → J → M → N → D → Y. Prvi segment se preskoči, u zbir uđe samo drugi.
+
+
+### 1.3. Diskusija kvaliteta koda
+ **Kratka analiza (maksimalno 3 rečenice):** `Jedanaest odluka znači da se u jednoj petlji miješaju odbacivanje loših koordinata, Haversine formula i odluka da li se segment skraćuje na limit. Indeks održavanja 51, uz 39 linija, pokazuje da se metoda teže mijenja nego originalni Haversine, čiji je indeks 65 i kompleksnost 1. Alat i ručni zbir daju istih 11, tako da nacrtani graf nema ni jednu odluku viška ni jednu manje.`
+
+---
+
+## 2. White-box testiranje
+
+ **Git commit hash sa implementiranim testovima:** `[unijeti hash]`
+
+### 2.1. Primijenjene tehnike i pokrivenost (Code Coverage)
+
+| Tehnika testiranja | Primjenjiva? (Da/Ne) | Obrazloženje (ako nije primjenjiva) | Naziv unit test metoda u kodu |
+| :--- | :---: | :--- | :---: |
+| **Statement coverage** | Da | / | `HaversineRuta_NullLista_Vraca0`, `HaversineRuta_JedanIspravanSegmentBezLimita_JednakJeHaversine`, `HaversineRuta_PrvaSirinaVanOpsega_PreskaceSegment`, `HaversineRuta_SegmentDuziOdLimita_UZbirIdeSamoLimit` |
+| **Branch (Decision) coverage** | Da | / | `HaversineRuta_NullLista_Vraca0`, `HaversineRuta_JednaTacka_Vraca0`, `HaversineRuta_JedanIspravanSegmentBezLimita_JednakJeHaversine`, `HaversineRuta_SegmentDuziOdLimita_UZbirIdeSamoLimit`, `HaversineRuta_IsteKoordinate_NeDodajeNista` |
+| **Condition coverage** | Da | / | `HaversineRuta_PrvaSirinaVanOpsega_PreskaceSegment`, `HaversineRuta_DrugaSirinaVanOpsega_PreskaceSegment`, `HaversineRuta_PrvaDuzinaVanOpsega_PreskaceSegment`, `HaversineRuta_DrugaDuzinaVanOpsega_PreskaceSegment`, `HaversineRuta_JedanIspravanSegmentBezLimita_JednakJeHaversine`, `HaversineRuta_SegmentDuziOdLimita_UZbirIdeSamoLimit`, `HaversineRuta_SegmentKraciOdLimita_DodajePunuDuzinu` |
+| **MCDC coverage** | Da | / | `HaversineRuta_NullLista_Vraca0`, `HaversineRuta_JednaTacka_Vraca0`, `HaversineRuta_JedanIspravanSegmentBezLimita_JednakJeHaversine`, `HaversineRuta_PrvaSirinaVanOpsega_PreskaceSegment`, `HaversineRuta_DrugaSirinaVanOpsega_PreskaceSegment`, `HaversineRuta_SegmentDuziOdLimita_UZbirIdeSamoLimit`, `HaversineRuta_SegmentKraciOdLimita_DodajePunuDuzinu` |
+| **Loop coverage** | Da | / | `HaversineRuta_JednaTacka_Vraca0`, `HaversineRuta_JedanIspravanSegmentBezLimita_JednakJeHaversine`, `HaversineRuta_PrviSegmentNevazeciDrugiUlaziUZbir`, `HaversineRuta_PetTacaka_ZbirJeCetiriSegmenta` |
+| **Data flow coverage** | Da | / | `HaversineRuta_JedanIspravanSegmentBezLimita_JednakJeHaversine`, `HaversineRuta_SegmentDuziOdLimita_UZbirIdeSamoLimit`, `HaversineRuta_IsteKoordinate_NeDodajeNista` |
+| **Path coverage** | Ne | Potpuna pokrivenost nije moguća jer petlja nema gornju granicu. Pokriven je bazni skup od P1 do P11. | `HaversineRuta_NullLista_Vraca0` (P1), `HaversineRuta_JednaTacka_Vraca0` (P2), `HaversineRuta_JedanIspravanSegmentBezLimita_JednakJeHaversine` (P3), `HaversineRuta_PrvaSirinaVanOpsega_PreskaceSegment` (P4), `HaversineRuta_DrugaSirinaVanOpsega_PreskaceSegment` (P5), `HaversineRuta_PrvaDuzinaVanOpsega_PreskaceSegment` (P6), `HaversineRuta_DrugaDuzinaVanOpsega_PreskaceSegment` (P7), `HaversineRuta_SegmentDuziOdLimita_UZbirIdeSamoLimit` (P8), `HaversineRuta_SegmentKraciOdLimita_DodajePunuDuzinu` (P9), `HaversineRuta_IsteKoordinate_NeDodajeNista` (P10), `HaversineRuta_PrviSegmentNevazeciDrugiUlaziUZbir` (P11) |
+
+### 2.2. Dizajnirani testni slučajevi (Pregled)
+
+| ID testa | Naziv unit test metode u kodu | Ulazni parametri | Očekivani izlaz / ponašanje | Koju granu / putanju pokriva (čvorovi sa CFG-a) |
+| :--- | :--- | :--- | :--- | :--- |
+| **TC-01** | `HaversineRuta_NullLista_Vraca0` | `null`, limit 0 | 0 | P1: `A → B → Z` |
+| **TC-02** | `HaversineRuta_JednaTacka_Vraca0` | `(43.85, 18.42)` | 0 | P2: `A → B → C → Z` |
+| **TC-03** | `HaversineRuta_JedanIspravanSegmentBezLimita_JednakJeHaversine` | `(43.8568075, 18.4207024)`, `(43.8668075, 18.4207024)`, limit 0 | ista dužina kao `Haversine` | P3: `A → B → C → D → E → F → G → H → I → J → M → N → D → Y` |
+| **TC-04** | `HaversineRuta_PrvaSirinaVanOpsega_PreskaceSegment` | širina 91, pa `(43, 18)` | 0 | P4: `A → B → C → D → E → D → Y` |
+| **TC-05** | `HaversineRuta_DrugaSirinaVanOpsega_PreskaceSegment` | `(43, 18)`, pa širina −91 | 0 | P5: `A → B → C → D → E → F → D → Y` |
+| **TC-06** | `HaversineRuta_PrvaDuzinaVanOpsega_PreskaceSegment` | dužina 181, pa `(43.01, 18)` | 0 | P6: `A → B → C → D → E → F → G → D → Y` |
+| **TC-07** | `HaversineRuta_DrugaDuzinaVanOpsega_PreskaceSegment` | `(43, 18)`, pa dužina −181 | 0 | P7: `A → B → C → D → E → F → G → H → D → Y` |
+| **TC-08** | `HaversineRuta_SegmentDuziOdLimita_UZbirIdeSamoLimit` | tačke iz TC-03, limit 100 | 100 | P8: `A → B → C → D → E → F → G → H → I → J → K → L → D → Y` |
+| **TC-09** | `HaversineRuta_SegmentKraciOdLimita_DodajePunuDuzinu` | tačke iz TC-03, limit 5000 | puna dužina | P9: `A → B → C → D → E → F → G → H → I → J → K → M → N → D → Y` |
+| **TC-10** | `HaversineRuta_IsteKoordinate_NeDodajeNista` | `(43.85, 18.42)` dva puta, limit 0 | 0 | P10: `A → B → C → D → E → F → G → H → I → J → M → D → Y` |
+| **TC-11** | `HaversineRuta_PrviSegmentNevazeciDrugiUlaziUZbir` | širina 91, pa dvije ispravne tačke iz TC-03 | samo drugi segment | P11: `A → B → C → D → E → D → E → F → G → H → I → J → M → N → D → Y` |
+| **TC-12** | `HaversineRuta_PetTacaka_ZbirJeCetiriSegmenta` | 5 tačaka, širina raste po 0.01 od 43.85 | četiri jednaka koraka | petlja 4 puta, isti prolaz kao P3 |
+
+### 2.3. Dokaz izvršavanja i pokrivenosti
+ **Screenshot Test Runner-a i Code Coverage alata:**
+
+ ![Test Explorer](dodatak_izvjestaju/dzevad/whiteboxtest.png)
+
+ ![Code Coverage](dodatak_izvjestaju/dzevad/codecoveragewhitebox.png)
+
+
+---
+
+## 3. Code Tuning (Optimizacija performansi)
+
+ **Alat korišten za mjerenje:** `[npr. BenchmarkDotNet / Stopwatch (navesti broj iteracija)]`
+
+
+### 3.1. Pregled primijenjenih tehnika i rezultata mjerenja
+
+| Faza / Tehnika tuninga | Git Commit Hash | Opis izmjene (1 rečenica) | Vrijeme izvršavanja ($\mu s$ / $ms$) | Alocirana memorija (B / KB) | McCabe ($V(G)$) | Indeks održavanja (MI) |
+| :--- | :---: | :--- | :---: | :---: | :---: | :---: |
+| **0. Baseline (prije tuninga)** | `[hash]` | Početno stanje metode | `[vrijeme]` | `[memorija]` | `[broj]` | `[broj]` |
+| **1. [Naziv tehnike 1]** | `[hash]` | `[šta je urađeno]` | `[vrijeme]` | `[memorija]` | `[broj]` | `[broj]` |
+| **2. [Naziv tehnike 2]** | `[hash]` | `[šta je urađeno]` | `[vrijeme]` | `[memorija]` | `[broj]` | `[broj]` |
+| **3. [Naziv tehnike 3]** | `[hash]` | `[šta je urađeno]` | `[vrijeme]` | `[memorija]` | `[broj]` | `[broj]` |
+
+### 3.2. Diskusija (Performanse vs. Kvalitet koda)
+ **Git commit hash sa implementiranim promjenama:** `[unijeti hash]`
+ **Kratka analiza (maksimalno 4 rečenice):** `[Prokomentarisati utjecaj tuninga na brzinu/memoriju i objasniti zašto je došlo do promjene McCabe metrike i Indeksa održavanja.]`
+
+---
+
+## 4. Refaktoring
+
+ **Finalni Git commit hash (nakon refaktoringa):** `[unijeti hash]`
+
+### 4.1. Pregled refaktoring koraka po checklisti
+
+| Redni br. | Naziv refaktoring tehnike | Stavka iz checkliste (Predavanje 8-1) | Kratki opis promjene u kodu |
+| :---: | :--- | :--- | :--- |
+| **1.** | `[npr. Extract Method]` | `[npr. Stavka 4 - Preduga metoda]` | `[Izdvojen blok za validaciju u zasebnu metodu]` |
+| **2.** | `[npr. Replace Magic Number]` | `[npr. Stavka 12 - Magični brojevi]` | `[Uvedene konstante za koeficijente]` |
+| **3.** | `[...]` | `[...]` | `[...]` |
+
+### 4.2. Poređenje metrika (Poslije tuninga vs. Poslije refaktoringa)
+
+| Metrika (Code Metrics) | Poslije Code Tuninga (Faza 3) | Poslije Refaktoringa (Faza 4) | Promjena ($\Delta$) |
+| :--- | :---: | :---: | :---: |
+| **Ciklomatska kompleksnost ($V(G)$)** | `[broj]` | `[broj]` | `[npr. -4]` |
+| **Broj linija koda (LOC)** | `[broj]` | `[broj]` | `[npr. -12]` |
+| **Indeks održavanja (MI)** | `[broj]` | `[broj]` | `[npr. +15]` |
+
+ **Screenshot finalnog stanja Code Metrics alata:**
+  `(slika)`
+
+### 4.3. Zaključak o refaktoringu
+ **Kratka analiza (maksimalno 3 rečenice):** `[Kako je refaktoring utjecao na čitljivost i metrike?]`

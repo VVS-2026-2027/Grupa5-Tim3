@@ -660,4 +660,44 @@ public class SmartPlannerController : Controller
 
         return R * c;
     }
+
+    internal static double HaversineRuta(
+        IReadOnlyList<(double Lat, double Lon)> tacke,
+        double maxSegmentMetara)
+    {
+        if (tacke == null || tacke.Count < 2)
+            return 0;
+
+        const double R = 6371000.0;
+        double ukupno = 0;
+
+        for (int i = 1; i < tacke.Count; i++)
+        {
+            double lat1 = tacke[i - 1].Lat;
+            double lon1 = tacke[i - 1].Lon;
+            double lat2 = tacke[i].Lat;
+            double lon2 = tacke[i].Lon;
+
+            if (Math.Abs(lat1) > 90 || Math.Abs(lat2) > 90)
+                continue;
+
+            if (Math.Abs(lon1) > 180 || Math.Abs(lon2) > 180)
+                continue;
+
+            double dLat = (lat2 - lat1) * Math.PI / 180.0;
+            double dLon = (lon2 - lon1) * Math.PI / 180.0;
+            double a = Math.Sin(dLat / 2) * Math.Sin(dLat / 2)
+                       + Math.Cos(lat1 * Math.PI / 180.0)
+                       * Math.Cos(lat2 * Math.PI / 180.0)
+                       * Math.Sin(dLon / 2) * Math.Sin(dLon / 2);
+            double d = R * 2 * Math.Atan2(Math.Sqrt(a), Math.Sqrt(1 - a));
+
+            if (maxSegmentMetara > 0 && d > maxSegmentMetara)
+                ukupno += maxSegmentMetara;
+            else if (d > 0)
+                ukupno += d;
+        }
+
+        return ukupno;
+    }
 }
