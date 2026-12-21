@@ -207,39 +207,56 @@ public class AccountController : Controller
         var model = new ResetPasswordViewModel { Token = token, Email = email };
         return View(model);
     }
+   
+
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> ResetPassword(ResetPasswordViewModel model)
     {
-        if (!ModelState.IsValid)
-            return View(model);
+        if (!ModelState.IsValid)                                                  // [1]
+            return View(model);                                                   // [2]
 
         var user = await _userManager.FindByEmailAsync(model.Email);
-        if (user == null)
-            return RedirectToAction("ResetPasswordConfirmation");
+        if (user == null)                                                         // [3]
+            return RedirectToAction("ResetPasswordConfirmation");                 // [4]
+
+        // NOVO - prazan token se odbija odmah, bez pokušaja dekodiranja
+        if (string.IsNullOrWhiteSpace(model.Token))                               // [5]
+        {
+            ModelState.AddModelError("", "Invalid or corrupted reset link.");
+            return View(model);                                                   // [6]
+        }
 
         string decodedToken;
         try
         {
-            var bytes = WebEncoders.Base64UrlDecode(model.Token);
+            var bytes = WebEncoders.Base64UrlDecode(model.Token);                 // [7]
             decodedToken = Encoding.UTF8.GetString(bytes);
         }
         catch
         {
             ModelState.AddModelError("", "Invalid or corrupted reset link.");
-            return View(model);
+            return View(model);                                                   // [8]
         }
 
         var result = await _userManager.ResetPasswordAsync(user, decodedToken, model.Password);
 
-        if (result.Succeeded)
-            return RedirectToAction("ResetPasswordConfirmation");
+        if (result.Succeeded)                                                     // [9]
+            return RedirectToAction("ResetPasswordConfirmation");                 // [10]
 
-        foreach (var error in result.Errors)
-            ModelState.AddModelError("", error.Description);
+        foreach (var error in result.Errors)                                      // [11]
+        {
+            // NOVO - istekao/neispravan token dobija jasniju poruku
+            if (error.Code == "InvalidToken")                                     // [12]
+                ModelState.AddModelError("",
+                    "This reset link has expired. Please request a new one.");    // [13]
+            else
+                ModelState.AddModelError("", error.Description);                  // [14]
+        }
 
-        return View(model);
-    }
+        return View(model);                                                       // [15]
+    }                                                                             // [16] kraj
+
 
     [HttpGet]
     public async Task<IActionResult> SwitchAccount()
