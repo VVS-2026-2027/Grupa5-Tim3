@@ -17,6 +17,10 @@ public class AccountController : Controller
     private readonly UserManager<User> _userManager;
     private readonly ApplicationDbContext _context;
     private readonly IEmailService _emailService;
+    private const string PorukaNeispravanLink = "Invalid or corrupted reset link.";
+    private const string PorukaIstekaoLink = "This reset link has expired. Please request a new one.";
+    private const string KodIstekaoToken = "InvalidToken";
+    private const string AkcijaPotvrdaReseta = nameof(ResetPasswordConfirmation);
     public AccountController(
         IUserService userService,
         UserManager<User> userManager,
@@ -461,6 +465,71 @@ public class AccountController : Controller
         return View(model);
     }
 
+
+    [NonAction]
+    public async Task<IActionResult> ResetPassword5(ResetPasswordViewModel model)
+    {
+        if (!ModelState.IsValid)
+            return View(model);
+
+        var user = await _userManager.FindByEmailAsync(model.Email);
+        if (user == null)
+            return RedirectToAction(AkcijaPotvrdaReseta);
+
+        // [R2] + [R3] dekodiranje izdvojeno u posebnu metodu, tri ista bloka greske spojena u jedan
+        if (!TryDekodirajToken(model.Token, out string decodedToken))
+        {
+            ModelState.AddModelError("", PorukaNeispravanLink);
+            return View(model);
+        }
+
+        var result = await _userManager.ResetPasswordAsync(user, decodedToken, model.Password);
+        if (result.Succeeded)
+            return RedirectToAction(AkcijaPotvrdaReseta);
+
+        // [R4] tijelo petlje svedeno na jedan poziv, odluka o poruci izdvojena
+        foreach (var error in result.Errors)
+            ModelState.AddModelError("", PorukaZaGresku(error));
+
+        return View(model);
+    }
+
+    // [R2] Izdvojena metoda: Base64Url dekodiranje tokena (logika iz ResetPassword4, bez izmjena).
+    // Vraca false za prazan token, nemogucu duzinu ili neispravan Base64.
+    private static bool TryDekodirajToken(string? token, out string decodedToken)
+    {
+        decodedToken = "";
+        if (string.IsNullOrWhiteSpace(token))
+            return false;
+
+        int ostatak = token.Length % 4;
+        if (ostatak == 1)   // ovakva duzina ne moze nastati Base64 kodiranjem
+            return false;
+
+        // [R5] uslovni izraz (ostatak == 0 ? ... : ...) zamijenjen jednim izrazom
+        int duzina = token.Length + (4 - ostatak) % 4;
+        char[] znakovi = ArrayPool<char>.Shared.Rent(duzina);
+        byte[] bajtovi = ArrayPool<byte>.Shared.Rent(duzina / 4 * 3);
+
+        token.AsSpan().CopyTo(znakovi);
+        znakovi.AsSpan(0, token.Length).Replace('-', '+');
+        znakovi.AsSpan(0, token.Length).Replace('_', '/');
+        znakovi.AsSpan(token.Length, duzina - token.Length).Fill('=');
+
+        bool ispravan = Convert.TryFromBase64Chars(znakovi.AsSpan(0, duzina), bajtovi, out int upisano);
+        if (ispravan)
+            decodedToken = Encoding.UTF8.GetString(bajtovi, 0, upisano);
+
+        ArrayPool<char>.Shared.Return(znakovi, clearArray: true);
+        ArrayPool<byte>.Shared.Return(bajtovi, clearArray: true);
+        return ispravan;
+    }
+
+    // [R4] Izdvojena metoda: koja poruka se prikazuje korisniku za gresku iz Identity-ja.
+    private static string PorukaZaGresku(IdentityError error)
+    {
+        return error.Code == KodIstekaoToken ? PorukaIstekaoLink : error.Description;
+    }
 
     [HttpGet]
     public async Task<IActionResult> SwitchAccount()
