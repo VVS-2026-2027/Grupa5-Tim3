@@ -119,9 +119,9 @@ P11. Tri tačke, prva širina 91, druge dvije ispravne: A → B → C → D → 
 | Faza / Tehnika tuninga | Git Commit Hash | Opis izmjene (1 rečenica) | Vrijeme izvršavanja ($\mu s$ / $ms$) | Alocirana memorija (B / KB) | McCabe ($V(G)$) | Indeks održavanja (MI) |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: |
 | **0. Baseline (prije tuninga)** | `b624253` | Početno stanje metode `HaversineRuta`. | `177,256 ms / 1000 poziva` | `40 B ukupno (0,040 B/pozivu)` | `11` | `51` |
-| **1. Minimiziranje posla u petlji** | `b94b2ba ` | `HaversineRuta2`: radijani i `Cos(širine)` računaju se jednom po tački, prije petlje segmenata, u tri niza. | `105,568 ms / 1000 poziva` | `36.072.040 B ukupno (36.072 B/pozivu)` | `12` | `45` |
-| **2. Niz umjesto liste** | `[hash]` | `HaversineRuta3`: lista tupleova zamijenjena je sa dva niza `double[]`. Radijani i `Cos` ostaju kao u tuning 1. | `78,393 ms / 1000 poziva` | `36.072.040 B ukupno (36.072 B/pozivu)` | `14` | `45` |
-| **3. [Naziv tehnike 3]** | `[hash]` | `[šta je urađeno]` | `[vrijeme]` | `[memorija]` | `[broj]` | `[broj]` |
+| **1. Minimiziranje posla u petlji** | `b94b2ba` | `HaversineRuta2`: radijani i `Cos(širine)` računaju se jednom po tački, prije petlje segmenata, u tri niza. | `105,568 ms / 1000 poziva` | `36.072.040 B ukupno (36.072 B/pozivu)` | `12` | `45` |
+| **2. Niz umjesto liste** | `c9419f8` | `HaversineRuta3`: lista tupleova zamijenjena je sa dva niza `double[]`. Radijani i `Cos` ostaju kao u tuning 1. | `78,393 ms / 1000 poziva` | `36.072.040 B ukupno (36.072 B/pozivu)` | `14` | `45` |
+| **3. stackalloc / Span i Math.SinCos** | `[hash]` | `HaversineRuta4`: tri pomoćna niza prelaze na stog preko `stackalloc` i `Span<double>`, a sinus i kosinus računaju se pozivom `Math.SinCos`. | `141,782 ms / 1000 poziva` | `40 B ukupno (0,040 B/pozivu)` | `17` | `44` |
 
 Dokazi o izvrsavanju testova (Release konfiguracija):
 
@@ -131,10 +131,11 @@ Dokazi o izvrsavanju testova (Release konfiguracija):
 
  ![Tuning 2 benchmark](dodatak_izvjestaju/dzevad/Tuning2ViA.png)
 
- ![Code Metrics tuning 2](dodatak_izvjestaju/dzevad/code_metrics_tuning2.png)
+ ![Tuning 3 benchmark](dodatak_izvjestaju/dzevad/Tuning3ViA.png)
+
 ### 3.2. Diskusija (Performanse vs. Kvalitet koda)
  **Git commit hash sa implementiranim promjenama:** `[unijeti hash]`
- **Kratka analiza (maksimalno 4 rečenice):** `[Prokomentarisati utjecaj tuninga na brzinu/memoriju i objasniti zašto je došlo do promjene McCabe metrike i Indeksa održavanja.]`
+ **Kratka analiza (maksimalno 4 rečenice):** Prve dvije tehnike spustile su vrijeme sa 177,256 ms na 78,393 ms za 1000 poziva, ali su alokacije porasle na 36.072 B po pozivu jer se radijani i kosinusi spremaju u tri nova niza. Treća tehnika vratila je alokacije na 40 B ukupno, isto kao baseline, jer ti nizovi više ne idu na heap. Vrijeme treće tehnike je 141,782 ms, sporije od tuninga 2, jer `Math.SinCos` u petlji segmenata računa i kosinus koji se odbacuje, a tri provjere dužine rute dodaju posao prije petlje. Ciklomatska kompleksnost porasla je sa 11 na 17 zbog nove petlje, dodatnih provjera ulaza i te tri provjere, a indeks održavanja pao je sa 51 na 44 jer je metoda duža i ima više grananja.
 
 ---
 
