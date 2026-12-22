@@ -752,4 +752,58 @@ public class SmartPlannerController : Controller
 
         return ukupno;
     }
+
+    // VVS projekat II, tuning 2: umjesto liste tupleova koriste se dva niza double[].
+    // Radijani i Cos(sirine) se i dalje racunaju jednom po tacki, kao u HaversineRuta2.
+    internal static double HaversineRuta3(
+        double[] lat,
+        double[] lon,
+        double maxSegmentMetara)
+    {
+        if (lat == null || lon == null || lat.Length < 2 || lon.Length != lat.Length)
+            return 0;
+
+        int n = lat.Length;
+        var latRad = new double[n];
+        var lonRad = new double[n];
+        var cosLat = new double[n];
+        for (int i = 0; i < n; i++)
+        {
+            latRad[i] = lat[i] * Math.PI / 180.0;
+            lonRad[i] = lon[i] * Math.PI / 180.0;
+            cosLat[i] = Math.Cos(latRad[i]);
+        }
+
+        const double R = 6371000.0;
+        double ukupno = 0;
+
+        for (int i = 1; i < n; i++)
+        {
+            double lat1 = lat[i - 1];
+            double lon1 = lon[i - 1];
+            double lat2 = lat[i];
+            double lon2 = lon[i];
+
+            if (Math.Abs(lat1) > 90 || Math.Abs(lat2) > 90)
+                continue;
+
+            if (Math.Abs(lon1) > 180 || Math.Abs(lon2) > 180)
+                continue;
+
+            double dLat = latRad[i] - latRad[i - 1];
+            double dLon = lonRad[i] - lonRad[i - 1];
+            double sinDLat = Math.Sin(dLat / 2);
+            double sinDLon = Math.Sin(dLon / 2);
+            double a = sinDLat * sinDLat
+                       + cosLat[i - 1] * cosLat[i] * sinDLon * sinDLon;
+            double d = R * 2 * Math.Atan2(Math.Sqrt(a), Math.Sqrt(1 - a));
+
+            if (maxSegmentMetara > 0 && d > maxSegmentMetara)
+                ukupno += maxSegmentMetara;
+            else if (d > 0)
+                ukupno += d;
+        }
+
+        return ukupno;
+    }
 }

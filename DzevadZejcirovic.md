@@ -6,7 +6,6 @@
 * **Analizirana metoda:** `SmartPlannerController.HaversineRuta(IReadOnlyList<(double Lat, double Lon)>, double)` 
 
 
-> **Napomena za studente:** Popunjavajte isključivo polja označena u uglastim zagradama `[...]`. Držite se ograničenja broja rečenica - duži generički tekstovi se neće čitati niti bodovati. Svi dokazi (slike, logovi) moraju biti commitovani u repozitorij u folderu `/dodatak_izvjestaju/ime_studenta`.
 
 ---
 
@@ -120,10 +119,19 @@ P11. Tri tačke, prva širina 91, druge dvije ispravne: A → B → C → D → 
 | Faza / Tehnika tuninga | Git Commit Hash | Opis izmjene (1 rečenica) | Vrijeme izvršavanja ($\mu s$ / $ms$) | Alocirana memorija (B / KB) | McCabe ($V(G)$) | Indeks održavanja (MI) |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: |
 | **0. Baseline (prije tuninga)** | `b624253` | Početno stanje metode `HaversineRuta`. | `177,256 ms / 1000 poziva` | `40 B ukupno (0,040 B/pozivu)` | `11` | `51` |
-| **1. Minimiziranje posla u petlji** | ` ` | `HaversineRuta2`: radijani i `Cos(širine)` računaju se jednom po tački, prije petlje segmenata, u tri niza. | `105,568 ms / 1000 poziva` | `36.072.040 B ukupno (36.072 B/pozivu)` | `12` | `45` |
-| **2. [Naziv tehnike 2]** | `[hash]` | `[šta je urađeno]` | `[vrijeme]` | `[memorija]` | `[broj]` | `[broj]` |
+| **1. Minimiziranje posla u petlji** | `b94b2ba ` | `HaversineRuta2`: radijani i `Cos(širine)` računaju se jednom po tački, prije petlje segmenata, u tri niza. | `105,568 ms / 1000 poziva` | `36.072.040 B ukupno (36.072 B/pozivu)` | `12` | `45` |
+| **2. Niz umjesto liste** | `[hash]` | `HaversineRuta3`: lista tupleova zamijenjena je sa dva niza `double[]`. Radijani i `Cos` ostaju kao u tuning 1. | `78,393 ms / 1000 poziva` | `36.072.040 B ukupno (36.072 B/pozivu)` | `14` | `45` |
 | **3. [Naziv tehnike 3]** | `[hash]` | `[šta je urađeno]` | `[vrijeme]` | `[memorija]` | `[broj]` | `[broj]` |
 
+Dokazi o izvrsavanju testova (Release konfiguracija):
+
+ ![Baseline benchmark](dodatak_izvjestaju/dzevad/BaselineViL.png)
+
+ ![Tuning 1 benchmark](dodatak_izvjestaju/dzevad/Tuning1ViA.png)
+
+ ![Tuning 2 benchmark](dodatak_izvjestaju/dzevad/Tuning2ViA.png)
+
+ ![Code Metrics tuning 2](dodatak_izvjestaju/dzevad/code_metrics_tuning2.png)
 ### 3.2. Diskusija (Performanse vs. Kvalitet koda)
  **Git commit hash sa implementiranim promjenama:** `[unijeti hash]`
  **Kratka analiza (maksimalno 4 rečenice):** `[Prokomentarisati utjecaj tuninga na brzinu/memoriju i objasniti zašto je došlo do promjene McCabe metrike i Indeksa održavanja.]`
