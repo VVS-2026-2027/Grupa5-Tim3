@@ -16,16 +16,16 @@ Originalni Haversine ima ciklomatsku kompleksnost 1 i nema ni if ni petlju. Prij
 
 ## 1. McCabe metrika i kontrolni graf 
 
-**Početni Git commit hash (baseline):** `[unijeti hash, npr. a1b2c3d]`
+**Početni Git commit hash (baseline):** `b624253`
 
 ### 1.1. Poređenje ručnog proračuna i IDE alata
 
 | Metrika | Ručni proračun | Rezultat IDE alata (Code Metrics) | Napomena / Razlika |
 | :--- | :---: | :---: | :--- |
-| **Ciklomatska kompleksnost ($V(G)$)** | `[broj]` | `[broj]` | `[npr. Identično / Razlika zbog...]` |
-| **Broj linija koda (LOC)** | - | `[broj]` | - |
-| **Indeks održavanja (MI)** | - | `[broj]` | - |
-| **Dubina nasljeđivanja / Coupling** | - | `[broj]` | - |
+| **Ciklomatska kompleksnost ($V(G)$)** | 11 | 11 | Identično |
+| **Broj linija koda (LOC)** | - | 39 | Izvornih linija. Izvršnih je 17. |
+| **Indeks održavanja (MI)** | - | 51 | - |
+| **Dubina nasljeđivanja / Coupling** | - | 1 / 3 | Dubina je za klasu, coupling za metodu. |
 
 ### 1.2. Kontrolni graf i IDE Code Metrics
 * **Rukom nacrtan kontrolni graf (CFG):** 
@@ -69,7 +69,7 @@ P11. Tri tačke, prva širina 91, druge dvije ispravne: A → B → C → D → 
 
 ## 2. White-box testiranje
 
- **Git commit hash sa implementiranim testovima:** `[unijeti hash]`
+ **Git commit hash sa implementiranim testovima:** `b624253`
 
 ### 2.1. Primijenjene tehnike i pokrivenost (Code Coverage)
 
@@ -112,15 +112,15 @@ P11. Tri tačke, prva širina 91, druge dvije ispravne: A → B → C → D → 
 
 ## 3. Code Tuning (Optimizacija performansi)
 
- **Alat korišten za mjerenje:** `[npr. BenchmarkDotNet / Stopwatch (navesti broj iteracija)]`
+ **Alat korišten za mjerenje:** `Stopwatch` i `GC.GetAllocatedBytesForCurrentThread`. Ruta od 1500 tačaka, 200 poziva zagrijavanja, zatim tri mjerenja po 1000 poziva. U tabelu ide medijan. Konfiguracija Release.
 
 
 ### 3.1. Pregled primijenjenih tehnika i rezultata mjerenja
 
 | Faza / Tehnika tuninga | Git Commit Hash | Opis izmjene (1 rečenica) | Vrijeme izvršavanja ($\mu s$ / $ms$) | Alocirana memorija (B / KB) | McCabe ($V(G)$) | Indeks održavanja (MI) |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: |
-| **0. Baseline (prije tuninga)** | `[hash]` | Početno stanje metode | `[vrijeme]` | `[memorija]` | `[broj]` | `[broj]` |
-| **1. [Naziv tehnike 1]** | `[hash]` | `[šta je urađeno]` | `[vrijeme]` | `[memorija]` | `[broj]` | `[broj]` |
+| **0. Baseline (prije tuninga)** | `b624253` | Početno stanje metode `HaversineRuta`. | `177,256 ms / 1000 poziva` | `40 B ukupno (0,040 B/pozivu)` | `11` | `51` |
+| **1. Minimiziranje posla u petlji** | ` ` | `HaversineRuta2`: radijani i `Cos(širine)` računaju se jednom po tački, prije petlje segmenata, u tri niza. | `105,568 ms / 1000 poziva` | `36.072.040 B ukupno (36.072 B/pozivu)` | `12` | `45` |
 | **2. [Naziv tehnike 2]** | `[hash]` | `[šta je urađeno]` | `[vrijeme]` | `[memorija]` | `[broj]` | `[broj]` |
 | **3. [Naziv tehnike 3]** | `[hash]` | `[šta je urađeno]` | `[vrijeme]` | `[memorija]` | `[broj]` | `[broj]` |
 
