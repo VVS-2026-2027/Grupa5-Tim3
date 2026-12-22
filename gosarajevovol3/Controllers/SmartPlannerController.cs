@@ -224,7 +224,7 @@ public class SmartPlannerController : Controller
         {
             var currentDate = input.ArrivalDate.Date.AddDays(day - 1);
 
-            int hospitalitySlots = CalculateHospitalitySlots(input);
+            int hospitalitySlots = CalculateHospitalitySlotsRefactored(input);
             int attractionSlots = LocationsPerDay - hospitalitySlots;
 
             var attrPool = attractions
@@ -425,18 +425,223 @@ public class SmartPlannerController : Controller
 
     internal int CalculateHospitalitySlots(SmartPlannerInputViewModel input)
     {
-        int totalScore = input.HistoryScore + input.NatureScore +
-                         input.CultureScore + input.FoodScore + input.NightlifeScore;
+        ArgumentNullException.ThrowIfNull(input);
 
-        int hospitalityScore = input.FoodScore + input.NightlifeScore;
+        // Pocetna prosirena verzija: validacija i odvojeni prolazi kroz ocjene.
+        var scores = new List<int>
+        {
+            input.HistoryScore,
+            input.NatureScore,
+            input.CultureScore,
+            input.FoodScore,
+            input.NightlifeScore
+        };
 
-        if (totalScore == 0)
-            return 1;
+        for (int i = 0; i < scores.Count; i++)
+        {
+            if (scores[i] < 1 || scores[i] > 5)
+                throw new ArgumentOutOfRangeException(nameof(input), "Ocjene moraju biti od 1 do 5.");
+        }
 
-        double ratio = (double)hospitalityScore / totalScore;
-        int slots = (int)Math.Round(ratio * LocationsPerDay);
+        int totalScore = scores.Sum();
+        int hospitalityScore = 0;
+        for (int i = 0; i < scores.Count; i++)
+        {
+            if (i == 3)
+                hospitalityScore += scores[i];
+            else if (i == 4)
+                hospitalityScore += scores[i];
+        }
 
-        return Math.Clamp(slots, 1, 3);
+        int slots = (int)Math.Round((double)hospitalityScore / totalScore * LocationsPerDay);
+        if (slots > 3)
+            return 3;
+        return Math.Max(1, slots);
+    }
+
+
+    // Code Tuning 1: validacija i racunanje zbirova u jednom prolazu.
+    internal int CalculateHospitalitySlots1(SmartPlannerInputViewModel input)
+    {
+        ArgumentNullException.ThrowIfNull(input);
+
+        var scores = new List<int>
+        {
+            input.HistoryScore,
+            input.NatureScore,
+            input.CultureScore,
+            input.FoodScore,
+            input.NightlifeScore
+        };
+
+        int totalScore = 0;
+        int hospitalityScore = 0;
+
+        for (int i = 0; i < scores.Count; i++)
+        {
+            int score = scores[i];
+
+            if (score < 1 || score > 5)
+                throw new ArgumentOutOfRangeException(
+                    nameof(input), "Ocjene moraju biti od 1 do 5.");
+
+            totalScore += score;
+
+            if (i == 3)
+                hospitalityScore += score;
+            else if (i == 4)
+                hospitalityScore += score;
+        }
+
+        int slots = (int)Math.Round(
+            (double)hospitalityScore / totalScore * LocationsPerDay);
+
+        if (slots > 3)
+            return 3;
+
+        return Math.Max(1, slots);
+    }
+
+    // Code Tuning 2: niz int[] umjesto List<int>.
+    internal int CalculateHospitalitySlots2(SmartPlannerInputViewModel input)
+    {
+        ArgumentNullException.ThrowIfNull(input);
+
+        int[] scores =
+        {
+            input.HistoryScore,
+            input.NatureScore,
+            input.CultureScore,
+            input.FoodScore,
+            input.NightlifeScore
+        };
+
+        int totalScore = 0;
+        int hospitalityScore = 0;
+
+        for (int i = 0; i < scores.Length; i++)
+        {
+            int score = scores[i];
+
+            if (score < 1 || score > 5)
+                throw new ArgumentOutOfRangeException(
+                    nameof(input), "Ocjene moraju biti od 1 do 5.");
+
+            totalScore += score;
+
+            if (i == 3)
+                hospitalityScore += score;
+            else if (i == 4)
+                hospitalityScore += score;
+        }
+
+        int slots = (int)Math.Round(
+            (double)hospitalityScore / totalScore * LocationsPerDay);
+
+        if (slots > 3)
+            return 3;
+
+        return Math.Max(1, slots);
+    }
+
+    // Code Tuning 3: stackalloc i Span<int> umjesto heap niza.
+    internal int CalculateHospitalitySlots3(SmartPlannerInputViewModel input)
+    {
+        ArgumentNullException.ThrowIfNull(input);
+
+        Span<int> scores = stackalloc int[]
+        {
+            input.HistoryScore,
+            input.NatureScore,
+            input.CultureScore,
+            input.FoodScore,
+            input.NightlifeScore
+        };
+
+        int totalScore = 0;
+        int hospitalityScore = 0;
+
+        for (int i = 0; i < scores.Length; i++)
+        {
+            int score = scores[i];
+
+            if (score < 1 || score > 5)
+                throw new ArgumentOutOfRangeException(
+                    nameof(input), "Ocjene moraju biti od 1 do 5.");
+
+            totalScore += score;
+
+            if (i == 3)
+                hospitalityScore += score;
+            else if (i == 4)
+                hospitalityScore += score;
+        }
+
+        int slots = (int)Math.Round(
+            (double)hospitalityScore / totalScore * LocationsPerDay);
+
+        if (slots > 3)
+            return 3;
+
+        return Math.Max(1, slots);
+    }
+
+    // Refaktoring: izdvajanje sabiranja i validacije,
+    // imenovane konstante i jednostavniji uslovi.
+    internal int CalculateHospitalitySlotsRefactored(
+        SmartPlannerInputViewModel input)
+    {
+        ArgumentNullException.ThrowIfNull(input);
+
+        const int MinSlots = 1;
+        const int MaxSlots = 3;
+
+        ReadOnlySpan<int> scores = stackalloc int[]
+        {
+            input.HistoryScore,
+            input.NatureScore,
+            input.CultureScore,
+            input.FoodScore,
+            input.NightlifeScore
+        };
+
+        int totalScore = SumAndValidateScores(
+            scores, nameof(input), out int hospitalityScore);
+
+        int slots = (int)Math.Round(
+            (double)hospitalityScore / totalScore * LocationsPerDay);
+
+        return Math.Clamp(slots, MinSlots, MaxSlots);
+    }
+
+    // Extract Method: validacija i sabiranje ocjena.
+    private static int SumAndValidateScores(
+        ReadOnlySpan<int> scores,
+        string parameterName,
+        out int hospitalityScore)
+    {
+        const int MinScore = 1;
+        const int MaxScore = 5;
+        const int FirstHospitalityIndex = 3;
+
+        int totalScore = 0;
+        hospitalityScore = 0;
+
+        for (int i = 0; i < scores.Length; i++)
+        {
+            int score = scores[i];
+
+            if (score < MinScore || score > MaxScore)
+                throw new ArgumentOutOfRangeException(
+                    parameterName, "Ocjene moraju biti od 1 do 5.");
+
+            totalScore += score;
+
+            if (i >= FirstHospitalityIndex)
+                hospitalityScore += score;
+        }
+
+        return totalScore;
     }
 
     internal static double Haversine(double lat1, double lon1, double lat2, double lon2)
@@ -454,5 +659,45 @@ public class SmartPlannerController : Controller
         double c = 2 * Math.Atan2(Math.Sqrt(a), Math.Sqrt(1 - a));
 
         return R * c;
+    }
+
+    internal static double HaversineRuta(
+        IReadOnlyList<(double Lat, double Lon)> tacke,
+        double maxSegmentMetara)
+    {
+        if (tacke == null || tacke.Count < 2)
+            return 0;
+
+        const double R = 6371000.0;
+        double ukupno = 0;
+
+        for (int i = 1; i < tacke.Count; i++)
+        {
+            double lat1 = tacke[i - 1].Lat;
+            double lon1 = tacke[i - 1].Lon;
+            double lat2 = tacke[i].Lat;
+            double lon2 = tacke[i].Lon;
+
+            if (Math.Abs(lat1) > 90 || Math.Abs(lat2) > 90)
+                continue;
+
+            if (Math.Abs(lon1) > 180 || Math.Abs(lon2) > 180)
+                continue;
+
+            double dLat = (lat2 - lat1) * Math.PI / 180.0;
+            double dLon = (lon2 - lon1) * Math.PI / 180.0;
+            double a = Math.Sin(dLat / 2) * Math.Sin(dLat / 2)
+                       + Math.Cos(lat1 * Math.PI / 180.0)
+                       * Math.Cos(lat2 * Math.PI / 180.0)
+                       * Math.Sin(dLon / 2) * Math.Sin(dLon / 2);
+            double d = R * 2 * Math.Atan2(Math.Sqrt(a), Math.Sqrt(1 - a));
+
+            if (maxSegmentMetara > 0 && d > maxSegmentMetara)
+                ukupno += maxSegmentMetara;
+            else if (d > 0)
+                ukupno += d;
+        }
+
+        return ukupno;
     }
 }
