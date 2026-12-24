@@ -160,7 +160,7 @@ P11. Tri tačke, prva širina 91, druge dvije ispravne: A → B → C → D → 
 
 | Faza / Tehnika tuninga | Git Commit Hash | Opis izmjene (1 rečenica) | Vrijeme izvršavanja ($\mu s$ / $ms$) | Alocirana memorija (B / KB) | McCabe ($V(G)$) | Indeks održavanja (MI) |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: |
-| **0. Baseline (prije tuninga)** | `b624253` | Početno stanje metode `HaversineRuta`. | `430,153 ms / 5000 poziva` | `40 B ukupno (0,008 B/pozivu)` | `11` | `51` |
+| **0. Baseline (prije tuninga)** | `b624253` | Početno stanje metode `HaversineRuta`. | `438,153 ms / 5000 poziva` | `40 B ukupno (0,008 B/pozivu)` | `11` | `51` |
 | **1. Minimiziranje posla u petlji** | `b94b2ba` | `HaversineRuta2`: radijani i `Cos(širine)` računaju se jednom po tački, prije petlje segmenata, u tri niza. | `395,171 ms / 5000 poziva` | `180.360.040 B ukupno (36.072 B/pozivu)` | `12` | `45` |
 | **2. Niz umjesto liste** | `c9419f8` | `HaversineRuta3`: lista tupleova zamijenjena je sa dva niza `double[]`. Radijani i `Cos` ostaju kao u tuning 1. | `351,176 ms / 5000 poziva` | `180.360.040 B ukupno (36.072 B/pozivu)` | `14` | `45` |
 | **3. stackalloc / Span i Math.SinCos** | `98f30c7` | `HaversineRuta4`: tri pomoćna niza prelaze na stog preko `stackalloc` i `Span<double>`, a sinus i kosinus računaju se pozivom `Math.SinCos`. | `716,213 ms / 5000 poziva` | `40 B ukupno (0,008 B/pozivu)` | `17` | `44` |
@@ -175,9 +175,11 @@ Dokazi o izvrsavanju testova (Release konfiguracija):
 
  ![Tuning 3 benchmark](dodatak_izvjestaju/dzevad/Tuning3ViA.png)
 
+ ![Code Metrics za HaversineRuta, HaversineRuta2, HaversineRuta3 i HaversineRuta4](dodatak_izvjestaju/dzevad/codemetrics1234.png)
+
 ### 3.2. Diskusija (Performanse vs. Kvalitet koda)
  **Git commit hash sa implementiranim promjenama:** `98f30c7`
- **Kratka analiza (maksimalno 4 rečenice):** Prve dvije tehnike spustile su vrijeme sa 430,153 ms na 351,176 ms za 5000 poziva, ali su alokacije porasle na 180.360.040 B ukupno jer se radijani i kosinusi spremaju u tri nova niza. Treća tehnika vratila je alokacije na 40 B ukupno, isto kao baseline, jer ti nizovi više ne idu na heap. Vrijeme treće tehnike je 716,213 ms, sporije i od baselinea i od tuninga 2, jer `Math.SinCos` u petlji segmenata računa i kosinus koji se odbacuje, a dodatne provjere ulaza rade prije petlje. Ciklomatska kompleksnost porasla je sa 11 na 17 zbog nove petlje i dodatnih provjera ulaza, a indeks održavanja pao je sa 51 na 44 jer je metoda duža i ima više grananja.
+ **Kratka analiza (maksimalno 4 rečenice):** Prve dvije tehnike spustile su vrijeme sa 438,153 ms na 351,176 ms za 5000 poziva, ali su alokacije porasle na 180.360.040 B ukupno jer se radijani i kosinusi spremaju u tri nova niza. Treća tehnika vratila je alokacije na 40 B ukupno, isto kao baseline, jer ti nizovi više ne idu na heap. Vrijeme treće tehnike je 716,213 ms, sporije i od baselinea i od tuninga 2, jer `Math.SinCos` u petlji segmenata računa i kosinus koji se odbacuje, a dodatne provjere ulaza rade prije petlje. Ciklomatska kompleksnost porasla je sa 11 na 17 zbog nove petlje i dodatnih provjera ulaza, a indeks održavanja pao je sa 51 na 44 jer je metoda duža i ima više grananja.
 
 ---
 
