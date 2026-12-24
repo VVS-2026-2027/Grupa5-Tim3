@@ -1,0 +1,229 @@
+# Izvještaj – Projektni zadatak II (Verifikacija i validacija softvera)
+
+* **Ime i prezime studenta:** Amina Đuderija
+* **Broj indeksa:** 20040
+* **Tim / Grupa:** Grupa5-Tim3
+* **Analizirana metoda:** `ReviewController.Leave(ReviewFormViewModel model)` – POST (`gosarajevovol3/Controllers/ReviewController.cs`)
+
+---
+
+## 0. Proširenje metode
+
+Prije proširenja metoda je imala ručno izračunatu kompleksnost V(G) = 9, ali nije sadržavala petlju ni algoritam preračunavanja, koje zadatak traži. Zato je nakon spremanja recenzije dodano: učitavanje svih ocjena objekta, `foreach` petlja za sumu, računanje prosjeka zaokruženog na jednu decimalu i `if` koji za prosjek >= 4.5 dodaje oznaku `topRated`. Metoda se kompajlira i postojeći testovi prolaze.
+
+**Prije proširenja** metoda je nakon `SaveChangesAsync()` samo preusmjeravala korisnika:
+
+```csharp
+return RedirectToAction("HospitalityDetails", "ThingsToDo",
+    new { id = model.HospitalityId });
+```
+
+**Poslije proširenja:**
+
+```csharp
+var ratings = await _context.Reviews
+    .Where(r => r.HospitalityId == model.HospitalityId)
+    .Select(r => r.Rating)
+    .ToListAsync();
+
+int sum = 0;
+foreach (int rating in ratings)
+{
+    sum += rating;
+}
+double average = (double)sum / ratings.Count;
+
+var routeValues = new RouteValueDictionary
+{
+    ["id"] = model.HospitalityId,
+    ["average"] = Math.Round(average, 1)
+};
+if (average >= 4.5)
+{
+    routeValues["topRated"] = true;
+}
+
+return RedirectToAction("HospitalityDetails", "ThingsToDo", routeValues);
+```
+
+**Cijela metoda sa brojevima čvorova iz kontrolnog grafa:**
+
+```csharp
+if (User.Identity?.IsAuthenticated != true)                          // 1
+    return RedirectToAction("Login", "Account");                     // 2
+var user = await _context.RegisteredUsers
+    .FirstOrDefaultAsync(u => u.Email == User.Identity.Name);        // 3
+if (user == null)                                                    // 3
+    return RedirectToAction("Login", "Account");                     // 4
+if (model.Rating < 1 || model.Rating > 5)                            // 5, 6
+    ModelState.AddModelError(...);                                   // 7
+if (string.IsNullOrWhiteSpace(model.Comment))                        // 8
+    ModelState.AddModelError(...);                                   // 9
+if (!ModelState.IsValid)                                             // 10
+{
+    ...
+    return View(model);                                              // 11
+}
+if (model.ReviewId.HasValue)                                         // 12
+{
+    var review = await ...;                                          // 13
+    if (review == null) return NotFound();                           // 13, 14
+    ...                                                              // 15
+}
+else
+{
+    _context.Reviews.Add(...);                                       // 16
+}
+await _context.SaveChangesAsync();                                   // 17
+var ratings = await ...;                                             // 17
+int sum = 0;                                                         // 17
+foreach (int rating in ratings)                                      // 18
+{
+    sum += rating;                                                   // 19
+}
+double average = (double)sum / ratings.Count;                        // 20
+var routeValues = new RouteValueDictionary { ... };                  // 20
+if (average >= 4.5)                                                  // 21
+{
+    routeValues["topRated"] = true;                                  // 22
+}
+return RedirectToAction("HospitalityDetails", "ThingsToDo", routeValues); // 23
+                                                                          // 24
+```
+
+## 1. McCabe metrika i kontrolni graf
+
+**Početni Git commit hash (baseline):** `6b37002`
+
+### 1.1. Poređenje ručnog proračuna i IDE alata
+
+| Metrika | Ručni proračun | Rezultat IDE alata (Code Metrics) | Napomena / Razlika |
+| :--- | :---: | :---: | :--- |
+| **Ciklomatska kompleksnost ($V(G)$)** | `11` | `15` | V(G) = E − N + 2 = 33 − 24 + 2 = 11; P + 1 = 10 + 1 = 11. Alat dodatno broji `?.` (2 puta), `??` i `&&`. |
+| **Broj linija koda (LOC)** | - | `74` (izvršnih: `33`) | - |
+| **Indeks održavanja (MI)** | - | `42` | - |
+| **Dubina nasljeđivanja / Coupling** | - | `3` / `28` | Dubina nasljeđivanja odnosi se na klasu `ReviewController`, a coupling na metodu. |
+
+### 1.2. Kontrolni graf i IDE Code Metrics
+* **Rukom nacrtan kontrolni graf (CFG):**
+  ![Kontrolni graf](dodatak_izvjestaju/amina/kontrolni_graf1.jpg)
+* **Screenshot IDE Code Metrics alata:**
+  ![Code Metrics - baseline](dodatak_izvjestaju/amina/code_metrics_baseline.jpg)
+* **Raspisane putanje u kontrolom grafu:**
+  Zbog petlje ukupan broj putanja zavisi od broja recenzija, pa je raspisan bazni skup od V(G) = 11 nezavisnih puteva.
+
+| Put | Putanja (čvorovi) | Opis |
+| :--- | :--- | :--- |
+| P1 | 1-2-24 | korisnik nije prijavljen |
+| P2 | 1-3-4-24 | korisnik ne postoji u bazi |
+| P3 | 1-3-5-6-8-10-12-16-17-18-19-18-20-21-22-23-24 | nova recenzija, prosjek ≥ 4.5 |
+| P4 | 1-3-5-7-8-10-11-24 | ocjena manja od 1 |
+| P5 | 1-3-5-6-7-8-10-11-24 | ocjena veća od 5 |
+| P6 | 1-3-5-6-8-9-10-11-24 | prazan komentar |
+| P7 | 1-3-5-6-8-10-11-24 | `ModelState` neispravan i prije provjera u metodi |
+| P8 | 1-3-5-6-8-10-12-13-14-24 | recenzija za izmjenu nije pronađena |
+| P9 | 1-3-5-6-8-10-12-13-15-17-18-19-18-20-21-22-23-24 | izmjena recenzije, prosjek ≥ 4.5 |
+| P10 | 1-3-5-6-8-10-12-16-17-18-19-18-20-21-23-24 | nova recenzija, prosjek < 4.5 |
+| P11 | 1-3-5-6-8-10-12-13-15-17-18-20-21-23-24 | 0 prolaza kroz petlju (izmjena uz `HospitalityId` bez recenzija, prosjek je `NaN`) |
+
+### 1.3. Diskusija kvaliteta koda
+**Kratka analiza (maksimalno 3 rečenice):** Kompleksnost (ručno 11, alatom 15) prelazi preporučenu granicu 10, pa je za testiranje metode potreban veći broj testnih slučajeva. Indeks održavanja 42 i coupling 28 ukazuju na to da je metoda teška za održavanje i da zavisi od velikog broja tipova. Uzrok je što jedna metoda provjerava korisnika, validira unos, sprema recenziju, računa prosjek i priprema preusmjerenje, pa su to kandidati za izdvajanje tokom refaktoringa.
+
+---
+
+## 2. White-box testiranje
+
+**Git commit hash sa implementiranim testovima:** `4ef81d5`
+
+Testovi: `gosarajevovol3.Tests/Projekat2/Amina/LeaveWhiteBoxTests.cs` (15 testnih metoda, 18 izvršavanja zbog `DataRow`). Koristi se EF Core InMemory baza, nova za svaki test, a prijavljeni korisnik se postavlja preko `TestHelper.SetUser`.
+
+
+### 2.1. Primijenjene tehnike i pokrivenost (Code Coverage)
+
+| Tehnika testiranja | Primjenjiva? (Da/Ne) | Obrazloženje (ako nije primjenjiva) | Naziv unit test metoda u kodu |
+| :--- | :---: | :--- | :--- |
+| **Statement coverage** | `Da` | Minimalni skup od 7 testova izvršava sve iskaze (čvorove). | `TC01_NijePrijavljen_PreusmjeravaNaLogin`, `TC02_KorisnikNePostoji_PreusmjeravaNaLogin`, `TC03_NovaRecenzija_VisokProsjek_TopRated`, `TC04_OcjenaManjaOdJedan_VracaFormu`, `TC06_PrazanKomentar_VracaFormu`, `TC08_RecenzijaZaIzmjenuNijeNadjena_NotFound`, `TC09_IzmjenaRecenzije_VisokProsjek_TopRated` |
+| **Branch (Decision) coverage** | `Da` | Svaka odluka (čvorovi 1, 3, 5, 6, 8, 10, 12, 13, 18, 21) ima ishod T i F. | `TC01_NijePrijavljen_PreusmjeravaNaLogin`, `TC02_KorisnikNePostoji_PreusmjeravaNaLogin`, `TC03_NovaRecenzija_VisokProsjek_TopRated`, `TC04_OcjenaManjaOdJedan_VracaFormu`, `TC05_OcjenaVecaOdPet_VracaFormu`, `TC06_PrazanKomentar_VracaFormu`, `TC08_RecenzijaZaIzmjenuNijeNadjena_NotFound`, `TC09_IzmjenaRecenzije_VisokProsjek_TopRated`, `TC10_NovaRecenzija_NizakProsjek_NijeTopRated` |
+| **Condition coverage** | `Da` | Složeni uslov `Rating < 1 \|\| Rating > 5` (c1, c2) i uslov u LINQ upitu `r.Id == ... && r.RegisteredUserId == ...`. Na nivou prevedenog koda dodatno `?.` i `??`. | `TC04_OcjenaManjaOdJedan_VracaFormu`, `TC05_OcjenaVecaOdPet_VracaFormu`, `TC10_NovaRecenzija_NizakProsjek_NijeTopRated`, `TC08_RecenzijaZaIzmjenuNijeNadjena_NotFound`, `TC09_IzmjenaRecenzije_VisokProsjek_TopRated`, `TC14_NeispravnaOcjenaNepostojeciObjekat_PrazanNaziv`, `TC15_KorisnikBezIdentiteta_PreusmjeravaNaLogin` |
+| **MCDC coverage** | `Da` | N + 1 = 3 testa po uslovu. Za `\|\|`: (T,–)→T, (F,T)→T, (F,F)→F. Za `&&`: (F,–)→F, (T,F)→F, (T,T)→T. Zbog short-circuit evaluacije korišten je masking MCDC. | `TC04_OcjenaManjaOdJedan_VracaFormu`, `TC05_OcjenaVecaOdPet_VracaFormu`, `TC10_NovaRecenzija_NizakProsjek_NijeTopRated`, `TC08_RecenzijaZaIzmjenuNijeNadjena_NotFound`, `TC09_IzmjenaRecenzije_VisokProsjek_TopRated` |
+| **Loop coverage** | `Da` | Jednostavna petlja: 0, 1, 2, m = 5 i 100 prolaza. n−1, n, n+1 nisu primjenjivi jer broj recenzija nema gornju granicu. | `TC11_IzmjenaUzObjekatBezRecenzija_ProsjekNaN`, `TC03_NovaRecenzija_VisokProsjek_TopRated`, `TC12_ViseProlazaKrozPetlju_RacunaProsjek` |
+| **Data flow coverage** | `Da` | Primijenjeno na varijable `sum` i `average`, vidi tabelu ispod. | `TC03_NovaRecenzija_VisokProsjek_TopRated`, `TC09_IzmjenaRecenzije_VisokProsjek_TopRated`, `TC10_NovaRecenzija_NizakProsjek_NijeTopRated`, `TC11_IzmjenaUzObjekatBezRecenzija_ProsjekNaN`, `TC12_ViseProlazaKrozPetlju_RacunaProsjek` |
+| **Path coverage** | `Ne` (potpuna) | Broj puteva zavisi od broja prolaza kroz petlju, pa je neograničen. Pokriven je bazni skup od V(G) = 11 nezavisnih puteva (P1–P11). | `TC01_NijePrijavljen_PreusmjeravaNaLogin`, `TC02_KorisnikNePostoji_PreusmjeravaNaLogin`, `TC03_NovaRecenzija_VisokProsjek_TopRated`, `TC04_OcjenaManjaOdJedan_VracaFormu`, `TC05_OcjenaVecaOdPet_VracaFormu`, `TC06_PrazanKomentar_VracaFormu`, `TC07_ModelStateVecNeispravan_VracaFormu`, `TC08_RecenzijaZaIzmjenuNijeNadjena_NotFound`, `TC09_IzmjenaRecenzije_VisokProsjek_TopRated`, `TC10_NovaRecenzija_NizakProsjek_NijeTopRated`, `TC11_IzmjenaUzObjekatBezRecenzija_ProsjekNaN` |
+
+
+### 2.2. Dizajnirani testni slučajevi (Pregled)
+
+| ID testa | Naziv unit test metode u kodu | Ulazni parametri | Očekivani izlaz / ponašanje | Koju granu / putanju pokriva (čvorovi sa CFG-a) |
+| :--- | :--- | :--- | :--- | :--- |
+| **TC-01** | `TC01_NijePrijavljen_PreusmjeravaNaLogin` | korisnik nije prijavljen | redirect na `Account/Login` | P1: 1-2-24 |
+| **TC-02** | `TC02_KorisnikNePostoji_PreusmjeravaNaLogin` | e-mail `nepoznat@test.ba` | redirect na `Account/Login` | P2: 1-3-4-24 |
+| **TC-03** | `TC03_NovaRecenzija_VisokProsjek_TopRated` | Rating = 5, nova recenzija | prosjek 5.0, `topRated`, 1 recenzija | P3: 1-3-5-6-8-10-12-16-17-18-19-18-20-21-22-23-24 |
+| **TC-04** | `TC04_OcjenaManjaOdJedan_VracaFormu` | Rating = 0 | forma, greška za `Rating` | P4: 1-3-5-7-8-10-11-24 |
+| **TC-05** | `TC05_OcjenaVecaOdPet_VracaFormu` | Rating = 6 | forma, greška za `Rating` | P5: 1-3-5-6-7-8-10-11-24 |
+| **TC-06** | `TC06_PrazanKomentar_VracaFormu` | Rating = 4, Comment = tri razmaka | forma, greška za `Comment` | P6: 1-3-5-6-8-9-10-11-24 |
+| **TC-07** | `TC07_ModelStateVecNeispravan_VracaFormu` | `ModelState` već ima grešku | forma, ništa se ne sprema | P7: 1-3-5-6-8-10-11-24 |
+| **TC-08** | `TC08_RecenzijaZaIzmjenuNijeNadjena_NotFound` | ReviewId = 999; ReviewId = 50 (tuđa) | `NotFound`, ocjena nepromijenjena | P8: 1-3-5-6-8-10-12-13-14-24 |
+| **TC-09** | `TC09_IzmjenaRecenzije_VisokProsjek_TopRated` | ReviewId = 50 (svoja), Rating = 5 | ocjena izmijenjena, prosjek 5.0, `topRated` | P9: 1-3-5-6-8-10-12-13-15-17-18-19-18-20-21-22-23-24 |
+| **TC-10** | `TC10_NovaRecenzija_NizakProsjek_NijeTopRated` | Rating = 3, nova recenzija | prosjek 3.0, bez `topRated` | P10: 1-3-5-6-8-10-12-16-17-18-19-18-20-21-23-24 |
+| **TC-11** | `TC11_IzmjenaUzObjekatBezRecenzija_ProsjekNaN` | ReviewId = 50, HospitalityId = 999 | prosjek `NaN`, bez `topRated` | P11: 1-3-5-6-8-10-12-13-15-17-18-20-21-23-24 |
+| **TC-12** | `TC12_ViseProlazaKrozPetlju_RacunaProsjek` | Rating = 4; ukupno 2, 5, 100 recenzija | prosjek 4.0, bez `topRated` | kao P10, (18-19) se ponavlja 2, 5, 100 puta |
+| **TC-13** | `TC13_ProsjekTacnoNaGranici_TopRated` | postojeća ocjena 4, nova 5 | prosjek 4.5 (granica), `topRated` | kao P3, 2 prolaza kroz petlju |
+| **TC-14** | `TC14_NeispravnaOcjenaNepostojeciObjekat_PrazanNaziv` | Rating = 0, HospitalityId = 999 | forma, `HospitalityName` prazan | P4, uz `h == null` u čvoru 11 |
+| **TC-15** | `TC15_KorisnikBezIdentiteta_PreusmjeravaNaLogin` | `ClaimsPrincipal` bez identiteta | redirect na `Account/Login` | P1, uz `User.Identity == null` |
+
+-Uočeni nedostatak (TC-11): pri izmjeni recenzije `HospitalityId` iz forme se ne provjerava, pa za objekat bez recenzija prosjek postaje `NaN`.
+
+### 2.3. Dokaz izvršavanja i pokrivenosti
+**Screenshot Test Runner-a i Code Coverage alata:**
+
+![Test Explorer - 18 testova](dodatak_izvjestaju/amina/testovi1.png)
+
+![Code Coverage - ReviewController.Leave 100%](dodatak_izvjestaju/amina/pokrivenost1.png)
+
+---
+
+## 3. Code Tuning (Optimizacija performansi)
+
+**Alat korišten za mjerenje:** `[npr. BenchmarkDotNet / Stopwatch (navesti broj iteracija)]`
+
+
+### 3.1. Pregled primijenjenih tehnika i rezultata mjerenja
+
+| Faza / Tehnika tuninga | Git Commit Hash | Opis izmjene (1 rečenica) | Vrijeme izvršavanja ($\mu s$ / $ms$) | Alocirana memorija (B / KB) | McCabe ($V(G)$) | Indeks održavanja (MI) |
+| :--- | :---: | :--- | :---: | :---: | :---: | :---: |
+| **0. Baseline (prije tuninga)** | `[hash]` | Početno stanje metode | `[vrijeme]` | `[memorija]` | `[broj]` | `[broj]` |
+| **1. [Naziv tehnike 1]** | `[hash]` | `[šta je urađeno]` | `[vrijeme]` | `[memorija]` | `[broj]` | `[broj]` |
+| **2. [Naziv tehnike 2]** | `[hash]` | `[šta je urađeno]` | `[vrijeme]` | `[memorija]` | `[broj]` | `[broj]` |
+| **3. [Naziv tehnike 3]** | `[hash]` | `[šta je urađeno]` | `[vrijeme]` | `[memorija]` | `[broj]` | `[broj]` |
+
+### 3.2. Diskusija (Performanse vs. Kvalitet koda)
+**Git commit hash sa implementiranim promjenama:** `[unijeti hash]`
+**Kratka analiza (maksimalno 4 rečenice):** `[Prokomentarisati utjecaj tuninga na brzinu/memoriju i objasniti zašto je došlo do promjene McCabe metrike i Indeksa održavanja.]`
+
+---
+
+## 4. Refaktoring
+
+**Finalni Git commit hash (nakon refaktoringa):** `[unijeti hash]`
+
+### 4.1. Pregled refaktoring koraka po checklisti
+
+| Redni br. | Naziv refaktoring tehnike | Stavka iz checkliste (Predavanje 8-1) | Kratki opis promjene u kodu |
+| :---: | :--- | :--- | :--- |
+| **1.** | `[npr. Extract Method]` | `[npr. Stavka 4 - Preduga metoda]` | `[Izdvojen blok za validaciju u zasebnu metodu]` |
+| **2.** | `[npr. Replace Magic Number]` | `[npr. Stavka 12 - Magični brojevi]` | `[Uvedene konstante za koeficijente]` |
+| **3.** | `[...]` | `[...]` | `[...]` |
+
+### 4.2. Poređenje metrika (Poslije tuninga vs. Poslije refaktoringa)
+
+| Metrika (Code Metrics) | Poslije Code Tuninga (Faza 3) | Poslije Refaktoringa (Faza 4) | Promjena ($\Delta$) |
+| :--- | :---: | :---: | :---: |
+| **Ciklomatska kompleksnost ($V(G)$)** | `[broj]` | `[broj]` | `[npr. -4]` |
+| **Broj linija koda (LOC)** | `[broj]` | `[broj]` | `[npr. -12]` |
+| **Indeks održavanja (MI)** | `[broj]` | `[broj]` | `[npr. +15]` |
+
+**Screenshot finalnog stanja Code Metrics alata:**
+`(slika)`
+
+### 4.3. Zaključak o refaktoringu
+**Kratka analiza (maksimalno 3 rečenice):** `[Kako je refaktoring utjecao na čitljivost i metrike?]`
