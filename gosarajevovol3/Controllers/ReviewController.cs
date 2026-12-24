@@ -96,8 +96,29 @@ public class ReviewController : Controller
 
         await _context.SaveChangesAsync();
 
-        return RedirectToAction("HospitalityDetails", "ThingsToDo",
-            new { id = model.HospitalityId });
+        var ratings = await _context.Reviews
+            .Where(r => r.HospitalityId == model.HospitalityId)
+            .Select(r => r.Rating)
+            .ToListAsync();
+
+        int sum = 0;
+        foreach (int rating in ratings)
+        {
+            sum += rating;
+        }
+        double average = (double)sum / ratings.Count;
+
+        var routeValues = new RouteValueDictionary
+        {
+            ["id"] = model.HospitalityId,
+            ["average"] = Math.Round(average, 1)
+        };
+        if (average >= 4.5)
+        {
+            routeValues["topRated"] = true;
+        }
+
+        return RedirectToAction("HospitalityDetails", "ThingsToDo", routeValues);
     }
 
     // POST: brisanje vlastite recenzije
