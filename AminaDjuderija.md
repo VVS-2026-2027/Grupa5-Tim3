@@ -184,21 +184,24 @@ Testovi: `gosarajevovol3.Tests/Projekat2/Amina/LeaveWhiteBoxTests.cs` (15 testni
 
 ## 3. Code Tuning (Optimizacija performansi)
 
-**Alat korišten za mjerenje:** `[npr. BenchmarkDotNet / Stopwatch (navesti broj iteracija)]`
+**Alat korišten za mjerenje:** `Stopwatch` + `GC.GetTotalAllocatedBytes(true)` u testu `LeaveBenchmarkTests.Mjerenje` (Release konfiguracija): 200 poziva zagrijavanja po verziji, zatim 15 krugova × 100 poziva po verziji; verzije se mjere naizmjenično u svakom krugu i uzima se medijana. Ulaz: izmjena postojeće recenzije (da baza ne raste između poziva) za objekat sa 500 recenzija, EF Core InMemory baza. Vrijednosti u tabeli su iz istog pokretanja ([`mjerenje_tuning3.png`](dodatak_izvjestaju/amina/mjerenje_tuning3.png)); pojedinačna mjerenja po fazama: [`mjerenje_tuning1.png`](dodatak_izvjestaju/amina/mjerenje_tuning1.png), [`mjerenje_tuning2.png`](dodatak_izvjestaju/amina/mjerenje_tuning2.png); metrike po fazama: [`code_metrics_tuning1.jpg`](dodatak_izvjestaju/amina/code_metrics_tuning1.jpg), [`code_metrics_tuning2.jpg`](dodatak_izvjestaju/amina/code_metrics_tuning2.jpg), [`code_metrics_tuning3.jpg`](dodatak_izvjestaju/amina/code_metrics_tuning3.jpg).
 
 
 ### 3.1. Pregled primijenjenih tehnika i rezultata mjerenja
 
-| Faza / Tehnika tuninga | Git Commit Hash | Opis izmjene (1 rečenica) | Vrijeme izvršavanja ($\mu s$ / $ms$) | Alocirana memorija (B / KB) | McCabe ($V(G)$) | Indeks održavanja (MI) |
-| :--- | :---: | :--- | :---: | :---: | :---: | :---: |
-| **0. Baseline (prije tuninga)** | `[hash]` | Početno stanje metode | `[vrijeme]` | `[memorija]` | `[broj]` | `[broj]` |
-| **1. [Naziv tehnike 1]** | `[hash]` | `[šta je urađeno]` | `[vrijeme]` | `[memorija]` | `[broj]` | `[broj]` |
-| **2. [Naziv tehnike 2]** | `[hash]` | `[šta je urađeno]` | `[vrijeme]` | `[memorija]` | `[broj]` | `[broj]` |
-| **3. [Naziv tehnike 3]** | `[hash]` | `[šta je urađeno]` | `[vrijeme]` | `[memorija]` | `[broj]` | `[broj]` |
+| Faza / Tehnika tuninga | Git Commit Hash | Opis izmjene (1 rečenica)                                                                                                                   | Vrijeme izvršavanja ($\mu s$) | Alocirana memorija (KB) | McCabe ($V(G)$) | Indeks održavanja (MI) |
+| :--- | :---: |:--------------------------------------------------------------------------------------------------------------------------------------------| :---: | :---: | :---: | :---: |
+| **0. Baseline (prije tuninga)** | `b6e70aa` | Početno stanje metode                                                                                                                       | `553.1 µs` | `390.8 KB` | `15` | `42` |
+| **1. Tuning pristupa podacima (učitavanje samo potrebnog)** | `70369cd` | `Leave2`: umjesto cijelog korisnika učitava se samo njegov `Id` i uklonjen je nepotreban poziv `Reviews.Update` nad već praćenim entitetom. | `509.1 µs` | `386.5 KB` | `15` | `42` |
+| **2. Tuning petlje (uklanjanje petlje agregacijom u upitu)** | `cce0ea7` | `Leave3`: učitavanje liste svih ocjena i `foreach` petlja zamijenjeni su upitom `GroupBy` koji direktno vraća sumu i broj ocjena.           | `530.9 µs` | `352.5 KB` | `15` | `42` |
+| **3. Tuning logičkih izraza (spajanje dva poređenja)** | `5aff166` | `Leave4`: uslov `Rating < 1 \|\| Rating > 5` zamijenjen je jednim poređenjem `(uint)(Rating - 1) > 4`.                                      | `520.1 µs` | `352.5 KB` | `14` | `43` |
 
 ### 3.2. Diskusija (Performanse vs. Kvalitet koda)
-**Git commit hash sa implementiranim promjenama:** `[unijeti hash]`
-**Kratka analiza (maksimalno 4 rečenice):** `[Prokomentarisati utjecaj tuninga na brzinu/memoriju i objasniti zašto je došlo do promjene McCabe metrike i Indeksa održavanja.]`
+**Git commit hash sa implementiranim promjenama:** `5aff166`
+
+**Kratka analiza (maksimalno 4 rečenice):** Tuning 1 je donio najveće ubrzanje (553.1 → 509.1 µs, −8.0%), dok tuning 2 (+4.3%) i tuning 3 (−2.0%) u odnosu na prethodnu verziju nisu pokazali razliku veću od šuma mjerenja, jer se vrijeme originala između pokretanja kretalo od 527.7 do 588.5 µs. Najveći dobitak u memoriji donio je tuning 2 (386.5 → 352.5 KB, −34 KB po pozivu) jer se lista od 500 ocjena više ne materijalizira, a finalna verzija ukupno alocira 9.8% manje od originala (mjereno na InMemory bazi, pa se rezultati na stvarnoj SQL bazi mogu razlikovati). V(G) ostaje 15 u prve dvije tehnike (u drugoj je uklonjen `foreach`, ali je dodan uslovni operator `?:`), a MI ostaje 42. Tehnika 3 uklanja operator `||`, pa V(G) pada na 14 i MI raste na 43, ali je izraz s `uint` konverzijom manje čitljiv od originalnog uslova.
+
+-Provjera ispravnosti: Test `Leave4_GraniceOcjene` potvrđuje da finalna verzija prihvata ocjene 1 i 5, a odbija 0 i 6.
 
 ---
 
