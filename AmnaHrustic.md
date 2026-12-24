@@ -11,7 +11,7 @@ Izvorna metoda na osnovu odnosa ocjena za hranu i noćni život prema ukupnom zb
 
 ## 1. McCabe metrika i kontrolni graf
 
-**Početni Git commit hash (baseline):** `b18d20e57df52591e2c52d3a6d4cdbc038a50170`
+**Početni Git commit hash (baseline):** `b18d20e`
 
 ### 1.1. Poređenje ručnog proračuna i IDE alata
 
@@ -98,9 +98,9 @@ Oznake `V^k` i `(...)^3` skraćuju ponavljanje istih čvorova u petljama. Buduć
 | Faza / Tehnika tuninga | Git Commit Hash | Opis izmjene (1 rečenica) | Vrijeme izvršavanja ($\mu s$ / $ms$) | Alocirana memorija (B / KB) | McCabe ($V(G)$) | Indeks održavanja (MI) |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: |
 | **0. Baseline (prije tuninga)** | `b18d20e` | Početno stanje metode | `48,197 ms / 250.000 poziva` | `32.000.040 B (128 B/pozivu)` | `8` | `56` |
-| **1. Jedan prolaz** | `8981821` | Validacija i sabiranje su spojeni u jedan prolaz kroz ocjene. | `44,004 ms / 250.000 poziva` | `32.000.040 B (128 B/pozivu)` | `7` | `56` |
-| **2. Niz umjesto liste** | `0f446f3` | `List<int>` zamijenjen je nizom `int[]`. | `22,188 ms / 250.000 poziva` | `12.000.040 B (48 B/pozivu)` | `7` | `56` |
-| **3. stackalloc / Span<int>** | `83d80f8` | `int[]` zamijenjen je memorijom na stogu preko `stackalloc` i `Span<int>`. | `7,598 ms / 250.000 poziva` | `40 B ukupno (≈0 B/pozivu)` | `7` | `56` |
+| **1. Tuning petlji (spajanje prolaza)** | `8981821` | Validacija i sabiranje su spojeni u jedan prolaz kroz ocjene. | `44,004 ms / 250.000 poziva` | `32.000.040 B (128 B/pozivu)` | `7` | `56` |
+| **2. Tuning strukture podataka (niz umjesto liste)** | `0f446f3` | `List<int>` zamijenjen je nizom `int[]`. | `22,188 ms / 250.000 poziva` | `12.000.040 B (48 B/pozivu)` | `7` | `56` |
+| **3. Code tuning specifičan za .NET (stackalloc i Span)** | `83d80f8` | `int[]` zamijenjen je memorijom na stogu preko `stackalloc` i `Span<int>`. | `7,598 ms / 250.000 poziva` | `40 B ukupno (≈0 B/pozivu)` | `7` | `56` |
 
 **Dokazi mjerenja performansi (Release konfiguracija, 17.12.2026):**
 

@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Threading;
 using gosarajevovol3.Controllers;
 
 namespace gosarajevovol3.Tests.Projekat2.Dzevad;
@@ -6,8 +7,8 @@ namespace gosarajevovol3.Tests.Projekat2.Dzevad;
 [TestClass]
 public class HaversineRutaTuning1BenchmarkTests
 {
-    private const int WarmupCalls = 200;
-    private const int MeasuredCalls = 1_000;
+    private const int WarmupCalls = 3_000;
+    private const int MeasuredCalls = 5_000;
     private const int Repetitions = 3;
     private const int PointCount = 1_500;
 
@@ -24,7 +25,7 @@ public class HaversineRutaTuning1BenchmarkTests
 
     [TestMethod]
     [TestCategory("VVS2Tuning1Benchmark")]
-    public void Tuning1_1000Poziva_IzmjeriVrijemeIAlokacije()
+    public void Tuning1_5000Poziva_IzmjeriVrijemeIAlokacije()
     {
         var tacke = CreateRoute();
         var times = new double[Repetitions];
@@ -36,6 +37,8 @@ public class HaversineRutaTuning1BenchmarkTests
 
             for (int i = 0; i < WarmupCalls; i++)
                 checksum += SmartPlannerController.HaversineRuta2(tacke, 1000);
+
+            Thread.Sleep(1000);
 
             GC.Collect();
             GC.WaitForPendingFinalizers();
