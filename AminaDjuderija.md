@@ -133,7 +133,7 @@ return RedirectToAction("HospitalityDetails", "ThingsToDo", routeValues); // 23
 
 ## 2. White-box testiranje
 
-**Git commit hash sa implementiranim testovima:** `4ef81d5`
+**Git commit hash sa implementiranim testovima:** `600b067`
 
 Testovi: `gosarajevovol3.Tests/Projekat2/Amina/LeaveWhiteBoxTests.cs` (15 testnih metoda, 18 izvršavanja zbog `DataRow`). Koristi se EF Core InMemory baza, nova za svaki test, a prijavljeni korisnik se postavlja preko `TestHelper.SetUser`.
 
@@ -149,6 +149,17 @@ Testovi: `gosarajevovol3.Tests/Projekat2/Amina/LeaveWhiteBoxTests.cs` (15 testni
 | **Loop coverage** | `Da` | Jednostavna petlja: 0, 1, 2, m = 5 i 100 prolaza. n−1, n, n+1 nisu primjenjivi jer broj recenzija nema gornju granicu. | `TC11_IzmjenaUzObjekatBezRecenzija_ProsjekNaN`, `TC03_NovaRecenzija_VisokProsjek_TopRated`, `TC12_ViseProlazaKrozPetlju_RacunaProsjek` |
 | **Data flow coverage** | `Da` | Primijenjeno na varijable `sum` i `average`, vidi tabelu ispod. | `TC03_NovaRecenzija_VisokProsjek_TopRated`, `TC09_IzmjenaRecenzije_VisokProsjek_TopRated`, `TC10_NovaRecenzija_NizakProsjek_NijeTopRated`, `TC11_IzmjenaUzObjekatBezRecenzija_ProsjekNaN`, `TC12_ViseProlazaKrozPetlju_RacunaProsjek` |
 | **Path coverage** | `Ne` (potpuna) | Broj puteva zavisi od broja prolaza kroz petlju, pa je neograničen. Pokriven je bazni skup od V(G) = 11 nezavisnih puteva (P1–P11). | `TC01_NijePrijavljen_PreusmjeravaNaLogin`, `TC02_KorisnikNePostoji_PreusmjeravaNaLogin`, `TC03_NovaRecenzija_VisokProsjek_TopRated`, `TC04_OcjenaManjaOdJedan_VracaFormu`, `TC05_OcjenaVecaOdPet_VracaFormu`, `TC06_PrazanKomentar_VracaFormu`, `TC07_ModelStateVecNeispravan_VracaFormu`, `TC08_RecenzijaZaIzmjenuNijeNadjena_NotFound`, `TC09_IzmjenaRecenzije_VisokProsjek_TopRated`, `TC10_NovaRecenzija_NizakProsjek_NijeTopRated`, `TC11_IzmjenaUzObjekatBezRecenzija_ProsjekNaN` |
+
+**Data flow (parovi definicija–upotreba, brojevi su čvorovi sa CFG-a):**
+
+| Varijabla | Definicija | Upotreba | Test |
+| :--- | :---: | :---: | :--- |
+| `sum` | 17 | 19 | TC03 |
+| `sum` | 17 | 20 | TC11 |
+| `sum` | 19 | 19 | TC12 |
+| `sum` | 19 | 20 | TC09 |
+| `average` | 20 | 21 (T) | TC03 |
+| `average` | 20 | 21 (F) | TC10 |
 
 
 ### 2.2. Dizajnirani testni slučajevi (Pregled)
@@ -178,7 +189,7 @@ Testovi: `gosarajevovol3.Tests/Projekat2/Amina/LeaveWhiteBoxTests.cs` (15 testni
 
 ![Test Explorer - 18 testova](dodatak_izvjestaju/amina/testovi1.png)
 
-![Code Coverage - ReviewController.Leave 100%](dodatak_izvjestaju/amina/pokrivenost1.png)
+![Code Coverage - ReviewController.Leave 100%](dodatak_izvjestaju/amina/pokrivenost2.png)
 
 ---
 
@@ -191,15 +202,15 @@ Testovi: `gosarajevovol3.Tests/Projekat2/Amina/LeaveWhiteBoxTests.cs` (15 testni
 
 | Faza / Tehnika tuninga | Git Commit Hash | Opis izmjene (1 rečenica)                                                                                                                   | Vrijeme izvršavanja ($\mu s$) | Alocirana memorija (KB) | McCabe ($V(G)$) | Indeks održavanja (MI) |
 | :--- | :---: |:--------------------------------------------------------------------------------------------------------------------------------------------| :---: | :---: | :---: | :---: |
-| **0. Baseline (prije tuninga)** | `b6e70aa` | Početno stanje metode                                                                                                                       | `553.1 µs` | `390.8 KB` | `15` | `42` |
-| **1. Tuning pristupa podacima (učitavanje samo potrebnog)** | `70369cd` | `Leave2`: umjesto cijelog korisnika učitava se samo njegov `Id` i uklonjen je nepotreban poziv `Reviews.Update` nad već praćenim entitetom. | `509.1 µs` | `386.5 KB` | `15` | `42` |
-| **2. Tuning petlje (uklanjanje petlje agregacijom u upitu)** | `cce0ea7` | `Leave3`: učitavanje liste svih ocjena i `foreach` petlja zamijenjeni su upitom `GroupBy` koji direktno vraća sumu i broj ocjena.           | `530.9 µs` | `352.5 KB` | `15` | `42` |
-| **3. Tuning logičkih izraza (spajanje dva poređenja)** | `5aff166` | `Leave4`: uslov `Rating < 1 \|\| Rating > 5` zamijenjen je jednim poređenjem `(uint)(Rating - 1) > 4`.                                      | `520.1 µs` | `352.5 KB` | `14` | `43` |
+| **0. Baseline (prije tuninga)** | `6b37002` | Početno stanje metode                                                                                                                       | `530.7 µs` | `391.0 KB` | `15` | `42` |
+| **1. Tuning pristupa podacima (učitavanje samo potrebnog)** | `a6b9e10` | `Leave2`: umjesto cijelog korisnika učitava se samo njegov `Id` i uklonjen je nepotreban poziv `Reviews.Update` nad već praćenim entitetom. | `495.5 µs` | `386.4 KB` | `15` | `42` |
+| **2. Tuning petlje (uklanjanje petlje agregacijom u upitu)** | `d6f3489` | `Leave3`: učitavanje liste svih ocjena i `foreach` petlja zamijenjeni su upitom `GroupBy` koji direktno vraća sumu i broj ocjena.           | `500.7 µs` | `352.4 KB` | `15` | `42` |
+| **3. Tuning logičkih izraza (spajanje dva poređenja)** | `2eb7fb5` | `Leave4`: uslov `Rating < 1 \|\| Rating > 5` zamijenjen je jednim poređenjem `(uint)(Rating - 1) > 4`.                                      | `500.6 µs` | `352.4 KB` | `14` | `43` |
 
 ### 3.2. Diskusija (Performanse vs. Kvalitet koda)
-**Git commit hash sa implementiranim promjenama:** `5aff166`
+**Git commit hash sa implementiranim promjenama:** `2eb7fb5`
 
-**Kratka analiza (maksimalno 4 rečenice):** Tuning 1 je donio najveće ubrzanje (553.1 → 509.1 µs, −8.0%), dok tuning 2 (+4.3%) i tuning 3 (−2.0%) u odnosu na prethodnu verziju nisu pokazali razliku veću od šuma mjerenja, jer se vrijeme originala između pokretanja kretalo od 527.7 do 588.5 µs. Najveći dobitak u memoriji donio je tuning 2 (386.5 → 352.5 KB, −34 KB po pozivu) jer se lista od 500 ocjena više ne materijalizira, a finalna verzija ukupno alocira 9.8% manje od originala (mjereno na InMemory bazi, pa se rezultati na stvarnoj SQL bazi mogu razlikovati). V(G) ostaje 15 u prve dvije tehnike (u drugoj je uklonjen `foreach`, ali je dodan uslovni operator `?:`), a MI ostaje 42. Tehnika 3 uklanja operator `||`, pa V(G) pada na 14 i MI raste na 43, ali je izraz s `uint` konverzijom manje čitljiv od originalnog uslova.
+**Kratka analiza (maksimalno 4 rečenice):** Tuning 1 je donio najveće ubrzanje (530.7 → 495.5 µs, −6.6%), dok tuning 2 (+1.0%) i tuning 3 (0.0%) u odnosu na prethodnu verziju nisu pokazali razliku veću od šuma mjerenja, jer se vrijeme originala između pokretanja kretalo od 530.7 do 617.2 µs. Najveći dobitak u memoriji donio je tuning 2 (386.4 → 352.4 KB, −34 KB po pozivu) jer se lista od 500 ocjena više ne materijalizira, a finalna verzija ukupno alocira 9.9% manje od originala (mjereno na InMemory bazi, pa se rezultati na stvarnoj SQL bazi mogu razlikovati). V(G) ostaje 15 u prve dvije tehnike (u drugoj je uklonjen `foreach`, ali je dodan uslovni operator `?:`), a MI ostaje 42. Tehnika 3 uklanja operator `||`, pa V(G) pada na 14 i MI raste na 43, ali je izraz s `uint` konverzijom manje čitljiv od originalnog uslova.
 
 -Provjera ispravnosti: Test `Leave4_GraniceOcjene` potvrđuje da finalna verzija prihvata ocjene 1 i 5, a odbija 0 i 6.
 
@@ -208,7 +219,7 @@ Testovi: `gosarajevovol3.Tests/Projekat2/Amina/LeaveWhiteBoxTests.cs` (15 testni
 ## 4. Refaktoring
 
 **Finalni Git commit hash (nakon refaktoringa):** `a4589ae`
-Refaktorisana je tunirana metoda `Leave4`. Testovi `Leave4_IstoKaoOriginal` (7 slučajeva) i `Leave4_GraniceOcjene` (4 slučaja) prolaze, a mjerenje nakon refaktoringa je u 
+Refaktorisana je tunirana metoda `Leave4`. Testovi `Leave4_IstoKaoOriginal` (7 slučajeva) i `Leave4_GraniceOcjene` (4 slučaja) prolaze, a mjerenje nakon refaktoringa je u
 ![`mjerenje_refaktoring.png`](dodatak_izvjestaju/amina/mjerenje_refaktoring.png).
 
 ### 4.1. Pregled refaktoring koraka po checklisti
