@@ -207,26 +207,33 @@ Testovi: `gosarajevovol3.Tests/Projekat2/Amina/LeaveWhiteBoxTests.cs` (15 testni
 
 ## 4. Refaktoring
 
-**Finalni Git commit hash (nakon refaktoringa):** `[unijeti hash]`
+**Finalni Git commit hash (nakon refaktoringa):** `a4589ae`
+Refaktorisana je tunirana metoda `Leave4`. Testovi `Leave4_IstoKaoOriginal` (7 slučajeva) i `Leave4_GraniceOcjene` (4 slučaja) prolaze, a mjerenje nakon refaktoringa je u 
+![`mjerenje_refaktoring.png`](dodatak_izvjestaju/amina/mjerenje_refaktoring.png).
 
 ### 4.1. Pregled refaktoring koraka po checklisti
 
 | Redni br. | Naziv refaktoring tehnike | Stavka iz checkliste (Predavanje 8-1) | Kratki opis promjene u kodu |
 | :---: | :--- | :--- | :--- |
-| **1.** | `[npr. Extract Method]` | `[npr. Stavka 4 - Preduga metoda]` | `[Izdvojen blok za validaciju u zasebnu metodu]` |
-| **2.** | `[npr. Replace Magic Number]` | `[npr. Stavka 12 - Magični brojevi]` | `[Uvedene konstante za koeficijente]` |
-| **3.** | `[...]` | `[...]` | `[...]` |
+| **1.** | `Replace a magic number with a named constant` | `Data Level Refactorings` | Uvedene konstante `MinRating`, `MaxRating`, `TopRatedThreshold` i `AverageDecimals`. |
+| **2.** | `Extract a routine` | `Routine Level Refactorings; razlog: A routine is too long` | Izdvojene `FindCurrentUserId`, `ValidateReview`, `ShowForm`, `TrySaveReview`, `AddReview`, `TryUpdateReview`, `CalculateAverageRating` i `BuildRouteValues`. |
+| **3.** | `Move a complex boolean expression into a well-named boolean function` | `Statement Level Refactorings` | Provjera opsega ocjene prebačena u `IsRatingInRange`. |
+| **4.** | `Rename a variable with a clearer or more informative name` | `Data Level Refactorings` | Varijabla `h` preimenovana u `hospitality`. |
+| **5.** | `Hide routines that are not intended to be used outside the class` | `Class Interface Refactorings` | Sve izdvojene metode su `private`. |
+
 
 ### 4.2. Poređenje metrika (Poslije tuninga vs. Poslije refaktoringa)
 
 | Metrika (Code Metrics) | Poslije Code Tuninga (Faza 3) | Poslije Refaktoringa (Faza 4) | Promjena ($\Delta$) |
 | :--- | :---: | :---: | :---: |
-| **Ciklomatska kompleksnost ($V(G)$)** | `[broj]` | `[broj]` | `[npr. -4]` |
-| **Broj linija koda (LOC)** | `[broj]` | `[broj]` | `[npr. -12]` |
-| **Indeks održavanja (MI)** | `[broj]` | `[broj]` | `[npr. +15]` |
+| **Ciklomatska kompleksnost ($V(G)$)** | `14` | `4` | `-10` |
+| **Broj linija koda (LOC)** | `73` | `18` | `-55` |
+| **Broj izvršnih linija** | `31` | `8` | `-23` |
+| **Indeks održavanja (MI)** | `43` | `63` | `+20` |
+| **Coupling** | `29` | `9` | `-20` |
 
 **Screenshot finalnog stanja Code Metrics alata:**
-`(slika)`
+![Code Metrics - nakon refaktoringa](dodatak_izvjestaju/amina/code_metrics_refaktoring.png)
 
 ### 4.3. Zaključak o refaktoringu
-**Kratka analiza (maksimalno 3 rečenice):** `[Kako je refaktoring utjecao na čitljivost i metrike?]`
+**Kratka analiza (maksimalno 3 rečenice):** Refaktoring je `Leave4` sveo sa V(G) = 14 na 4 i sa 73 na 18 linija, a MI je porastao sa 43 na 63, pa se glavna metoda sada čita kao niz jasno imenovanih koraka. Ukupna logika nije nestala, nego je raspoređena u manje metode s pojedinačnim odgovornostima, koje se lakše razumiju i mijenjaju. Mjerenje nakon refaktoringa (523.4 µs i 352.9 KB, naspram 553.1 µs i 391.0 KB originala u istom pokretanju) i regresijski testovi pokazuju da su ponašanje u testiranim slučajevima i dobitak u memoriji zadržani.
