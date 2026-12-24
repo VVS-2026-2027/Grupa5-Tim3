@@ -101,4 +101,55 @@ public class LeaveBenchmarkTests
     }
 
     private static double Medijana(List<double> x) => x.Order().ElementAt(x.Count / 2);
+    
+    [TestMethod]
+    [DataRow(0, false)]
+    [DataRow(1, true)]
+    [DataRow(5, true)]
+    [DataRow(6, false)]
+    public async Task Leave4_GraniceOcjene(int ocjena, bool ispravna)
+    {
+        var options = await PripremiBazu();
+        await using var context = new ApplicationDbContext(options);
+        var controller = new ReviewController(context);
+        TestHelper.SetUser(controller, Email);
+
+        await controller.Leave4(new ReviewFormViewModel
+        {
+            ReviewId = 1, HospitalityId = 1, Rating = ocjena, Comment = "Novo"
+        });
+
+        Assert.AreEqual(ispravna, controller.ModelState.IsValid);
+    }
+    
+    [TestMethod]
+    [DataRow(null, 5, "Novo", 1)]
+    [DataRow(null, 5, "Novo", 2)]   // topRated
+    [DataRow(1, 5, "Novo", 1)]
+    [DataRow(999, 5, "Novo", 1)]    // NotFound
+    [DataRow(1, 0, "Novo", 1)]
+    [DataRow(1, 6, "Novo", 1)]
+    [DataRow(1, 5, "  ", 1)]
+    public async Task Leave4_IstoKaoOriginal(int? reviewId, int ocjena, string komentar, int objekat)
+    {
+        async Task<string> Izvrsi(Func<ReviewController, ReviewFormViewModel, Task<IActionResult>> metoda)
+        {
+            var options = await PripremiBazu();
+            await using var context = new ApplicationDbContext(options);
+            var controller = new ReviewController(context);
+            TestHelper.SetUser(controller, Email);
+
+            var result = await metoda(controller, new ReviewFormViewModel
+            {
+                ReviewId = reviewId, HospitalityId = objekat, Rating = ocjena, Comment = komentar
+            });
+
+            var opis = result.GetType().Name;
+            if (result is RedirectToActionResult r)
+                opis += string.Join(";", r.RouteValues!.Select(p => $"{p.Key}={p.Value}"));
+            return opis + "|" + string.Join(",", controller.ModelState.Keys);
+        }
+
+        Assert.AreEqual(await Izvrsi((c, m) => c.Leave(m)), await Izvrsi((c, m) => c.Leave4(m)));
+    }
 }

@@ -10,6 +10,11 @@ public class ReviewController : Controller
 {
     private readonly ApplicationDbContext _context;
 
+    private const int MinRating = 1;
+    private const int MaxRating = 5;
+    private const double TopRatedThreshold = 4.5;
+    private const int AverageDecimals = 1;
+
     public ReviewController(ApplicationDbContext context)
     {
         _context = context;
@@ -273,75 +278,109 @@ public class ReviewController : Controller
     [NonAction]
     public async Task<IActionResult> Leave4(ReviewFormViewModel model)
     {
-        if (User.Identity?.IsAuthenticated != true)
-            return RedirectToAction("Login", "Account");
-
-        // Tuning 1: ucitava se samo Id korisnika, bez pracenja cijelog entiteta
-        var userId = await _context.RegisteredUsers
-            .Where(u => u.Email == User.Identity.Name)
-            .Select(u => (int?)u.Id)
-            .FirstOrDefaultAsync();
+        var userId = await FindCurrentUserId();
         if (userId == null)
             return RedirectToAction("Login", "Account");
 
-        // Tuning 3: provjera opsega 1-5 jednim poredjenjem
-        if ((uint)(model.Rating - 1) > 4)
+        ValidateReview(model);
+        if (!ModelState.IsValid)
+            return await ShowForm(model);
+
+        if (!await TrySaveReview(model, userId.Value))
+            return NotFound();
+
+        var average = await CalculateAverageRating(model.HospitalityId);
+        return RedirectToAction("HospitalityDetails", "ThingsToDo",
+            BuildRouteValues(model.HospitalityId, average));
+    }
+
+    private async Task<int?> FindCurrentUserId()
+    {
+        if (User.Identity?.IsAuthenticated != true)
+            return null;
+
+        return await _context.RegisteredUsers
+            .Where(u => u.Email == User.Identity.Name)
+            .Select(u => (int?)u.Id)
+            .FirstOrDefaultAsync();
+    }
+
+    private void ValidateReview(ReviewFormViewModel model)
+    {
+        if (!IsRatingInRange(model.Rating))
             ModelState.AddModelError(nameof(model.Rating), "Please select a rating (1-5 stars).");
         if (string.IsNullOrWhiteSpace(model.Comment))
             ModelState.AddModelError(nameof(model.Comment), "Please write a comment.");
+    }
 
-        if (!ModelState.IsValid)
-        {
-            var h = await _context.Hospitality
-                .FirstOrDefaultAsync(x => x.Id == model.HospitalityId);
-            model.HospitalityName = h?.HospitalityName ?? "";
-            return View(model);
-        }
+    private static bool IsRatingInRange(int rating) =>
+        (uint)(rating - MinRating) <= MaxRating - MinRating;
 
-        if (model.ReviewId.HasValue)
-        {
-            var review = await _context.Reviews
-                .FirstOrDefaultAsync(r => r.Id == model.ReviewId.Value
-                                       && r.RegisteredUserId == userId);
-            if (review == null) return NotFound();
+    private async Task<IActionResult> ShowForm(ReviewFormViewModel model)
+    {
+        var hospitality = await _context.Hospitality
+            .FirstOrDefaultAsync(h => h.Id == model.HospitalityId);
+        model.HospitalityName = hospitality?.HospitalityName ?? "";
+        return View(model);
+    }
 
-            review.Rating = model.Rating;
-            review.Comment = model.Comment;
-        }
-        else
-        {
-            _context.Reviews.Add(new Review
-            {
-                Rating = model.Rating,
-                Comment = model.Comment,
-                CreatedAt = DateTime.UtcNow,
-                RegisteredUserId = userId.Value,
-                HospitalityId = model.HospitalityId
-            });
-        }
+    private async Task<bool> TrySaveReview(ReviewFormViewModel model, int userId)
+    {
+        if (!model.ReviewId.HasValue)
+            AddReview(model, userId);
+        else if (!await TryUpdateReview(model, userId))
+            return false;
 
         await _context.SaveChangesAsync();
+        return true;
+    }
 
-        // Tuning 2: suma i broj ocjena racunaju se u upitu, bez liste i petlje
+    private void AddReview(ReviewFormViewModel model, int userId)
+    {
+        _context.Reviews.Add(new Review
+        {
+            Rating = model.Rating,
+            Comment = model.Comment,
+            CreatedAt = DateTime.UtcNow,
+            RegisteredUserId = userId,
+            HospitalityId = model.HospitalityId
+        });
+    }
+
+    private async Task<bool> TryUpdateReview(ReviewFormViewModel model, int userId)
+    {
+        var review = await _context.Reviews
+            .FirstOrDefaultAsync(r => r.Id == model.ReviewId!.Value
+                                   && r.RegisteredUserId == userId);
+        if (review == null) return false;
+
+        review.Rating = model.Rating;
+        review.Comment = model.Comment;
+        return true;
+    }
+
+    private async Task<double> CalculateAverageRating(int hospitalityId)
+    {
         var stats = await _context.Reviews
-            .Where(r => r.HospitalityId == model.HospitalityId)
+            .Where(r => r.HospitalityId == hospitalityId)
             .GroupBy(r => r.HospitalityId)
             .Select(g => new { Sum = g.Sum(r => r.Rating), Count = g.Count() })
             .FirstOrDefaultAsync();
 
-        double average = stats == null ? double.NaN : (double)stats.Sum / stats.Count;
+        return stats == null ? double.NaN : (double)stats.Sum / stats.Count;
+    }
 
+    private static RouteValueDictionary BuildRouteValues(int hospitalityId, double average)
+    {
         var routeValues = new RouteValueDictionary
         {
-            ["id"] = model.HospitalityId,
-            ["average"] = Math.Round(average, 1)
+            ["id"] = hospitalityId,
+            ["average"] = Math.Round(average, AverageDecimals)
         };
-        if (average >= 4.5)
-        {
+        if (average >= TopRatedThreshold)
             routeValues["topRated"] = true;
-        }
 
-        return RedirectToAction("HospitalityDetails", "ThingsToDo", routeValues);
+        return routeValues;
     }
 
     // POST: brisanje vlastite recenzije
