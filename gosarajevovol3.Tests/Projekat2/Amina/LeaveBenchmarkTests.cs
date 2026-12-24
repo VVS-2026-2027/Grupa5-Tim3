@@ -22,7 +22,7 @@ public class LeaveBenchmarkTests
         ("Baseline", (c, m) => c.Leave(m)),
         ("Tuning1", (c, m) => c.Leave2(m)),
         ("Tuning2", (c, m) => c.Leave3(m)),
-        // ("Tuning3", (c, m) => c.Leave4(m)),
+        ("Tuning3", (c, m) => c.Leave4(m)),
     };
 
     [TestMethod]
