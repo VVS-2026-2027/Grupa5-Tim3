@@ -700,4 +700,267 @@ public class SmartPlannerController : Controller
 
         return ukupno;
     }
+
+    // VVS projekat II, tuning 1: radijani i Cos(sirine) se racunaju jednom po tacki, prije petlje segmenata.
+    internal static double HaversineRuta2(
+        IReadOnlyList<(double Lat, double Lon)> tacke,
+        double maxSegmentMetara)
+    {
+        if (tacke == null || tacke.Count < 2)
+            return 0;
+
+        int n = tacke.Count;
+        var latRad = new double[n];
+        var lonRad = new double[n];
+        var cosLat = new double[n];
+        for (int i = 0; i < n; i++)
+        {
+            latRad[i] = tacke[i].Lat * Math.PI / 180.0;
+            lonRad[i] = tacke[i].Lon * Math.PI / 180.0;
+            cosLat[i] = Math.Cos(latRad[i]);
+        }
+
+        const double R = 6371000.0;
+        double ukupno = 0;
+
+        for (int i = 1; i < n; i++)
+        {
+            double lat1 = tacke[i - 1].Lat;
+            double lon1 = tacke[i - 1].Lon;
+            double lat2 = tacke[i].Lat;
+            double lon2 = tacke[i].Lon;
+
+            if (Math.Abs(lat1) > 90 || Math.Abs(lat2) > 90)
+                continue;
+
+            if (Math.Abs(lon1) > 180 || Math.Abs(lon2) > 180)
+                continue;
+
+            double dLat = latRad[i] - latRad[i - 1];
+            double dLon = lonRad[i] - lonRad[i - 1];
+            double sinDLat = Math.Sin(dLat / 2);
+            double sinDLon = Math.Sin(dLon / 2);
+            double a = sinDLat * sinDLat
+                       + cosLat[i - 1] * cosLat[i] * sinDLon * sinDLon;
+            double d = R * 2 * Math.Atan2(Math.Sqrt(a), Math.Sqrt(1 - a));
+
+            if (maxSegmentMetara > 0 && d > maxSegmentMetara)
+                ukupno += maxSegmentMetara;
+            else if (d > 0)
+                ukupno += d;
+        }
+
+        return ukupno;
+    }
+
+    // VVS projekat II, tuning 2: umjesto liste tupleova koriste se dva niza double[].
+    // Radijani i Cos(sirine) se i dalje racunaju jednom po tacki, kao u HaversineRuta2.
+    internal static double HaversineRuta3(
+        double[] lat,
+        double[] lon,
+        double maxSegmentMetara)
+    {
+        if (lat == null || lon == null || lat.Length < 2 || lon.Length != lat.Length)
+            return 0;
+
+        int n = lat.Length;
+        var latRad = new double[n];
+        var lonRad = new double[n];
+        var cosLat = new double[n];
+        for (int i = 0; i < n; i++)
+        {
+            latRad[i] = lat[i] * Math.PI / 180.0;
+            lonRad[i] = lon[i] * Math.PI / 180.0;
+            cosLat[i] = Math.Cos(latRad[i]);
+        }
+
+        const double R = 6371000.0;
+        double ukupno = 0;
+
+        for (int i = 1; i < n; i++)
+        {
+            double lat1 = lat[i - 1];
+            double lon1 = lon[i - 1];
+            double lat2 = lat[i];
+            double lon2 = lon[i];
+
+            if (Math.Abs(lat1) > 90 || Math.Abs(lat2) > 90)
+                continue;
+
+            if (Math.Abs(lon1) > 180 || Math.Abs(lon2) > 180)
+                continue;
+
+            double dLat = latRad[i] - latRad[i - 1];
+            double dLon = lonRad[i] - lonRad[i - 1];
+            double sinDLat = Math.Sin(dLat / 2);
+            double sinDLon = Math.Sin(dLon / 2);
+            double a = sinDLat * sinDLat
+                       + cosLat[i - 1] * cosLat[i] * sinDLon * sinDLon;
+            double d = R * 2 * Math.Atan2(Math.Sqrt(a), Math.Sqrt(1 - a));
+
+            if (maxSegmentMetara > 0 && d > maxSegmentMetara)
+                ukupno += maxSegmentMetara;
+            else if (d > 0)
+                ukupno += d;
+        }
+
+        return ukupno;
+    }
+
+    // VVS projekat II, tuning 3: pomocni nizovi idu na stog preko stackalloc i Span<double>.
+    // Sinus i kosinus racunaju se jednim pozivom Math.SinCos.
+    // Za rute duze od 2048 tacaka nizovi ostaju na heapu, da stog ne pukne.
+    internal static double HaversineRuta4(
+        double[] lat,
+        double[] lon,
+        double maxSegmentMetara)
+    {
+        if (lat == null || lon == null || lat.Length < 2 || lon.Length != lat.Length)
+            return 0;
+
+        int n = lat.Length;
+        const int MaxStackTacka = 2048;
+
+        // Ternarni oblik je potreban: stackalloc ne smije ici u Span koji je deklarisan prije if-a.
+        Span<double> latRad = n <= MaxStackTacka ? stackalloc double[n] : new double[n];
+        Span<double> lonRad = n <= MaxStackTacka ? stackalloc double[n] : new double[n];
+        Span<double> cosLat = n <= MaxStackTacka ? stackalloc double[n] : new double[n];
+
+        for (int i = 0; i < n; i++)
+        {
+            latRad[i] = lat[i] * Math.PI / 180.0;
+            lonRad[i] = lon[i] * Math.PI / 180.0;
+            (_, cosLat[i]) = Math.SinCos(latRad[i]);
+        }
+
+        const double R = 6371000.0;
+        double ukupno = 0;
+
+        for (int i = 1; i < n; i++)
+        {
+            double lat1 = lat[i - 1];
+            double lon1 = lon[i - 1];
+            double lat2 = lat[i];
+            double lon2 = lon[i];
+
+            if (Math.Abs(lat1) > 90 || Math.Abs(lat2) > 90)
+                continue;
+
+            if (Math.Abs(lon1) > 180 || Math.Abs(lon2) > 180)
+                continue;
+
+            double dLat = latRad[i] - latRad[i - 1];
+            double dLon = lonRad[i] - lonRad[i - 1];
+            (double sinDLat, _) = Math.SinCos(dLat / 2);
+            (double sinDLon, _) = Math.SinCos(dLon / 2);
+            double a = sinDLat * sinDLat
+                       + cosLat[i - 1] * cosLat[i] * sinDLon * sinDLon;
+            double d = R * 2 * Math.Atan2(Math.Sqrt(a), Math.Sqrt(1 - a));
+
+            if (maxSegmentMetara > 0 && d > maxSegmentMetara)
+                ukupno += maxSegmentMetara;
+            else if (d > 0)
+                ukupno += d;
+        }
+
+        return ukupno;
+    }
+
+    private const double ZemljinPoluprecnikMetara = 6371000.0;
+    private const double StepenURadijan = Math.PI / 180.0;
+    private const double NajvecaSirina = 90;
+    private const double NajvecaDuzina = 180;
+    private const int NajviseTacakaNaStogu = 2048;
+
+    // Refaktoring tunirane HaversineRuta4: konstante, izdvojene metode i imenovani uslovi.
+    // Ponasanje ostaje isto, ukljucujuci stackalloc za rute do 2048 tacaka.
+    internal static double HaversineRutaRefactored(
+        double[] lat,
+        double[] lon,
+        double maxSegmentMetara)
+    {
+        if (UlazNijeIspravan(lat, lon))
+            return 0;
+
+        int brojTacaka = lat.Length;
+        Span<double> latRad = brojTacaka <= NajviseTacakaNaStogu ? stackalloc double[brojTacaka] : new double[brojTacaka];
+        Span<double> lonRad = brojTacaka <= NajviseTacakaNaStogu ? stackalloc double[brojTacaka] : new double[brojTacaka];
+        Span<double> cosLat = brojTacaka <= NajviseTacakaNaStogu ? stackalloc double[brojTacaka] : new double[brojTacaka];
+        PopuniRadijane(lat, lon, latRad, lonRad, cosLat);
+
+        double ukupno = 0;
+        for (int i = 1; i < brojTacaka; i++)
+        {
+            if (!SegmentJeIspravan(lat[i - 1], lon[i - 1], lat[i], lon[i]))
+                continue;
+
+            double duzinaMetara = DuzinaSegmentaMetara(
+                latRad[i - 1], lonRad[i - 1], cosLat[i - 1],
+                latRad[i], lonRad[i], cosLat[i]);
+            ukupno = DodajSegment(ukupno, duzinaMetara, maxSegmentMetara);
+        }
+
+        return ukupno;
+    }
+
+    // Move a complex boolean expression into a well-named boolean function.
+    private static bool UlazNijeIspravan(double[] lat, double[] lon)
+        => lat == null || lon == null || lat.Length < 2 || lon.Length != lat.Length;
+
+    // Extract Method: priprema radijana i kosinusa sirine.
+    private static void PopuniRadijane(
+        double[] lat,
+        double[] lon,
+        Span<double> latRad,
+        Span<double> lonRad,
+        Span<double> cosLat)
+    {
+        for (int i = 0; i < lat.Length; i++)
+        {
+            latRad[i] = lat[i] * StepenURadijan;
+            lonRad[i] = lon[i] * StepenURadijan;
+            (_, cosLat[i]) = Math.SinCos(latRad[i]);
+        }
+    }
+
+    // Move a complex boolean expression into a well-named boolean function.
+    private static bool SegmentJeIspravan(double lat1, double lon1, double lat2, double lon2)
+    {
+        if (Math.Abs(lat1) > NajvecaSirina || Math.Abs(lat2) > NajvecaSirina)
+            return false;
+
+        if (Math.Abs(lon1) > NajvecaDuzina || Math.Abs(lon2) > NajvecaDuzina)
+            return false;
+
+        return true;
+    }
+
+    // Extract Method: Haversine formula za jedan segment.
+    private static double DuzinaSegmentaMetara(
+        double lat1Rad,
+        double lon1Rad,
+        double cosLat1,
+        double lat2Rad,
+        double lon2Rad,
+        double cosLat2)
+    {
+        double dLat = lat2Rad - lat1Rad;
+        double dLon = lon2Rad - lon1Rad;
+        (double sinDLat, _) = Math.SinCos(dLat / 2);
+        (double sinDLon, _) = Math.SinCos(dLon / 2);
+        double a = sinDLat * sinDLat + cosLat1 * cosLat2 * sinDLon * sinDLon;
+        return ZemljinPoluprecnikMetara * 2 * Math.Atan2(Math.Sqrt(a), Math.Sqrt(1 - a));
+    }
+
+    // Extract Method: odluka koliko od segmenta ulazi u zbir.
+    private static double DodajSegment(double ukupno, double duzinaMetara, double maxSegmentMetara)
+    {
+        if (maxSegmentMetara > 0 && duzinaMetara > maxSegmentMetara)
+            return ukupno + maxSegmentMetara;
+
+        if (duzinaMetara > 0)
+            return ukupno + duzinaMetara;
+
+        return ukupno;
+    }
 }
