@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Threading;
 using gosarajevovol3.Controllers;
 
 namespace gosarajevovol3.Tests.Projekat2.Dzevad;
@@ -8,8 +9,8 @@ public class HaversineRutaBaselineBenchmarkTests
 {
     // Formula je teza od sabiranja pet ocjena, pa je manje poziva nego kod Amne,
     // a svaki poziv ide preko 1500 tacaka. Tri ponavljanja, u tabelu ide medijan.
-    private const int WarmupCalls = 200;
-    private const int MeasuredCalls = 1_000;
+    private const int WarmupCalls = 3_000;
+    private const int MeasuredCalls = 5_000;
     private const int Repetitions = 3;
     private const int PointCount = 1_500;
 
@@ -25,7 +26,7 @@ public class HaversineRutaBaselineBenchmarkTests
 
     [TestMethod]
     [TestCategory("VVS2BaselineBenchmark")]
-    public void Baseline_1000Poziva_IzmjeriVrijemeIAlokacije()
+    public void Baseline_5000Poziva_IzmjeriVrijemeIAlokacije()
     {
         var tacke = CreateRoute();
         var times = new double[Repetitions];
@@ -37,6 +38,8 @@ public class HaversineRutaBaselineBenchmarkTests
 
             for (int i = 0; i < WarmupCalls; i++)
                 checksum += SmartPlannerController.HaversineRuta(tacke, 1000);
+
+            Thread.Sleep(1000);
 
             GC.Collect();
             GC.WaitForPendingFinalizers();
