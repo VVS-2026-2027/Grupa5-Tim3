@@ -11,7 +11,49 @@
 
 ## 0. Proširenje metode
 
-Originalni Haversine ima ciklomatsku kompleksnost 1 i nema ni if ni petlju. Prije analize proširen je u HaversineRuta: ista formula, ali za niz tačaka, uz provjeru širine i dužine, zbir duž rute i ograničenje predugog segmenta. 
+Originalni Haversine ima ciklomatsku kompleksnost 1 i nema ni if ni petlju. Prije analize proširen je u HaversineRuta: ista formula, ali za niz tačaka, uz provjeru širine i dužine, zbir duž rute i ograničenje predugog segmenta. Metoda sadrži `if` iskaze, `for` petlju, složene uslove sa `||` i `&&` i preračunavanje udaljenosti Haversine formulom.
+
+```csharp
+internal static double HaversineRuta(
+    IReadOnlyList<(double Lat, double Lon)> tacke,
+    double maxSegmentMetara)
+{                                                                              // A
+    if (tacke == null || tacke.Count < 2)                                      // B, C
+        return 0;                                                              // Z
+
+    const double R = 6371000.0;
+    double ukupno = 0;
+
+    for (int i = 1; i < tacke.Count; i++)                                      // D
+    {
+        double lat1 = tacke[i - 1].Lat;
+        double lon1 = tacke[i - 1].Lon;
+        double lat2 = tacke[i].Lat;
+        double lon2 = tacke[i].Lon;
+
+        if (Math.Abs(lat1) > 90 || Math.Abs(lat2) > 90)                        // E, F
+            continue;
+
+        if (Math.Abs(lon1) > 180 || Math.Abs(lon2) > 180)                      // G, H
+            continue;
+
+        double dLat = (lat2 - lat1) * Math.PI / 180.0;                         // I
+        double dLon = (lon2 - lon1) * Math.PI / 180.0;
+        double a = Math.Sin(dLat / 2) * Math.Sin(dLat / 2)
+                   + Math.Cos(lat1 * Math.PI / 180.0)
+                   * Math.Cos(lat2 * Math.PI / 180.0)
+                   * Math.Sin(dLon / 2) * Math.Sin(dLon / 2);
+        double d = R * 2 * Math.Atan2(Math.Sqrt(a), Math.Sqrt(1 - a));
+
+        if (maxSegmentMetara > 0 && d > maxSegmentMetara)                      // J, K
+            ukupno += maxSegmentMetara;                                        // L
+        else if (d > 0)                                                        // M
+            ukupno += d;                                                       // N
+    }
+
+    return ukupno;                                                             // Y
+}
+``` 
 
 ## 1. McCabe metrika i kontrolni graf 
 
@@ -28,13 +70,13 @@ Originalni Haversine ima ciklomatsku kompleksnost 1 i nema ni if ni petlju. Prij
 
 ### 1.2. Kontrolni graf i IDE Code Metrics
 * **Rukom nacrtan kontrolni graf (CFG):** 
-  *(slika)*
+  ![Control Graph](dodatak_izvjestaju/dzevad/kontrolni_graf.jpg)
 * **Screenshot IDE Code Metrics alata:**
 
   ![Code Metrics](dodatak_izvjestaju/dzevad/code_metrics.png)
 * **Raspisane putanje u kontrolom grafu:** 
 
-Graf ima 16 čvorova. A je ulaz. B pita da li je lista null, C da li ima manje od dvije tačke. Ako je bilo koji odgovor da, ide se na Z i metoda vrati 0. Inače D je uslov i < Count. Kad petlja završi, Y vrati zbir. U tijelu petlje E i F provjeravaju širine, G i H dužine. Neispravna koordinata vraća tok na D bez računanja. I računa udaljenost segmenta. J pita da li je limit uključen, K da li je segment duži od limita. Ako jeste, L u zbir doda samo limit. Ako nije, M pita da li je udaljenost veća od nule i N je dodaje. Poslije L ili N tok se vraća na D.
+Graf ima 17 čvorova. A je ulaz. B pita da li je lista null, C da li ima manje od dvije tačke. Ako je bilo koji odgovor da, ide se na Z i metoda vrati 0. Inače D je uslov i < Count. Kad petlja završi, Y vrati zbir. U tijelu petlje E i F provjeravaju širine, G i H dužine. Neispravna koordinata vraća tok na D bez računanja. I računa udaljenost segmenta. J pita da li je limit uključen, K da li je segment duži od limita. Ako jeste, L u zbir doda samo limit. Ako nije, M pita da li je udaljenost veća od nule i N je dodaje. Poslije L ili N tok se vraća na D. Kraj označava završetak metode.
 
 Pošto broj tačaka nije ograničen, ispod su samo putevi koji prvi put otvaraju novu granu.
 
@@ -121,7 +163,7 @@ P11. Tri tačke, prva širina 91, druge dvije ispravne: A → B → C → D → 
 | **0. Baseline (prije tuninga)** | `b624253` | Početno stanje metode `HaversineRuta`. | `177,256 ms / 1000 poziva` | `40 B ukupno (0,040 B/pozivu)` | `11` | `51` |
 | **1. Minimiziranje posla u petlji** | `b94b2ba` | `HaversineRuta2`: radijani i `Cos(širine)` računaju se jednom po tački, prije petlje segmenata, u tri niza. | `105,568 ms / 1000 poziva` | `36.072.040 B ukupno (36.072 B/pozivu)` | `12` | `45` |
 | **2. Niz umjesto liste** | `c9419f8` | `HaversineRuta3`: lista tupleova zamijenjena je sa dva niza `double[]`. Radijani i `Cos` ostaju kao u tuning 1. | `78,393 ms / 1000 poziva` | `36.072.040 B ukupno (36.072 B/pozivu)` | `14` | `45` |
-| **3. stackalloc / Span i Math.SinCos** | `[hash]` | `HaversineRuta4`: tri pomoćna niza prelaze na stog preko `stackalloc` i `Span<double>`, a sinus i kosinus računaju se pozivom `Math.SinCos`. | `141,782 ms / 1000 poziva` | `40 B ukupno (0,040 B/pozivu)` | `17` | `44` |
+| **3. stackalloc / Span i Math.SinCos** | `98f30c7` | `HaversineRuta4`: tri pomoćna niza prelaze na stog preko `stackalloc` i `Span<double>`, a sinus i kosinus računaju se pozivom `Math.SinCos`. | `141,782 ms / 1000 poziva` | `40 B ukupno (0,040 B/pozivu)` | `17` | `44` |
 
 Dokazi o izvrsavanju testova (Release konfiguracija):
 
@@ -134,7 +176,7 @@ Dokazi o izvrsavanju testova (Release konfiguracija):
  ![Tuning 3 benchmark](dodatak_izvjestaju/dzevad/Tuning3ViA.png)
 
 ### 3.2. Diskusija (Performanse vs. Kvalitet koda)
- **Git commit hash sa implementiranim promjenama:** `[unijeti hash]`
+ **Git commit hash sa implementiranim promjenama:** `98f30c7`
  **Kratka analiza (maksimalno 4 rečenice):** Prve dvije tehnike spustile su vrijeme sa 177,256 ms na 78,393 ms za 1000 poziva, ali su alokacije porasle na 36.072 B po pozivu jer se radijani i kosinusi spremaju u tri nova niza. Treća tehnika vratila je alokacije na 40 B ukupno, isto kao baseline, jer ti nizovi više ne idu na heap. Vrijeme treće tehnike je 141,782 ms, sporije od tuninga 2, jer `Math.SinCos` u petlji segmenata računa i kosinus koji se odbacuje, a tri provjere dužine rute dodaju posao prije petlje. Ciklomatska kompleksnost porasla je sa 11 na 17 zbog nove petlje, dodatnih provjera ulaza i te tri provjere, a indeks održavanja pao je sa 51 na 44 jer je metoda duža i ima više grananja.
 
 ---
@@ -143,24 +185,38 @@ Dokazi o izvrsavanju testova (Release konfiguracija):
 
  **Finalni Git commit hash (nakon refaktoringa):** `[unijeti hash]`
 
+ Refaktorisana je tunirana metoda `HaversineRuta4`. Rezultat je `HaversineRutaRefactored`. `HaversineRuta4` ostaje nepromijenjena, da se metrike poslije tuninga mogu porediti.
+
 ### 4.1. Pregled refaktoring koraka po checklisti
 
 | Redni br. | Naziv refaktoring tehnike | Stavka iz checkliste (Predavanje 8-1) | Kratki opis promjene u kodu |
 | :---: | :--- | :--- | :--- |
-| **1.** | `[npr. Extract Method]` | `[npr. Stavka 4 - Preduga metoda]` | `[Izdvojen blok za validaciju u zasebnu metodu]` |
-| **2.** | `[npr. Replace Magic Number]` | `[npr. Stavka 12 - Magični brojevi]` | `[Uvedene konstante za koeficijente]` |
-| **3.** | `[...]` | `[...]` | `[...]` |
+| **1.** | `Replace a magic number with a named constant` | `Data Level Refactorings – Replace a magic number with a named constant` | `Uvedene su konstante ZemljinPoluprecnikMetara, StepenURadijan, NajvecaSirina, NajvecaDuzina i NajviseTacakaNaStogu umjesto 6371000, Math.PI / 180, 90, 180 i 2048.` |
+| **2.** | `Extract Method` | `Routine Level Refactorings – Extract a routine; razlog: A routine is too long` | `Priprema radijana izdvojena je u PopuniRadijane, formula jednog segmenta u DuzinaSegmentaMetara, a odluka o zbiru u DodajSegment.` |
+| **3.** | `Move a complex boolean expression into a well-named boolean function` | `Statement Level Refactorings – Move a complex boolean expression into a well-named boolean function` | `Provjera ulaza prebačena je u UlazNijeIspravan, a provjera širine i dužine segmenta u SegmentJeIspravan.` |
+| **4.** | `Rename a variable with a clearer name` | `Data Level Refactorings – Rename a variable with a clearer or more informative name` | `n je preimenovan u brojTacaka, a d u duzinaMetara.` |
 
 ### 4.2. Poređenje metrika (Poslije tuninga vs. Poslije refaktoringa)
 
 | Metrika (Code Metrics) | Poslije Code Tuninga (Faza 3) | Poslije Refaktoringa (Faza 4) | Promjena ($\Delta$) |
 | :--- | :---: | :---: | :---: |
-| **Ciklomatska kompleksnost ($V(G)$)** | `[broj]` | `[broj]` | `[npr. -4]` |
-| **Broj linija koda (LOC)** | `[broj]` | `[broj]` | `[npr. -12]` |
-| **Indeks održavanja (MI)** | `[broj]` | `[broj]` | `[npr. +15]` |
+| **Ciklomatska kompleksnost ($V(G)$)** | `17` | `7` | `-10` |
+| **Broj linija koda (LOC)** | `58` | `30` | `-28` |
+| **Indeks održavanja (MI)** | `44` | `56` | `+12` |
+
+Izdvojene pomoćne metode:
+
+| Metoda | V(G) | MI | LOC |
+| :--- | :---: | :---: | :---: |
+| `UlazNijeIspravan` | 4 | 86 | 3 |
+| `PopuniRadijane` | 2 | 71 | 15 |
+| `SegmentJeIspravan` | 5 | 75 | 11 |
+| `DuzinaSegmentaMetara` | 1 | 66 | 16 |
+| `DodajSegment` | 4 | 76 | 10 |
 
  **Screenshot finalnog stanja Code Metrics alata:**
-  `(slika)`
+
+  ![Code Metrics nakon refaktoringa](dodatak_izvjestaju/dzevad/CodeMetricsRefactor.png)
 
 ### 4.3. Zaključak o refaktoringu
- **Kratka analiza (maksimalno 3 rečenice):** `[Kako je refaktoring utjecao na čitljivost i metrike?]`
+ **Kratka analiza (maksimalno 3 rečenice):** Refaktoring je ciklomatsku kompleksnost `HaversineRutaRefactored` spustio sa 17 na 7, broj izvornih linija sa 58 na 30, a indeks održavanja podigao sa 44 na 56. Grananja su prešla u pomoćne metode, od kojih nijedna nema V(G) veći od 5, pa se provjera ulaza, formula segmenta i odluka o zbiru čitaju odvojeno. Tri regresijska testa potvrđuju da refaktorisana metoda daje isti rezultat kao `HaversineRuta4`.
