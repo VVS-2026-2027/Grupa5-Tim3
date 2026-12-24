@@ -183,7 +183,7 @@ Dokazi o izvrsavanju testova (Release konfiguracija):
 
 ## 4. Refaktoring
 
- **Finalni Git commit hash (nakon refaktoringa):** `[unijeti hash]`
+ **Finalni Git commit hash (nakon refaktoringa):** `ae00d0d`
 
  Refaktorisana je tunirana metoda `HaversineRuta4`. Rezultat je `HaversineRutaRefactored`. `HaversineRuta4` ostaje nepromijenjena, da se metrike poslije tuninga mogu porediti.
 
