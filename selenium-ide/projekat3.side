@@ -1,0 +1,4590 @@
+{
+  "id": "e4fbe62d-887b-8cde-e986-e6be781203d8",
+  "version": "2.0",
+  "name": "Projekat 3 - Toolshop",
+  "url": "https://with-bugs.practicesoftwaretesting.com",
+  "tests": [
+    {
+      "id": "3d2f0dda-b43c-bb16-ee06-56ff0cbff478",
+      "name": "TC-1 Link Home vodi na početnu stranicu",
+      "commands": [
+        {
+          "id": "23e5c86f-e871-19d1-35ff-a17983f41d18",
+          "comment": "Pomoćna stranica, da se obriše sesija prethodnog testa",
+          "command": "open",
+          "target": "/?test=TC-1#/rentals",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b5caf17d-14ec-8ed2-f061-14e904086fe3",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "99ceb375-d031-84bb-1e9c-7c6519cba8e0",
+          "comment": "Sačekati da se pomoćna stranica učita",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "fdcb9b13-ca02-1879-bede-f4f9463e7f8f",
+          "comment": "Preduslov: korisnik nije prijavljen, korpa je prazna",
+          "command": "executeScript",
+          "target": "window.localStorage.clear(); window.sessionStorage.clear(); return 'ok';",
+          "targets": [],
+          "value": "cisto"
+        },
+        {
+          "id": "eb7d4b91-81a2-12b6-3d3d-2872b5397c3c",
+          "comment": "Početna stranica testa, učitava se ispočetka",
+          "command": "open",
+          "target": "/?test=TC-1#/auth/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c5520708-36f3-95f3-4378-4f4915b8e304",
+          "comment": "",
+          "command": "waitForElementNotPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "80a4dee8-75e9-f2f6-e0fe-7b425919a010",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"login-form\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "8e641c06-d2e4-9aa6-97f0-e4bbdd967c3a",
+          "comment": "Prikazana je forma za prijavu",
+          "command": "assertElementPresent",
+          "target": "css=[data-test=\"login-form\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "53dfbcca-1923-e1f6-7b3f-433a611b46c6",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"nav-home\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1ee0106f-91f8-e4bd-32fd-0e7d9708f46e",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=a.card, [data-test=\"contact-submit\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "fe755d33-feeb-8963-1bdc-17aa30643525",
+          "comment": "",
+          "command": "executeScript",
+          "target": "return window.location.hash;",
+          "targets": [],
+          "value": "adresa"
+        },
+        {
+          "id": "c7abcc37-26f2-734c-0c91-9e2f42763bf5",
+          "comment": "URL završava sa #/",
+          "command": "assert",
+          "target": "adresa",
+          "targets": [],
+          "value": "#/"
+        },
+        {
+          "id": "67e7d90a-3867-ec4a-345e-d93841ed183b",
+          "comment": "Prikazana je lista proizvoda",
+          "command": "assertElementPresent",
+          "target": "css=a.card",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "9f43553e-bc18-5ed5-bece-439df7863edf",
+      "name": "TC-2 Kategorija Hand Tools prikazuje proizvode",
+      "commands": [
+        {
+          "id": "f23eb194-be00-a760-2fce-79aeb0d43438",
+          "comment": "Pomoćna stranica, da se obriše sesija prethodnog testa",
+          "command": "open",
+          "target": "/?test=TC-2#/rentals",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a2679ea6-3080-cb10-3cb0-eb2613bd4744",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f610b914-1fa1-55be-e5b8-1c137c62dcfa",
+          "comment": "Sačekati da se pomoćna stranica učita",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "a7f9a8a2-6cbf-7f1a-cc0c-1db50ded9b41",
+          "comment": "Preduslov: korisnik nije prijavljen, korpa je prazna",
+          "command": "executeScript",
+          "target": "window.localStorage.clear(); window.sessionStorage.clear(); return 'ok';",
+          "targets": [],
+          "value": "cisto"
+        },
+        {
+          "id": "6d1b9cbd-b7af-5960-734a-1a0eb9b5a4ff",
+          "comment": "Početna stranica testa, učitava se ispočetka",
+          "command": "open",
+          "target": "/?test=TC-2#/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "298d00c8-2082-8ca2-ac10-beb76c816436",
+          "comment": "",
+          "command": "waitForElementNotPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "6cdfcb30-ba48-4d2c-5aae-9e70c30f3019",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=a.card",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "23291ba2-9810-e3fd-a138-91ed9b533a35",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"nav-categories\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6f391839-25e7-9488-230b-a526da7b8ba1",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"nav-hand-tools\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "01cdd08c-4ae7-46f0-486b-2b70d5014111",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"page-title\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "2f1195f1-7bad-941f-53a0-3cc8dc608e9f",
+          "comment": "Otvorena je stranica kategorije",
+          "command": "assertText",
+          "target": "css=[data-test=\"page-title\"]",
+          "targets": [],
+          "value": "Category: Hand Tools"
+        },
+        {
+          "id": "ff994d05-8bc8-a4fa-8617-21e7d7ce49ee",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=a.card",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "2ccb23c1-7414-8aa4-20b9-062820ebca1d",
+          "comment": "Prikazani su proizvodi",
+          "command": "assertElementPresent",
+          "target": "css=a.card",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "bfb569fa-9a38-d587-69fe-f12a73284e9b",
+      "name": "TC-3 Kategorija Chainsaws otvara stranicu kategorije",
+      "commands": [
+        {
+          "id": "09d83332-cd62-258c-f6a5-05f8a83eeb58",
+          "comment": "Pomoćna stranica, da se obriše sesija prethodnog testa",
+          "command": "open",
+          "target": "/?test=TC-3#/rentals",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "954fbc2d-1f11-eb3c-7118-092c46c0bc2c",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "070f2534-39f3-5b79-f628-fc9c1bfc934f",
+          "comment": "Sačekati da se pomoćna stranica učita",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "08d8f3c7-da72-af05-4523-a040313373b4",
+          "comment": "Preduslov: korisnik nije prijavljen, korpa je prazna",
+          "command": "executeScript",
+          "target": "window.localStorage.clear(); window.sessionStorage.clear(); return 'ok';",
+          "targets": [],
+          "value": "cisto"
+        },
+        {
+          "id": "1e6573d0-c9fe-e69f-09dc-312cdaae9839",
+          "comment": "Početna stranica testa, učitava se ispočetka",
+          "command": "open",
+          "target": "/?test=TC-3#/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "874483e8-eb29-13f6-e9be-77615bdd90de",
+          "comment": "",
+          "command": "waitForElementNotPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "8441c779-8278-7591-1edb-1d082256364a",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=a.card",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "4e0fd5f1-70b2-cb63-d367-efb827f6175a",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"nav-categories\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3ac54c72-c426-cab7-6ba4-570e00f7817f",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"nav-special-tools\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7234b0d1-ccc2-199f-0a72-26f23df19ad2",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"page-title\"], app-pagenotfound",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "5db14282-6bf3-53e1-75b0-1eaee77324ac",
+          "comment": "Ne smije se prikazati greška 404",
+          "command": "assertElementNotPresent",
+          "target": "xpath=//h1[text()=\"404 Error\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7be8b20f-9193-bf83-d02e-065b566dc202",
+          "comment": "Otvorena je stranica kategorije",
+          "command": "assertElementPresent",
+          "target": "css=[data-test=\"page-title\"]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "dfd628b1-ac8f-ff42-72d1-db51fd076413",
+      "name": "TC-4 Pretraga po postojećem nazivu",
+      "commands": [
+        {
+          "id": "d3dfbe5a-f3ba-2bbb-db40-64c852cd1cef",
+          "comment": "Pomoćna stranica, da se obriše sesija prethodnog testa",
+          "command": "open",
+          "target": "/?test=TC-4#/rentals",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "15f5ba17-1af4-f22d-ec1f-7d270bd6d94e",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "bc797748-6983-127e-52f2-378cf4f960ca",
+          "comment": "Sačekati da se pomoćna stranica učita",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "fb50df55-9a0e-6252-fc28-83e7b447f041",
+          "comment": "Preduslov: korisnik nije prijavljen, korpa je prazna",
+          "command": "executeScript",
+          "target": "window.localStorage.clear(); window.sessionStorage.clear(); return 'ok';",
+          "targets": [],
+          "value": "cisto"
+        },
+        {
+          "id": "2636b5c6-b66a-847f-f738-844d6d9dc9f5",
+          "comment": "Početna stranica testa, učitava se ispočetka",
+          "command": "open",
+          "target": "/?test=TC-4#/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "92c907f5-644f-69dc-6695-fa4e472bfeab",
+          "comment": "",
+          "command": "waitForElementNotPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "0d33892f-85a5-3eab-b5c4-fce4fef31a29",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=a.card",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "b9ea2989-33df-5caf-769b-2f14374bc5d7",
+          "comment": "Unos: Hammer",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('[data-test=\"search-query\"]'); e.dispatchEvent(new Event('focus')); e.value = 'Hammer'; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "05f5d84c-d5ef-efdd-266f-50d715dc8462",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[type=\"submit\"][data-test=\"search-submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1fefa1ad-39b4-eb7e-a598-616d2503f573",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"search_completed\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "7e7c1cb4-85f9-536e-7344-7dbd05646e57",
+          "comment": "Prikazan je traženi pojam",
+          "command": "assertText",
+          "target": "css=[data-test=\"search-caption\"]",
+          "targets": [],
+          "value": "Searched for: Hammer"
+        },
+        {
+          "id": "63ecfa27-2620-bfaf-55ec-c7ddb6e0786d",
+          "comment": "",
+          "command": "executeScript",
+          "target": "var n = Array.from(document.querySelectorAll('a.card [data-test=\"product-name\"]')).map(function (e) { return e.textContent.trim(); }); if (n.length === 0) { return 'nema proizvoda'; } var x = n.filter(function (i) { return i.toLowerCase().indexOf('hammer') < 0; }); return x.length === 0 ? 'svi odgovaraju' : 'ne odgovaraju: ' + x.join(', ');",
+          "targets": [],
+          "value": "rezultat"
+        },
+        {
+          "id": "bfc1cb3c-0044-e8e5-9da1-29a52346216d",
+          "comment": "Svi prikazani proizvodi sadrže traženi pojam",
+          "command": "assert",
+          "target": "rezultat",
+          "targets": [],
+          "value": "svi odgovaraju"
+        }
+      ]
+    },
+    {
+      "id": "dcbbd45a-6435-3c65-22fc-ce2c0f4abaa4",
+      "name": "TC-5 Pretraga po nepostojećem nazivu",
+      "commands": [
+        {
+          "id": "8b687189-f307-3fc4-de7f-d1c76942ba86",
+          "comment": "Pomoćna stranica, da se obriše sesija prethodnog testa",
+          "command": "open",
+          "target": "/?test=TC-5#/rentals",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a96ae937-60d0-8143-c937-38fcb49af365",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d27e6ef9-9ea5-83d1-b0f2-6cc370217cae",
+          "comment": "Sačekati da se pomoćna stranica učita",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "ef8013d8-a763-4121-2354-0ab545aa13b9",
+          "comment": "Preduslov: korisnik nije prijavljen, korpa je prazna",
+          "command": "executeScript",
+          "target": "window.localStorage.clear(); window.sessionStorage.clear(); return 'ok';",
+          "targets": [],
+          "value": "cisto"
+        },
+        {
+          "id": "b273c14a-9917-aa9c-d320-e8b81f2ed4bc",
+          "comment": "Početna stranica testa, učitava se ispočetka",
+          "command": "open",
+          "target": "/?test=TC-5#/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c509c70b-feb8-ed19-ed25-d630d0bc082b",
+          "comment": "",
+          "command": "waitForElementNotPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "a0af46fa-cee7-80d3-c85d-13d19c90c961",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=a.card",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "fbd8199d-6217-60cd-b025-02c0bc529f02",
+          "comment": "Unos: xyzxyz",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('[data-test=\"search-query\"]'); e.dispatchEvent(new Event('focus')); e.value = 'xyzxyz'; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "6ebb6d67-62f1-9dc4-351e-5b3da13b0418",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[type=\"submit\"][data-test=\"search-submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2f1b198e-30dd-e79e-8241-c00483ca7d35",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"search_completed\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "9c979466-95c7-a235-73a5-1f7f8b51e390",
+          "comment": "Prikazana je poruka da nema rezultata",
+          "command": "assertText",
+          "target": "css=[data-test=\"search-result-count\"]",
+          "targets": [],
+          "value": "0 products found for 'xyzxyz'"
+        },
+        {
+          "id": "3cc4d1fe-bbff-c6a9-203c-5ffb75cfb375",
+          "comment": "Nijedan proizvod nije prikazan",
+          "command": "assertElementNotPresent",
+          "target": "css=a.card",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "d43abf12-a82e-2c88-ddb0-431afbc2c28c",
+      "name": "TC-6 Minimalna dužina pojma za pretragu (2 i 3 znaka)",
+      "commands": [
+        {
+          "id": "18f3cd3d-eee3-5604-e134-2142b89cecff",
+          "comment": "Pomoćna stranica, da se obriše sesija prethodnog testa",
+          "command": "open",
+          "target": "/?test=TC-6#/rentals",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "23ff6e4b-1ae7-6602-8430-a87faa2eed1f",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "101adbe7-296c-19ab-568f-b3a0c9547a80",
+          "comment": "Sačekati da se pomoćna stranica učita",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "977b106f-a850-512c-21df-d5c6fbe9d2a6",
+          "comment": "Preduslov: korisnik nije prijavljen, korpa je prazna",
+          "command": "executeScript",
+          "target": "window.localStorage.clear(); window.sessionStorage.clear(); return 'ok';",
+          "targets": [],
+          "value": "cisto"
+        },
+        {
+          "id": "3985764d-9350-8684-7b2b-90172536459b",
+          "comment": "Početna stranica testa, učitava se ispočetka",
+          "command": "open",
+          "target": "/?test=TC-6#/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b1b7145b-4b2a-de83-cb7d-335f9f35a131",
+          "comment": "",
+          "command": "waitForElementNotPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "3b1f9479-7c3c-7529-6f0e-43d1ea9434bf",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=a.card",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "16fa6e21-ddaa-ce3a-2ebf-0d012167289c",
+          "comment": "",
+          "command": "executeScript",
+          "target": "var n = Array.from(document.querySelectorAll('a.card [data-test=\"product-name\"]')).map(function (e) { return e.textContent.trim(); }); return n.join('|');",
+          "targets": [],
+          "value": "prije"
+        },
+        {
+          "id": "d9f84214-c0e5-0d42-640a-bb169dc8fa8a",
+          "comment": "Unos: ab",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('[data-test=\"search-query\"]'); e.dispatchEvent(new Event('focus')); e.value = 'ab'; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "ffc8aa75-9105-2453-8e16-93f3025a690a",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[type=\"submit\"][data-test=\"search-submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "cb4cc853-5f2e-e826-3897-a3e733d0a874",
+          "comment": "Sačekati da se vidi da pretraga nije pokrenuta",
+          "command": "pause",
+          "target": "1500",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7d9dce01-9d7f-44ea-2991-1eececfab085",
+          "comment": "2 znaka: tekst Searched for nije prikazan",
+          "command": "assertElementNotPresent",
+          "target": "css=[data-test=\"search-caption\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "04d87a05-31d5-1bd4-5e52-2f8ce28c49d5",
+          "comment": "",
+          "command": "executeScript",
+          "target": "var n = Array.from(document.querySelectorAll('a.card [data-test=\"product-name\"]')).map(function (e) { return e.textContent.trim(); }); return n.join('|');",
+          "targets": [],
+          "value": "poslije"
+        },
+        {
+          "id": "2b178a67-bcaf-4ec7-fd26-7415d183bce0",
+          "comment": "2 znaka: lista je nepromijenjena",
+          "command": "assert",
+          "target": "poslije",
+          "targets": [],
+          "value": "${prije}"
+        },
+        {
+          "id": "dd26462a-f6d9-00c6-f3ea-ce392ef2456d",
+          "comment": "Unos: Saw",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('[data-test=\"search-query\"]'); e.dispatchEvent(new Event('focus')); e.value = 'Saw'; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "821d3122-61f9-e63e-8f38-914ebb3c2dc9",
+          "comment": "",
+          "command": "click",
+          "target": "css=button[type=\"submit\"][data-test=\"search-submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "040cd1bb-9b26-9e00-6cc1-a0ad7e9a94b5",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"search_completed\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "ba3708ed-1774-80b0-f429-5098904f0e7a",
+          "comment": "3 znaka: pretraga se izvršava",
+          "command": "assertText",
+          "target": "css=[data-test=\"search-caption\"]",
+          "targets": [],
+          "value": "Searched for: Saw"
+        },
+        {
+          "id": "45a80cd9-7930-be8f-2278-bf698ddafde1",
+          "comment": "",
+          "command": "executeScript",
+          "target": "var n = Array.from(document.querySelectorAll('a.card [data-test=\"product-name\"]')).map(function (e) { return e.textContent.trim(); }); var x = n.filter(function (i) { return i.toLowerCase().indexOf('saw') < 0; }); return n.length > 0 && x.length === 0 ? 'svi odgovaraju' : 'ne odgovaraju: ' + x.join(', ');",
+          "targets": [],
+          "value": "rezultat"
+        },
+        {
+          "id": "c777506b-5362-5353-85f0-c6b2e83dad9b",
+          "comment": "Svi prikazani proizvodi sadrže Saw",
+          "command": "assert",
+          "target": "rezultat",
+          "targets": [],
+          "value": "svi odgovaraju"
+        }
+      ]
+    },
+    {
+      "id": "14020c6a-386d-8f89-d4c2-d01087ea4942",
+      "name": "TC-7 Sortiranje po nazivu od A do Z",
+      "commands": [
+        {
+          "id": "e4143322-dfad-6d8b-8ef2-2932dffd8c7c",
+          "comment": "Pomoćna stranica, da se obriše sesija prethodnog testa",
+          "command": "open",
+          "target": "/?test=TC-7#/rentals",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3d1a45ef-5f3b-93a5-0152-3de66dd9e546",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6530a23c-b05c-8756-81cd-ff06f3c2710f",
+          "comment": "Sačekati da se pomoćna stranica učita",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "9e2db65d-457e-e456-4ab7-d6c63d14a18c",
+          "comment": "Preduslov: korisnik nije prijavljen, korpa je prazna",
+          "command": "executeScript",
+          "target": "window.localStorage.clear(); window.sessionStorage.clear(); return 'ok';",
+          "targets": [],
+          "value": "cisto"
+        },
+        {
+          "id": "7db122cd-2e6d-1261-da3d-9df698f10ab8",
+          "comment": "Početna stranica testa, učitava se ispočetka",
+          "command": "open",
+          "target": "/?test=TC-7#/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ee8203ec-b04d-8332-3ee9-171d1804b222",
+          "comment": "",
+          "command": "waitForElementNotPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "1d852ee5-304b-9d69-375a-dbd993cc0584",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=a.card",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "3343dd17-4dbb-94e1-dc22-c06aaf90c270",
+          "comment": "",
+          "command": "select",
+          "target": "css=[data-test=\"sort\"]",
+          "targets": [],
+          "value": "label=Name (A - Z)"
+        },
+        {
+          "id": "e30bbebc-b866-65e4-b0b8-bfa94bfff984",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"sorting_completed\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "04293ac7-415c-7ae5-63c5-5d97efbaa72b",
+          "comment": "",
+          "command": "executeScript",
+          "target": "var n = Array.from(document.querySelectorAll('a.card [data-test=\"product-name\"]')).map(function (e) { return e.textContent.trim(); }); var s = n.slice().sort(function (a, b) { return a.localeCompare(b); }); return n.length > 1 && n.join('|') === s.join('|') ? 'A-Z' : 'nije A-Z: ' + n.join(', ');",
+          "targets": [],
+          "value": "redoslijed"
+        },
+        {
+          "id": "9504509a-8e36-2c07-b98b-1a4eddf2510c",
+          "comment": "Proizvodi su poredani od A do Z",
+          "command": "assert",
+          "target": "redoslijed",
+          "targets": [],
+          "value": "A-Z"
+        },
+        {
+          "id": "fbe13b42-b32d-daca-b61b-f91d9e1322a8",
+          "comment": "Prvi proizvod",
+          "command": "assertText",
+          "target": "xpath=(//a[contains(@class,\"card\")]//h5)[1]",
+          "targets": [],
+          "value": "Adjustable Wrench"
+        }
+      ]
+    },
+    {
+      "id": "45de8f7d-b3e5-fd9f-e089-b966c76cfc51",
+      "name": "TC-8 Filtriranje po kategoriji Hammer",
+      "commands": [
+        {
+          "id": "7a815f63-f511-a991-b955-97c1e2557b56",
+          "comment": "Pomoćna stranica, da se obriše sesija prethodnog testa",
+          "command": "open",
+          "target": "/?test=TC-8#/rentals",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "52cd40b5-9b53-0859-4c55-c18f4c44d09b",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6d71f0e4-cd8e-89d8-f058-78f3d04b3a16",
+          "comment": "Sačekati da se pomoćna stranica učita",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "b64ae22b-b896-c3bd-1c5f-9862079bd55a",
+          "comment": "Preduslov: korisnik nije prijavljen, korpa je prazna",
+          "command": "executeScript",
+          "target": "window.localStorage.clear(); window.sessionStorage.clear(); return 'ok';",
+          "targets": [],
+          "value": "cisto"
+        },
+        {
+          "id": "af285ca9-742b-9608-c945-3ed9988706f8",
+          "comment": "Početna stranica testa, učitava se ispočetka",
+          "command": "open",
+          "target": "/?test=TC-8#/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "924cea69-55d1-ec5c-4851-517f6576b9a6",
+          "comment": "",
+          "command": "waitForElementNotPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "f0ffc2c2-5c34-36e0-7f4a-1922034fb8e6",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//label[normalize-space()=\"Hammer\"]/input",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "b5710cd7-4921-ae4f-08f6-d2f27d2f0a6a",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//label[normalize-space()=\"Hammer\"]/input",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e77991a3-a2eb-1125-e85f-be675a7ca91f",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"filter_completed\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "3cc836bb-c58a-7b42-f09c-a12757cb5fd1",
+          "comment": "",
+          "command": "executeScript",
+          "target": "var n = Array.from(document.querySelectorAll('a.card [data-test=\"product-name\"]')).map(function (e) { return e.textContent.trim(); }); if (n.length === 0) { return 'nema proizvoda'; } var x = n.filter(function (i) { return i.toLowerCase().indexOf('hammer') < 0; }); return x.length === 0 ? 'svi odgovaraju' : 'ne odgovaraju: ' + x.join(', ');",
+          "targets": [],
+          "value": "rezultat"
+        },
+        {
+          "id": "dc335ed1-e43c-4d7c-7212-dbb71d4decaa",
+          "comment": "Prikazani su samo čekići",
+          "command": "assert",
+          "target": "rezultat",
+          "targets": [],
+          "value": "svi odgovaraju"
+        }
+      ]
+    },
+    {
+      "id": "6b0eeb4f-a98e-2b4a-812f-a66fec8fdb9b",
+      "name": "TC-9 Filtriranje po maksimalnoj cijeni",
+      "commands": [
+        {
+          "id": "6ee8a276-b9b6-60d9-4f72-155a0845a979",
+          "comment": "Pomoćna stranica, da se obriše sesija prethodnog testa",
+          "command": "open",
+          "target": "/?test=TC-9#/rentals",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "cf0662fd-175b-9da5-a627-96f3452ddabd",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "49cc8883-d7f4-eef3-b20b-74cf833e6c2a",
+          "comment": "Sačekati da se pomoćna stranica učita",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "9beafd04-145a-c215-6a44-1612a0474514",
+          "comment": "Preduslov: korisnik nije prijavljen, korpa je prazna",
+          "command": "executeScript",
+          "target": "window.localStorage.clear(); window.sessionStorage.clear(); return 'ok';",
+          "targets": [],
+          "value": "cisto"
+        },
+        {
+          "id": "f122e2c4-c52b-c931-455f-51c2e9b7f379",
+          "comment": "Početna stranica testa, učitava se ispočetka",
+          "command": "open",
+          "target": "/?test=TC-9#/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7cb2805b-8f53-b83a-5ee1-8aa0d4682d66",
+          "comment": "",
+          "command": "waitForElementNotPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "9a361077-5a02-def1-ca2f-58f8d1c2f959",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=a.card",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "0d588b58-738d-1dc2-16e4-ec8c260daff4",
+          "comment": "Desni klizač sa 100 na 10: strelica lijevo 90 puta (po 1)",
+          "command": "executeScript",
+          "target": "var p = document.querySelector('.ngx-slider-pointer-max'); p.scrollIntoView({block: 'center'}); p.dispatchEvent(new Event('focus')); var o = {keyCode: 37, which: 37, bubbles: true, cancelable: true}; for (var i = 0; i < 90; i++) { p.dispatchEvent(new KeyboardEvent('keydown', o)); } p.dispatchEvent(new KeyboardEvent('keyup', o)); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "6155900f-986e-c9f1-3a64-100c29494be0",
+          "comment": "Sačekati odgovor servera",
+          "command": "pause",
+          "target": "2500",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "22512174-7a19-40bd-2ef4-e21313d4d40b",
+          "comment": "",
+          "command": "storeAttribute",
+          "target": "css=.ngx-slider-pointer-min@aria-valuenow",
+          "targets": [],
+          "value": "minimum"
+        },
+        {
+          "id": "9d0b990f-e6ff-bcd8-745e-5c3270eb8894",
+          "comment": "Raspon počinje od 1",
+          "command": "assert",
+          "target": "minimum",
+          "targets": [],
+          "value": "1"
+        },
+        {
+          "id": "bff305f2-d442-5d8f-99ed-c268a1b0cdea",
+          "comment": "",
+          "command": "storeAttribute",
+          "target": "css=.ngx-slider-pointer-max@aria-valuenow",
+          "targets": [],
+          "value": "maksimum"
+        },
+        {
+          "id": "d189273e-acec-3e27-5488-02ff31d847f1",
+          "comment": "Raspon završava na 10",
+          "command": "assert",
+          "target": "maksimum",
+          "targets": [],
+          "value": "10"
+        },
+        {
+          "id": "84638a66-8111-ed3c-27fe-7d8ca4ca7c51",
+          "comment": "",
+          "command": "executeScript",
+          "target": "var c = Array.from(document.querySelectorAll('a.card [data-test=\"product-price\"]')).map(function (e) { return parseFloat(e.textContent.replace('$', '')); }); var x = c.filter(function (i) { return i > 10; }); return x.length === 0 ? 'sve do 10' : 'skuplje od 10: ' + x.join(', ');",
+          "targets": [],
+          "value": "cijene"
+        },
+        {
+          "id": "c530780d-8bb1-688a-c255-fae94aae8a86",
+          "comment": "Nijedan proizvod nije skuplji od $10",
+          "command": "assert",
+          "target": "cijene",
+          "targets": [],
+          "value": "sve do 10"
+        }
+      ]
+    },
+    {
+      "id": "56638def-91e6-86a7-7271-4e64ad641fa6",
+      "name": "TC-10 Prikaz detalja proizvoda",
+      "commands": [
+        {
+          "id": "7840d103-73bf-4d06-f594-5ad663ee336b",
+          "comment": "Pomoćna stranica, da se obriše sesija prethodnog testa",
+          "command": "open",
+          "target": "/?test=TC-10#/rentals",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a0ebc4f7-ab5a-fa9a-7e91-e7a56fbc32ad",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "868fe3ac-a343-5a4e-c7cb-dbfb7916ac6f",
+          "comment": "Sačekati da se pomoćna stranica učita",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "7f3f4454-4ce7-1768-4244-62d82c4c198d",
+          "comment": "Preduslov: korisnik nije prijavljen, korpa je prazna",
+          "command": "executeScript",
+          "target": "window.localStorage.clear(); window.sessionStorage.clear(); return 'ok';",
+          "targets": [],
+          "value": "cisto"
+        },
+        {
+          "id": "693df87f-989e-3527-5efa-4d77b84930ab",
+          "comment": "Početna stranica testa, učitava se ispočetka",
+          "command": "open",
+          "target": "/?test=TC-10#/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4249deed-82f6-30b8-11f7-cabc222f9e31",
+          "comment": "",
+          "command": "waitForElementNotPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "60ebace6-aac1-b61c-b6bd-901b18c901a1",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"product-1\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "487e8ae5-ddcc-4890-2a8a-c0aeb6d38736",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"product-1\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6f45ba62-3020-eb1f-d5d2-0b68d9f7c733",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"unit-price\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "eaefbfba-4086-d5ea-0b14-24d69318bd60",
+          "comment": "Naziv proizvoda",
+          "command": "assertText",
+          "target": "css=[data-test=\"product-name\"]",
+          "targets": [],
+          "value": "Combination Pliers"
+        },
+        {
+          "id": "7ea13ba1-a444-5ad2-55ae-1eb723dbcd92",
+          "comment": "Cijena proizvoda",
+          "command": "assertText",
+          "target": "css=[data-test=\"unit-price\"]",
+          "targets": [],
+          "value": "14.15"
+        },
+        {
+          "id": "ba084cd5-957c-8baf-d8ad-a360f1913850",
+          "comment": "Opis proizvoda",
+          "command": "assertElementPresent",
+          "target": "css=[data-test=\"product-description\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c15f755f-5692-1c94-9521-2820067d0b10",
+          "comment": "Polje za količinu",
+          "command": "assertElementPresent",
+          "target": "css=[data-test=\"quantity\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b77a0169-0793-6baa-06bd-0fe4d84383b9",
+          "comment": "Dugme za dodavanje u korpu",
+          "command": "assertElementPresent",
+          "target": "css=[data-test=\"add-to-cart\"]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "a12c5707-106b-bb5f-787f-35df3141e09d",
+      "name": "TC-11 Dugme plus povećava količinu",
+      "commands": [
+        {
+          "id": "f8e67d51-e02f-80db-66a7-380dc2b2a2cf",
+          "comment": "Pomoćna stranica, da se obriše sesija prethodnog testa",
+          "command": "open",
+          "target": "/?test=TC-11#/rentals",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e33f09c3-ec1f-8f64-b96e-4b59df9b073c",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "423b64b2-9100-3467-f596-f1733cf72b7c",
+          "comment": "Sačekati da se pomoćna stranica učita",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "eb42ab94-da4a-f4c9-87e2-0abfa31d64e4",
+          "comment": "Preduslov: korisnik nije prijavljen, korpa je prazna",
+          "command": "executeScript",
+          "target": "window.localStorage.clear(); window.sessionStorage.clear(); return 'ok';",
+          "targets": [],
+          "value": "cisto"
+        },
+        {
+          "id": "08260903-347c-e450-1fa0-5b2430f6497e",
+          "comment": "Početna stranica testa, učitava se ispočetka",
+          "command": "open",
+          "target": "/?test=TC-11#/product/1",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e87e2176-3797-acce-9d58-769af8c7e5b6",
+          "comment": "",
+          "command": "waitForElementNotPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "33f9d344-1c25-fa38-8cb9-691c7161a095",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"add-to-cart\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "ebb0239f-c1c1-e347-857a-d083882d9c9c",
+          "comment": "Prikazana je stranica proizvoda Combination Pliers",
+          "command": "assertText",
+          "target": "css=[data-test=\"product-name\"]",
+          "targets": [],
+          "value": "Combination Pliers"
+        },
+        {
+          "id": "2143eb33-8322-8dd1-1634-cc40db88d265",
+          "comment": "Početna količina je 1",
+          "command": "assertValue",
+          "target": "css=[data-test=\"quantity\"]",
+          "targets": [],
+          "value": "1"
+        },
+        {
+          "id": "22fa0d4f-24db-7214-4e36-d78c40fca1cc",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"increase-quantity\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "21e166e6-7494-be1e-682c-cee38e5bb731",
+          "comment": "Količina je povećana na 2",
+          "command": "assertValue",
+          "target": "css=[data-test=\"quantity\"]",
+          "targets": [],
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "id": "8cd4f473-c68a-1cbc-6afb-946ce81cafd7",
+      "name": "TC-12 Granične vrijednosti količine (0, 1, 99, 100)",
+      "commands": [
+        {
+          "id": "0d65f008-f8fb-ec59-48e0-371b3a275cc3",
+          "comment": "Pomoćna stranica, da se obriše sesija prethodnog testa",
+          "command": "open",
+          "target": "/?test=TC-12#/rentals",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "aabfc75a-8ca8-b986-d1bd-7e745164b6cd",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "17cf8253-c41e-d21c-d7e8-4a2a916cc43a",
+          "comment": "Sačekati da se pomoćna stranica učita",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "04c04809-ff23-67ef-4265-62193fa841a7",
+          "comment": "Preduslov: korisnik nije prijavljen, korpa je prazna",
+          "command": "executeScript",
+          "target": "window.localStorage.clear(); window.sessionStorage.clear(); return 'ok';",
+          "targets": [],
+          "value": "cisto"
+        },
+        {
+          "id": "bfb8fedd-0106-cdd5-baf3-9dfbedeeeb87",
+          "comment": "Početna stranica testa, učitava se ispočetka",
+          "command": "open",
+          "target": "/?test=TC-12#/product/1",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0789805e-f9ae-0064-9896-b0050798652c",
+          "comment": "",
+          "command": "waitForElementNotPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "d596d16e-7a70-edac-12f5-5b7e44f3fdac",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"add-to-cart\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "e45fe502-0e90-c213-4c2d-b7e6d7c66e8c",
+          "comment": "Prikazana je stranica proizvoda Combination Pliers",
+          "command": "assertText",
+          "target": "css=[data-test=\"product-name\"]",
+          "targets": [],
+          "value": "Combination Pliers"
+        },
+        {
+          "id": "052b02bc-3ece-a021-c555-2430a86dd3a6",
+          "comment": "Unos 0",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('[data-test=\"quantity\"]'); e.value = '0'; e.dispatchEvent(new Event('input', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "6ed05167-7bb3-ce1d-23d2-06b3ae210714",
+          "comment": "0 nije dozvoljena, vraća se na 1",
+          "command": "assertValue",
+          "target": "css=[data-test=\"quantity\"]",
+          "targets": [],
+          "value": "1"
+        },
+        {
+          "id": "b306720b-2258-7e61-2dd2-86300f1ec788",
+          "comment": "Unos 1",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('[data-test=\"quantity\"]'); e.value = '1'; e.dispatchEvent(new Event('input', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "526a2518-5c6b-d934-ad09-a31aac55843b",
+          "comment": "1 je prihvaćena",
+          "command": "assertValue",
+          "target": "css=[data-test=\"quantity\"]",
+          "targets": [],
+          "value": "1"
+        },
+        {
+          "id": "b87c3a44-9753-33bb-8b89-535bf974f694",
+          "comment": "Unos 99",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('[data-test=\"quantity\"]'); e.value = '99'; e.dispatchEvent(new Event('input', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "3db96521-c53e-4b69-a1e6-af8a8baf4b70",
+          "comment": "99 je prihvaćena",
+          "command": "assertValue",
+          "target": "css=[data-test=\"quantity\"]",
+          "targets": [],
+          "value": "99"
+        },
+        {
+          "id": "95cfd870-98af-c0d4-f47b-41ce6b7d6502",
+          "comment": "Unos 100",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('[data-test=\"quantity\"]'); e.value = '100'; e.dispatchEvent(new Event('input', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "98034e55-9f9b-9b3e-0b51-72dcce89b76b",
+          "comment": "100 nije dozvoljena, vraća se na 99",
+          "command": "assertValue",
+          "target": "css=[data-test=\"quantity\"]",
+          "targets": [],
+          "value": "99"
+        },
+        {
+          "id": "28b707c7-7909-000c-1946-dbeecce05bc8",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=ngb-toast",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "a17bb2ba-e4af-b579-5175-f44035fe3b7f",
+          "comment": "Prikazana je poruka o najvećoj količini",
+          "command": "assertText",
+          "target": "css=ngb-toast .toast-body",
+          "targets": [],
+          "value": "You can order at most 99 of this product."
+        }
+      ]
+    },
+    {
+      "id": "9779ca07-a6de-fc5d-5fd7-6824f8ecfa65",
+      "name": "TC-13 Proizvod kojeg nema na stanju ne može u korpu",
+      "commands": [
+        {
+          "id": "0304304e-ad58-f592-19a5-d992d06d5340",
+          "comment": "Pomoćna stranica, da se obriše sesija prethodnog testa",
+          "command": "open",
+          "target": "/?test=TC-13#/rentals",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "626dce64-569c-2632-bf0a-0a72bc94fa6a",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7594076a-6d82-15db-f2e4-cdb2baf9487f",
+          "comment": "Sačekati da se pomoćna stranica učita",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "6ea08078-0bcd-1cc7-0a70-e6b940747899",
+          "comment": "Preduslov: korisnik nije prijavljen, korpa je prazna",
+          "command": "executeScript",
+          "target": "window.localStorage.clear(); window.sessionStorage.clear(); return 'ok';",
+          "targets": [],
+          "value": "cisto"
+        },
+        {
+          "id": "2028a558-1ff3-b394-1e31-f6595c6b5125",
+          "comment": "Početna stranica testa, učitava se ispočetka",
+          "command": "open",
+          "target": "/?test=TC-13#/product/4",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "dbb681f2-3618-613c-e61f-55224f5cf23e",
+          "comment": "",
+          "command": "waitForElementNotPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "41fc0b82-afa2-3093-4616-ae9c77bfa74e",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"add-to-cart\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "f0600286-3684-bb92-ff3f-e4b4a0437410",
+          "comment": "Prikazana je stranica proizvoda Long Nose Pliers",
+          "command": "assertText",
+          "target": "css=[data-test=\"product-name\"]",
+          "targets": [],
+          "value": "Long Nose Pliers"
+        },
+        {
+          "id": "1ce720df-1f5f-6d93-33bc-0a42926687b3",
+          "comment": "Oznaka da nema na stanju",
+          "command": "assertText",
+          "target": "css=[data-test=\"out-of-stock\"]",
+          "targets": [],
+          "value": "Out of stock"
+        },
+        {
+          "id": "a9e09357-c0fe-4083-f21b-506d8e531efd",
+          "comment": "Dugme Add to cart je onemogućeno",
+          "command": "assertElementPresent",
+          "target": "css=[data-test=\"add-to-cart\"]:disabled",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "5e47772b-6a57-9b4e-59ff-bc080c366b2b",
+      "name": "TC-14 Dodavanje proizvoda u korpu prikazuje poruku o uspjehu",
+      "commands": [
+        {
+          "id": "e4522ca2-051b-8ce1-54c7-c488a86a890c",
+          "comment": "Pomoćna stranica, da se obriše sesija prethodnog testa",
+          "command": "open",
+          "target": "/?test=TC-14#/rentals",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "109b42f1-17de-b961-6e90-4d7e5c8ef341",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "cb6b9e0e-a175-a8e8-9fda-54d610e2594e",
+          "comment": "Sačekati da se pomoćna stranica učita",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "e6791c61-a3ec-570a-b282-8710a8c9f0f3",
+          "comment": "Preduslov: korisnik nije prijavljen, korpa je prazna",
+          "command": "executeScript",
+          "target": "window.localStorage.clear(); window.sessionStorage.clear(); return 'ok';",
+          "targets": [],
+          "value": "cisto"
+        },
+        {
+          "id": "d0cb4a2c-9dfa-03e4-86f4-fb1bd3e57137",
+          "comment": "Početna stranica testa, učitava se ispočetka",
+          "command": "open",
+          "target": "/?test=TC-14#/product/1",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5cccb08d-45cc-4fca-4357-9a842d4271a8",
+          "comment": "",
+          "command": "waitForElementNotPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "876d9460-ef71-b941-e96b-9a9bc620dba4",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"add-to-cart\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "be22e5cc-996e-177c-d27b-1db269113f6f",
+          "comment": "Prikazana je stranica proizvoda Combination Pliers",
+          "command": "assertText",
+          "target": "css=[data-test=\"product-name\"]",
+          "targets": [],
+          "value": "Combination Pliers"
+        },
+        {
+          "id": "5d0a054b-0b83-1038-23dc-6b5b384ef4ff",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"add-to-cart\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "682827a1-36f3-5715-8baf-4a792b2c1a40",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=ngb-toast",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "60bc285e-1786-91a2-1aec-9cea93ea40db",
+          "comment": "Broj na ikoni korpe",
+          "command": "assertText",
+          "target": "css=[data-test=\"cart-quantity\"]",
+          "targets": [],
+          "value": "1"
+        },
+        {
+          "id": "42cf6dbe-f144-e0ac-8662-964f0ba83aa6",
+          "comment": "Prikazana je poruka o uspjehu",
+          "command": "assertText",
+          "target": "css=ngb-toast .toast-body",
+          "targets": [],
+          "value": "Product added to shopping cart."
+        }
+      ]
+    },
+    {
+      "id": "df23a5c3-cac5-3672-fbd0-ec39c14ff30e",
+      "name": "TC-15 Ukupan iznos stavke u korpi",
+      "commands": [
+        {
+          "id": "f49f6f9c-92a7-76b6-e146-b28fb11c556e",
+          "comment": "Pomoćna stranica, da se obriše sesija prethodnog testa",
+          "command": "open",
+          "target": "/?test=TC-15#/rentals",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3de081e5-d0ed-ff0e-099c-c24436160d55",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ba58e649-e649-0366-a9c7-1b9d4e9f1c3f",
+          "comment": "Sačekati da se pomoćna stranica učita",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "655d1133-d796-c43c-28a5-ba2d4c89ccce",
+          "comment": "Preduslov: korisnik nije prijavljen, korpa je prazna",
+          "command": "executeScript",
+          "target": "window.localStorage.clear(); window.sessionStorage.clear(); return 'ok';",
+          "targets": [],
+          "value": "cisto"
+        },
+        {
+          "id": "448b4886-5d35-0f47-108c-00a183011dad",
+          "comment": "Početna stranica testa, učitava se ispočetka",
+          "command": "open",
+          "target": "/?test=TC-15#/product/1",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9043e676-9a2a-3086-2324-8c2b1f3ffeae",
+          "comment": "",
+          "command": "waitForElementNotPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "c92f6742-ecc3-98d9-1960-4f4248c364dd",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"add-to-cart\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "b400a06e-768f-c392-51ec-de41e17f4569",
+          "comment": "Prikazana je stranica proizvoda Combination Pliers",
+          "command": "assertText",
+          "target": "css=[data-test=\"product-name\"]",
+          "targets": [],
+          "value": "Combination Pliers"
+        },
+        {
+          "id": "52b1e080-279b-3d51-ae59-f2e9626797b6",
+          "comment": "Količina 2",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('[data-test=\"quantity\"]'); e.value = '2'; e.dispatchEvent(new Event('input', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "e8e4753f-b042-d836-023b-2fc6f0427de3",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"add-to-cart\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ad0114cc-25f8-281e-3d30-33967749747d",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"nav-cart\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "3d658a7a-8562-b206-b273-5ddd728ca25b",
+          "comment": "Broj na ikoni korpe",
+          "command": "assertText",
+          "target": "css=[data-test=\"cart-quantity\"]",
+          "targets": [],
+          "value": "2"
+        },
+        {
+          "id": "92dfcd22-4588-433c-92e9-7b7844812ab6",
+          "comment": "Poruka prekriva ikonu korpe, sačekati da nestane",
+          "command": "waitForElementNotPresent",
+          "target": "css=ngb-toast",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "2684240d-5961-b56d-8c63-8f7fce8b0b52",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"nav-cart\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "03648535-d40a-b45f-0975-92c190d4d06f",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"line-price\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "812692c5-a54c-aac5-067e-df87316009ef",
+          "comment": "Otvoren je korak Cart s proizvodom",
+          "command": "assertText",
+          "target": "css=[data-test=\"product-title\"]",
+          "targets": [],
+          "value": "Combination Pliers"
+        },
+        {
+          "id": "a94fd9e6-260d-491a-0fe7-30ef70ee055b",
+          "comment": "Količina u korpi",
+          "command": "assertValue",
+          "target": "css=[data-test=\"product-quantity\"]",
+          "targets": [],
+          "value": "2"
+        },
+        {
+          "id": "aa630401-0a4d-74e1-10e8-58c2fe4ad14a",
+          "comment": "Cijena jednog proizvoda",
+          "command": "assertText",
+          "target": "css=[data-test=\"product-price\"]",
+          "targets": [],
+          "value": "$14.15"
+        },
+        {
+          "id": "6934fdc4-a937-693f-4a9e-47de5726696d",
+          "comment": "Iznos stavke: 2 x $14.15",
+          "command": "assertText",
+          "target": "css=[data-test=\"line-price\"]",
+          "targets": [],
+          "value": "$28.30"
+        }
+      ]
+    },
+    {
+      "id": "be739e02-3973-a438-6e3a-8033b98cac4a",
+      "name": "TC-16 Promjena količine u korpi mijenja ukupan iznos",
+      "commands": [
+        {
+          "id": "9c8c0b67-28e8-3ae1-a481-ca879309851c",
+          "comment": "Pomoćna stranica, da se obriše sesija prethodnog testa",
+          "command": "open",
+          "target": "/?test=TC-16#/rentals",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "52e63636-6900-4364-324b-1a4a0e8c76e8",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "240ee31f-d982-0542-7938-c37ab92fabb7",
+          "comment": "Sačekati da se pomoćna stranica učita",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "1d66ed15-b3b4-2b8a-8e17-132c11cd6d27",
+          "comment": "Preduslov: korisnik nije prijavljen, korpa je prazna",
+          "command": "executeScript",
+          "target": "window.localStorage.clear(); window.sessionStorage.clear(); return 'ok';",
+          "targets": [],
+          "value": "cisto"
+        },
+        {
+          "id": "df59f419-08ab-ed0a-0094-7a97a855c7e3",
+          "comment": "Početna stranica testa, učitava se ispočetka",
+          "command": "open",
+          "target": "/?test=TC-16#/product/1",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8d9aa2ca-15fa-e8bb-7d6c-4e16a8622d03",
+          "comment": "",
+          "command": "waitForElementNotPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "43ac7976-36da-3158-d067-6fb04dc595bb",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"add-to-cart\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "ad6178ca-e958-c9d4-47f9-77ccb632eb74",
+          "comment": "Prikazana je stranica proizvoda Combination Pliers",
+          "command": "assertText",
+          "target": "css=[data-test=\"product-name\"]",
+          "targets": [],
+          "value": "Combination Pliers"
+        },
+        {
+          "id": "d89a0779-735d-a2f1-9f8d-1a60a33a0b2b",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"add-to-cart\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3b005b59-85a5-8d59-2dd9-18cd3ded99c4",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"nav-cart\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "fd93f5d6-9bca-0895-0201-a44ffe0e3a63",
+          "comment": "Broj na ikoni korpe",
+          "command": "assertText",
+          "target": "css=[data-test=\"cart-quantity\"]",
+          "targets": [],
+          "value": "1"
+        },
+        {
+          "id": "5a94a2bb-1c09-4186-7394-3ab6b4550f27",
+          "comment": "Poruka prekriva ikonu korpe, sačekati da nestane",
+          "command": "waitForElementNotPresent",
+          "target": "css=ngb-toast",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "6d1a7c0c-b76f-679a-c711-0bd8dab6b8de",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"nav-cart\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4b91ae85-9b6d-a061-ccb9-3933ca2ffdd6",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"line-price\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "dce8d9eb-44a1-f208-09b4-52ef154bf420",
+          "comment": "Otvoren je korak Cart s proizvodom",
+          "command": "assertText",
+          "target": "css=[data-test=\"product-title\"]",
+          "targets": [],
+          "value": "Combination Pliers"
+        },
+        {
+          "id": "4903db0b-2751-658a-4149-c60a19baf17a",
+          "comment": "Količina u korpi",
+          "command": "assertValue",
+          "target": "css=[data-test=\"product-quantity\"]",
+          "targets": [],
+          "value": "1"
+        },
+        {
+          "id": "1b2f1d2f-832f-5a67-b552-04a568447897",
+          "comment": "Količina 5",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('[data-test=\"product-quantity\"]'); e.value = '5'; e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "0de6393d-b1ef-7d41-4ba0-d9ced7ec8ffa",
+          "comment": "",
+          "command": "pause",
+          "target": "500",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e0662694-d88e-c901-2471-083702e1bb63",
+          "comment": "Ukupan iznos: 5 x $14.15",
+          "command": "assertText",
+          "target": "css=[data-test=\"cart-total\"]",
+          "targets": [],
+          "value": "$70.75"
+        }
+      ]
+    },
+    {
+      "id": "a8eef38f-ecd2-df7e-ce4f-d66544f87430",
+      "name": "TC-17 Uklanjanje proizvoda iz korpe",
+      "commands": [
+        {
+          "id": "8477cb25-d880-893f-a08d-7bdb807cfa61",
+          "comment": "Pomoćna stranica, da se obriše sesija prethodnog testa",
+          "command": "open",
+          "target": "/?test=TC-17#/rentals",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2ff89d34-9904-a7d9-302c-f1f3c3f7b905",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c0524f4f-71b0-f198-8a70-0ed6d5101e69",
+          "comment": "Sačekati da se pomoćna stranica učita",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "9e6cef50-0012-228f-50a6-1d87272e7b7d",
+          "comment": "Preduslov: korisnik nije prijavljen, korpa je prazna",
+          "command": "executeScript",
+          "target": "window.localStorage.clear(); window.sessionStorage.clear(); return 'ok';",
+          "targets": [],
+          "value": "cisto"
+        },
+        {
+          "id": "0ed7a0a4-0b47-def9-40cf-8b3a0d62a24a",
+          "comment": "Početna stranica testa, učitava se ispočetka",
+          "command": "open",
+          "target": "/?test=TC-17#/product/1",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7dd3f531-352a-81e2-3b1f-aeab67a188bd",
+          "comment": "",
+          "command": "waitForElementNotPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "413a0cde-f3e2-720c-0774-d67c0e3ab008",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"add-to-cart\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "406d4f3f-ee8f-46b5-d699-c3989ad79bc0",
+          "comment": "Prikazana je stranica proizvoda Combination Pliers",
+          "command": "assertText",
+          "target": "css=[data-test=\"product-name\"]",
+          "targets": [],
+          "value": "Combination Pliers"
+        },
+        {
+          "id": "98353f7b-ee97-4617-a6a1-edab37cbe409",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"add-to-cart\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7903e76c-c8a3-3390-12ad-aa5439482e28",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"nav-cart\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "73178468-7f5d-80fa-cace-08b7caa6281d",
+          "comment": "Broj na ikoni korpe",
+          "command": "assertText",
+          "target": "css=[data-test=\"cart-quantity\"]",
+          "targets": [],
+          "value": "1"
+        },
+        {
+          "id": "d87bed2f-eb89-dd86-31f0-a60c0d1fda57",
+          "comment": "Poruka prekriva ikonu korpe, sačekati da nestane",
+          "command": "waitForElementNotPresent",
+          "target": "css=ngb-toast",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "9b3b75e0-cc2e-62bc-389c-ff17c7b3cb76",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"nav-cart\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "62052885-3237-28f0-a2be-f5751dfc1d1b",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"line-price\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "2e8ca7ac-aea2-e9f3-1c84-16b77964d2bc",
+          "comment": "Otvoren je korak Cart s proizvodom",
+          "command": "assertText",
+          "target": "css=[data-test=\"product-title\"]",
+          "targets": [],
+          "value": "Combination Pliers"
+        },
+        {
+          "id": "37f4d237-4f95-80ea-e7ae-ee956f39d296",
+          "comment": "Količina u korpi",
+          "command": "assertValue",
+          "target": "css=[data-test=\"product-quantity\"]",
+          "targets": [],
+          "value": "1"
+        },
+        {
+          "id": "8f19e20d-1816-c8a4-e0ee-beecc3f0b1bb",
+          "comment": "Proizvod je u korpi",
+          "command": "assertElementPresent",
+          "target": "css=[data-test=\"product-title\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3b8a1852-8c63-5d54-a617-8a59e4f2f65e",
+          "comment": "",
+          "command": "click",
+          "target": "css=td a.btn-danger",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1e878d22-7e03-ddc5-2a34-d4219b1ed9b3",
+          "comment": "",
+          "command": "pause",
+          "target": "1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0ef8c63e-bdbe-25c7-f861-2c72083c2910",
+          "comment": "Proizvod je uklonjen iz korpe",
+          "command": "assertElementNotPresent",
+          "target": "css=[data-test=\"product-title\"]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "bbb53d3a-581f-af2c-6550-db080da2a11b",
+      "name": "TC-18 Registracija s ispravnim podacima",
+      "commands": [
+        {
+          "id": "c776eb7a-e4db-db14-44ee-9fe322afeb21",
+          "comment": "Pomoćna stranica, da se obriše sesija prethodnog testa",
+          "command": "open",
+          "target": "/?test=TC-18#/rentals",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "abc05b87-28ea-afb7-bb48-6a81bac8cfa1",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ee586610-9389-8869-dee2-ab7f9b6aa7d4",
+          "comment": "Sačekati da se pomoćna stranica učita",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "338a192e-23f1-f567-8c56-babeccc09bf7",
+          "comment": "Preduslov: korisnik nije prijavljen, korpa je prazna",
+          "command": "executeScript",
+          "target": "window.localStorage.clear(); window.sessionStorage.clear(); return 'ok';",
+          "targets": [],
+          "value": "cisto"
+        },
+        {
+          "id": "a0f066af-3267-c950-2cf7-4c2f4d73d42d",
+          "comment": "Početna stranica testa, učitava se ispočetka",
+          "command": "open",
+          "target": "/?test=TC-18#/auth/register",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f714587a-be39-e553-efa6-6e483aa5a871",
+          "comment": "",
+          "command": "waitForElementNotPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "5b31287d-073e-db3b-8c9a-b9c23aafb1a0",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"register-form\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "810343f4-c448-7164-a04d-61ef33309b6f",
+          "comment": "Jedinstven e-mail za svako izvršavanje",
+          "command": "executeScript",
+          "target": "return 'tc.' + Date.now() + '@example.com';",
+          "targets": [],
+          "value": "email"
+        },
+        {
+          "id": "83078dbc-7e47-3649-fa72-fb3807981b16",
+          "comment": "Unos: Test",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('[data-test=\"first-name\"]'); e.dispatchEvent(new Event('focus')); e.value = 'Test'; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "853bee74-9317-d5bd-7c71-580a4b52d4a5",
+          "comment": "Unos: Korisnik",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('[data-test=\"last-name\"]'); e.dispatchEvent(new Event('focus')); e.value = 'Korisnik'; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "ba155701-7e90-89d2-c32e-0cb2425babb9",
+          "comment": "Unos: 2000-01-15",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('[data-test=\"dob\"]'); e.dispatchEvent(new Event('focus')); e.value = '2000-01-15'; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "0b4e8bae-52f2-90c9-b755-100f5b7b831a",
+          "comment": "Unos: Testna 1",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('[data-test=\"address\"]'); e.dispatchEvent(new Event('focus')); e.value = 'Testna 1'; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "96496786-4929-1bdd-a424-7223bc6e8004",
+          "comment": "Unos: 71000",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('[data-test=\"postcode\"]'); e.dispatchEvent(new Event('focus')); e.value = '71000'; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "fcfa925d-ed86-b667-d1da-275f4fff4d29",
+          "comment": "Unos: Sarajevo",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('[data-test=\"city\"]'); e.dispatchEvent(new Event('focus')); e.value = 'Sarajevo'; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "51f29fdf-3859-fd6f-2255-74615e9d4a5d",
+          "comment": "Tekstualno polje, na stranici označeno kao Country",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('[data-test=\"state\"]'); e.dispatchEvent(new Event('focus')); e.value = 'FBiH'; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "a058facd-4d9b-a561-311a-4ba256027978",
+          "comment": "Padajuća lista, na stranici označena kao State",
+          "command": "select",
+          "target": "css=[data-test=\"country\"]",
+          "targets": [],
+          "value": "label=Bosnia and Herzegovina"
+        },
+        {
+          "id": "d573d561-62bf-f2df-c96d-d26eeb9ee669",
+          "comment": "Unos: 061000000",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('[data-test=\"phone\"]'); e.dispatchEvent(new Event('focus')); e.value = '061000000'; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "0d10947a-364a-5c39-0842-b8d7fd007867",
+          "comment": "Unos: ${email}",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('[data-test=\"email\"]'); e.dispatchEvent(new Event('focus')); e.value = ${email}; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "e8a55f27-9a14-ef6d-c4fe-167aa8f0259e",
+          "comment": "Unos: Test!12345",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('input[data-test=\"password\"]'); e.dispatchEvent(new Event('focus')); e.value = 'Test!12345'; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "a5a0ab64-14d4-88e3-f34c-af2337c7a8f2",
+          "comment": "Forma prihvata vrijednosti tek kad polje izgubi fokus",
+          "command": "executeScript",
+          "target": "document.querySelectorAll('form input, form select, form textarea').forEach(function (e) { e.dispatchEvent(new Event('blur')); }); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "620946e3-afc3-2de7-2502-5f0b8e63fecc",
+          "comment": "Podaci su uneseni bez poruka o grešci",
+          "command": "assertElementNotPresent",
+          "target": "css=.alert-danger",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3d41e864-cdb8-5c66-9990-1c104a2313e3",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"register-submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3c0525a7-c153-6ccf-8b57-a59f2c4d182c",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"login-form\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "462e26ba-1db9-e49f-3b9e-668a5025f733",
+          "comment": "Nalog je kreiran i otvara se stranica za prijavu",
+          "command": "assertElementPresent",
+          "target": "css=[data-test=\"login-form\"]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "498e421a-d685-508c-a2b3-1b8199abb875",
+      "name": "TC-19 Registracija s praznim obaveznim poljima",
+      "commands": [
+        {
+          "id": "4254e2da-6f0e-8d9d-f8c5-50e073f86d28",
+          "comment": "Pomoćna stranica, da se obriše sesija prethodnog testa",
+          "command": "open",
+          "target": "/?test=TC-19#/rentals",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "bc12eb88-6b50-bc46-1a0b-ffc2466ac779",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6d742ba9-8fda-6c56-c249-0965b423526e",
+          "comment": "Sačekati da se pomoćna stranica učita",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "737e1ec4-10e3-666a-61df-76b8308cd13e",
+          "comment": "Preduslov: korisnik nije prijavljen, korpa je prazna",
+          "command": "executeScript",
+          "target": "window.localStorage.clear(); window.sessionStorage.clear(); return 'ok';",
+          "targets": [],
+          "value": "cisto"
+        },
+        {
+          "id": "7ece4adf-01c4-c4f7-976b-3040fd6ccf2e",
+          "comment": "Početna stranica testa, učitava se ispočetka",
+          "command": "open",
+          "target": "/?test=TC-19#/auth/register",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "943d0f98-dcb3-d2da-e6c8-210d8a60ef5a",
+          "comment": "",
+          "command": "waitForElementNotPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "05ed6135-9302-3ab2-c059-7bf78e4d257b",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"register-form\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "1b2f87de-c362-48b5-bd2a-03b3ef570dd1",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"register-submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7c9dec63-6aa5-5e26-ce99-544841d175c7",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"first-name-error\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "4554afc5-3217-71f2-0cc9-0b91f8d4deb8",
+          "comment": "Poruka za obavezno polje",
+          "command": "assertText",
+          "target": "css=[data-test=\"first-name-error\"]",
+          "targets": [],
+          "value": "First name is required."
+        },
+        {
+          "id": "e5754172-df8e-4cfc-5cae-44a6bfb4177c",
+          "comment": "Poruka za obavezno polje",
+          "command": "assertText",
+          "target": "css=[data-test=\"last-name-error\"]",
+          "targets": [],
+          "value": "Last name is required."
+        },
+        {
+          "id": "fc999a76-2847-a36e-41a5-eca3b3b872fc",
+          "comment": "Poruka za obavezno polje",
+          "command": "assertText",
+          "target": "css=[data-test=\"address-error\"]",
+          "targets": [],
+          "value": "Address is required."
+        },
+        {
+          "id": "d8da62d0-11fa-02db-3be8-b10ae91b879f",
+          "comment": "Poruka za obavezno polje",
+          "command": "assertText",
+          "target": "css=[data-test=\"postcode-error\"]",
+          "targets": [],
+          "value": "Postcode is required."
+        },
+        {
+          "id": "0d662d01-9665-a6d1-d3b9-b38ffd72c577",
+          "comment": "Poruka za obavezno polje",
+          "command": "assertText",
+          "target": "css=[data-test=\"city-error\"]",
+          "targets": [],
+          "value": "City is required."
+        },
+        {
+          "id": "683cbcda-1fd2-2691-2fed-53eeecfa8c1c",
+          "comment": "Poruka za obavezno polje",
+          "command": "assertText",
+          "target": "css=[data-test=\"state-error\"]",
+          "targets": [],
+          "value": "State is required."
+        },
+        {
+          "id": "de651a2a-17af-360a-570c-a56864d8c72f",
+          "comment": "Poruka za obavezno polje",
+          "command": "assertText",
+          "target": "css=[data-test=\"country-error\"]",
+          "targets": [],
+          "value": "Country is required."
+        },
+        {
+          "id": "5efc0cdb-48de-e553-402a-1b17bc0a7f42",
+          "comment": "Poruka za obavezno polje",
+          "command": "assertText",
+          "target": "css=[data-test=\"phone-error\"]",
+          "targets": [],
+          "value": "Phone is required."
+        },
+        {
+          "id": "2b1ff36b-3499-2d66-dd33-2277471778e3",
+          "comment": "Poruka za obavezno polje",
+          "command": "assertText",
+          "target": "css=[data-test=\"email-error\"]",
+          "targets": [],
+          "value": "E-mail is required."
+        },
+        {
+          "id": "478b2d23-755a-fab7-1fe0-3175949c0270",
+          "comment": "Poruka za obavezno polje",
+          "command": "assertText",
+          "target": "css=[data-test=\"password-error\"]",
+          "targets": [],
+          "value": "Password is required."
+        },
+        {
+          "id": "3833fa5d-e142-82c2-5a8c-2b3f7a256fde",
+          "comment": "Poruka za datum rođenja",
+          "command": "assertElementPresent",
+          "target": "css=[data-test=\"dob-error\"]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "faa5a553-46ac-6328-dc8e-1d8223a655b1",
+      "name": "TC-20 Minimalna dužina lozinke (9 i 10 znakova)",
+      "commands": [
+        {
+          "id": "6b36cd55-bfa1-fb8c-0023-f7169fca1065",
+          "comment": "Pomoćna stranica, da se obriše sesija prethodnog testa",
+          "command": "open",
+          "target": "/?test=TC-20#/rentals",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6d74dc11-5d0c-926d-dd3f-6ddbe7f96cf0",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f5b7664d-fb35-551a-a5f2-c82e64309030",
+          "comment": "Sačekati da se pomoćna stranica učita",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "8b5e0269-54d1-a9e4-4bf0-a87bd6240c04",
+          "comment": "Preduslov: korisnik nije prijavljen, korpa je prazna",
+          "command": "executeScript",
+          "target": "window.localStorage.clear(); window.sessionStorage.clear(); return 'ok';",
+          "targets": [],
+          "value": "cisto"
+        },
+        {
+          "id": "12b279eb-a897-3a52-c2bc-4f0c4b4642cb",
+          "comment": "Početna stranica testa, učitava se ispočetka",
+          "command": "open",
+          "target": "/?test=TC-20#/auth/register",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8700ee9a-7376-2686-d7d1-516c9199a453",
+          "comment": "",
+          "command": "waitForElementNotPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "309070fd-23c8-08e1-2ba5-921ec1692099",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"register-form\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "33198273-713d-f7d2-cf7d-11aa17c58482",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"register-submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f6ce079e-e470-233b-6127-80d4275847d5",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"password-error\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "1715d435-0d12-53b4-49f2-ef5f336105d8",
+          "comment": "9 znakova",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('input[data-test=\"password\"]'); e.dispatchEvent(new Event('focus')); e.value = '123456789'; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "3af6ef39-0d86-44a9-89b9-ba2d9d140b9e",
+          "comment": "Forma prihvata vrijednosti tek kad polje izgubi fokus",
+          "command": "executeScript",
+          "target": "document.querySelectorAll('form input, form select, form textarea').forEach(function (e) { e.dispatchEvent(new Event('blur')); }); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "0059811d-bc95-58f5-89d6-2da5b498cde3",
+          "comment": "",
+          "command": "pause",
+          "target": "500",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "47b62c43-abbf-be8e-7333-554b122a5985",
+          "comment": "9 znakova: mora se prikazati poruka o dužini",
+          "command": "verifyElementPresent",
+          "target": "xpath=//*[@data-test=\"password-error\"][contains(.,\"Password must be minimal 10 characters long.\")]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "49217342-0910-f34e-9972-5b97b34e3eed",
+          "comment": "10 znakova",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('input[data-test=\"password\"]'); e.dispatchEvent(new Event('focus')); e.value = '1234567890'; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "b6d7f845-38bb-e643-1d09-92a9909763d0",
+          "comment": "Forma prihvata vrijednosti tek kad polje izgubi fokus",
+          "command": "executeScript",
+          "target": "document.querySelectorAll('form input, form select, form textarea').forEach(function (e) { e.dispatchEvent(new Event('blur')); }); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "22dac7ed-6328-0052-2b72-8046378de9b5",
+          "comment": "",
+          "command": "pause",
+          "target": "500",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b9a00e44-60be-45ea-0a72-730b0a4857a0",
+          "comment": "10 znakova: poruka o dužini nije prikazana",
+          "command": "assertElementNotPresent",
+          "target": "css=[data-test=\"password-error\"]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "c3a010a1-797a-c61e-5a7b-14d839b0062f",
+      "name": "TC-21 Prijava s ispravnim podacima",
+      "commands": [
+        {
+          "id": "23bec8bc-39bd-c326-784a-6ed03e6ab045",
+          "comment": "Pomoćna stranica, da se obriše sesija prethodnog testa",
+          "command": "open",
+          "target": "/?test=TC-21#/rentals",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "60501899-8011-3808-94d6-92a43ef93af9",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6bad341d-a668-b506-62aa-c3df928d5f85",
+          "comment": "Sačekati da se pomoćna stranica učita",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "dac9492d-4f1f-a495-7613-6ed4933dc7ad",
+          "comment": "Preduslov: korisnik nije prijavljen, korpa je prazna",
+          "command": "executeScript",
+          "target": "window.localStorage.clear(); window.sessionStorage.clear(); return 'ok';",
+          "targets": [],
+          "value": "cisto"
+        },
+        {
+          "id": "26ff7eed-0533-c10a-a8f0-41d4a8c3bc83",
+          "comment": "Početna stranica testa, učitava se ispočetka",
+          "command": "open",
+          "target": "/?test=TC-21#/auth/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "451608f5-7c6d-462e-831f-2fac5e2951b4",
+          "comment": "",
+          "command": "waitForElementNotPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "6d1eac08-ed99-b093-48fd-85298f0c87b4",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"login-submit\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "e3ad33ed-b62a-bcaa-16fd-07250586720b",
+          "comment": "Unos: customer@practicesoftwaretesting.com",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('[data-test=\"email\"]'); e.dispatchEvent(new Event('focus')); e.value = 'customer@practicesoftwaretesting.com'; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "2e538b0e-ceb5-4389-80f9-5de39c83bbf2",
+          "comment": "Unos: welcome01",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('input[data-test=\"password\"]'); e.dispatchEvent(new Event('focus')); e.value = 'welcome01'; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "93e8107f-ffc5-1623-3a66-45cb79c75253",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"login-submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "82c04c42-669d-9f1a-4f26-784a0e514e4f",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[text()=\"My account\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "ea901cef-e5dd-c96b-d924-cce98c62f949",
+          "comment": "",
+          "command": "executeScript",
+          "target": "return window.location.hash.indexOf('/account') >= 0 ? 'da' : 'ne: ' + window.location.hash;",
+          "targets": [],
+          "value": "nalog"
+        },
+        {
+          "id": "a29621e0-8b81-f607-279e-d28812d203db",
+          "comment": "URL sadrži /account",
+          "command": "assert",
+          "target": "nalog",
+          "targets": [],
+          "value": "da"
+        }
+      ]
+    },
+    {
+      "id": "cf726059-54ce-99f7-0d3b-fb7f86919cfe",
+      "name": "TC-22 Prijava s neregistrovanim e-mailom",
+      "commands": [
+        {
+          "id": "70e8796f-68cd-dd8b-90aa-e682df89db2f",
+          "comment": "Pomoćna stranica, da se obriše sesija prethodnog testa",
+          "command": "open",
+          "target": "/?test=TC-22#/rentals",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "137eae2b-f83c-9490-00ac-358e755ca557",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1342a900-01eb-7c59-2526-a54bdccecf0c",
+          "comment": "Sačekati da se pomoćna stranica učita",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "22683632-33cc-996a-3e46-5345377f77fa",
+          "comment": "Preduslov: korisnik nije prijavljen, korpa je prazna",
+          "command": "executeScript",
+          "target": "window.localStorage.clear(); window.sessionStorage.clear(); return 'ok';",
+          "targets": [],
+          "value": "cisto"
+        },
+        {
+          "id": "69bf4974-a5be-841e-6206-52f836d34fc3",
+          "comment": "Početna stranica testa, učitava se ispočetka",
+          "command": "open",
+          "target": "/?test=TC-22#/auth/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5fb218fe-fee6-c448-023e-5a801dad73cf",
+          "comment": "",
+          "command": "waitForElementNotPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "03b30217-0462-c5c2-78b8-2e0c1888ced5",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"login-submit\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "810eb3c4-6498-8f4b-4470-1327b2fcbe97",
+          "comment": "Unos: nepostoji.vvs@example.com",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('[data-test=\"email\"]'); e.dispatchEvent(new Event('focus')); e.value = 'nepostoji.vvs@example.com'; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "14133cdf-9c95-dbeb-f1ed-41d682b864b7",
+          "comment": "Unos: Pogresna123",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('input[data-test=\"password\"]'); e.dispatchEvent(new Event('focus')); e.value = 'Pogresna123'; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "f6946e5e-8218-a6f9-3f30-d3c3afc2dcda",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"login-submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6defd20d-a5a1-dc83-6ba3-2a672aa7c2c3",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"login-error\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "543e747d-b0e0-0045-33de-59bfdf90b4a6",
+          "comment": "Prikazana je poruka o grešci",
+          "command": "assertText",
+          "target": "css=[data-test=\"login-error\"]",
+          "targets": [],
+          "value": "Invalid email or password"
+        },
+        {
+          "id": "53675372-14e9-3903-d7f2-1a9c2ff9a454",
+          "comment": "Korisnik nije prijavljen",
+          "command": "assertElementPresent",
+          "target": "css=[data-test=\"nav-sign-in\"]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "1915d3f4-90f2-fb76-abf5-bf7cb5e5e977",
+      "name": "TC-23 Prijava s praznim poljima",
+      "commands": [
+        {
+          "id": "42319da7-e26b-2ecc-e28c-8f377952d0d7",
+          "comment": "Pomoćna stranica, da se obriše sesija prethodnog testa",
+          "command": "open",
+          "target": "/?test=TC-23#/rentals",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a7639f23-7be0-3d16-45c9-c57baca66c5d",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "de9f5f50-d7d2-10da-5412-30f11e216278",
+          "comment": "Sačekati da se pomoćna stranica učita",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "930671f1-87a6-c137-b782-839724b96708",
+          "comment": "Preduslov: korisnik nije prijavljen, korpa je prazna",
+          "command": "executeScript",
+          "target": "window.localStorage.clear(); window.sessionStorage.clear(); return 'ok';",
+          "targets": [],
+          "value": "cisto"
+        },
+        {
+          "id": "c5d5b4ae-e043-3df6-16cb-a21f42dd227e",
+          "comment": "Početna stranica testa, učitava se ispočetka",
+          "command": "open",
+          "target": "/?test=TC-23#/auth/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "63786632-4269-2212-9004-a82f4b976b49",
+          "comment": "",
+          "command": "waitForElementNotPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "159510cb-53ec-21c2-f887-c76c13a43a8e",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"login-submit\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "b2d6ce1f-df96-d559-b1ef-f1e67723f719",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"login-submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f8236005-6ca5-fee0-0301-92da9fb5c7ff",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"email-error\"], [data-test=\"login-error\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "577fd268-679f-f090-d7e8-e5af40ffacfd",
+          "comment": "Mora se prikazati poruka za e-mail",
+          "command": "assertElementPresent",
+          "target": "css=[data-test=\"email-error\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "dc62c912-4708-529e-a686-2da6537a87f0",
+          "comment": "Tekst poruke",
+          "command": "assertText",
+          "target": "css=[data-test=\"email-error\"]",
+          "targets": [],
+          "value": "E-mail is required."
+        },
+        {
+          "id": "bfb151a2-646b-bc73-d966-ccd63ab3ad82",
+          "comment": "Tekst poruke",
+          "command": "assertText",
+          "target": "css=[data-test=\"password-error\"]",
+          "targets": [],
+          "value": "Password is required."
+        }
+      ]
+    },
+    {
+      "id": "109628a6-972f-8faa-2081-43246d0d384e",
+      "name": "TC-24 Odjava korisnika",
+      "commands": [
+        {
+          "id": "46fb3269-6e4f-cfb8-2a0b-43976a1e07bf",
+          "comment": "Pomoćna stranica, da se obriše sesija prethodnog testa",
+          "command": "open",
+          "target": "/?test=TC-24#/rentals",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "14ddcfa5-2c4a-bcb9-82c5-32e4718be62c",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9b323b5c-666f-3dee-3582-20457349c95a",
+          "comment": "Sačekati da se pomoćna stranica učita",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "08f14875-5e3a-7cdb-2e3e-6a355ad36824",
+          "comment": "Preduslov: korisnik nije prijavljen, korpa je prazna",
+          "command": "executeScript",
+          "target": "window.localStorage.clear(); window.sessionStorage.clear(); return 'ok';",
+          "targets": [],
+          "value": "cisto"
+        },
+        {
+          "id": "a3b8362b-edcd-1da7-dccf-223268eff6f7",
+          "comment": "Početna stranica testa, učitava se ispočetka",
+          "command": "open",
+          "target": "/?test=TC-24#/auth/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a579b67b-6638-f492-0563-7e206d68a5d1",
+          "comment": "",
+          "command": "waitForElementNotPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "992b182f-ee9e-0e5d-b2ca-5405dd071691",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"login-submit\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "1e607b1f-1b6e-6323-4653-5104e265422e",
+          "comment": "Unos: customer@practicesoftwaretesting.com",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('[data-test=\"email\"]'); e.dispatchEvent(new Event('focus')); e.value = 'customer@practicesoftwaretesting.com'; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "93951284-4bc9-8aee-c22a-6d2682b45a0d",
+          "comment": "Unos: welcome01",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('input[data-test=\"password\"]'); e.dispatchEvent(new Event('focus')); e.value = 'welcome01'; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "2b7dd0e5-dd12-a120-5b28-d105e775e7c1",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"login-submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1352a7c3-7f5e-4c7c-ccf8-f540d9ce7956",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[text()=\"My account\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "ec07fd9e-e855-5be6-993d-daf553c340c6",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"nav-user-menu\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "231d2a1c-396d-6d38-15d9-35521725696e",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"nav-user-menu\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6c34ffd3-321c-2e9d-f314-cf7f8501ac01",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"nav-sign-out\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "70a3fd6e-bed9-b54e-1d49-7b4a5b88bc52",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"nav-sign-in\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "8aefc521-02d3-9549-4ea5-9077078d1d60",
+          "comment": "Ponovo je prikazan link Sign in",
+          "command": "assertElementPresent",
+          "target": "css=[data-test=\"nav-sign-in\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6b639052-0a9c-1970-66ee-13a0300b17eb",
+          "comment": "Korisnički meni više nije prikazan",
+          "command": "assertElementNotPresent",
+          "target": "css=[data-test=\"nav-user-menu\"]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "68e3562d-79fe-6ea0-e5f0-b304af0677bb",
+      "name": "TC-25 Zahtjev za novu lozinku bez e-maila",
+      "commands": [
+        {
+          "id": "61bc2980-95ee-dd6b-c6af-482fb7e478e5",
+          "comment": "Pomoćna stranica, da se obriše sesija prethodnog testa",
+          "command": "open",
+          "target": "/?test=TC-25#/rentals",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6fe99e33-a1bc-fa4d-78d8-d4abb78c1050",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0267253b-605f-bee6-1e2e-2bdee90c6035",
+          "comment": "Sačekati da se pomoćna stranica učita",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "952054d0-decb-4c25-241a-4dd15b76313c",
+          "comment": "Preduslov: korisnik nije prijavljen, korpa je prazna",
+          "command": "executeScript",
+          "target": "window.localStorage.clear(); window.sessionStorage.clear(); return 'ok';",
+          "targets": [],
+          "value": "cisto"
+        },
+        {
+          "id": "3541aa6d-e004-c3cc-5ea0-5de6bb0c18ac",
+          "comment": "Početna stranica testa, učitava se ispočetka",
+          "command": "open",
+          "target": "/?test=TC-25#/auth/forgot-password",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "513ec1c6-51ca-c495-5ca2-2df04124b7e8",
+          "comment": "",
+          "command": "waitForElementNotPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "4df7df76-de3b-2aa0-a7be-cb777f960352",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"forgot-password-submit\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "e354beb2-7ef5-0824-5ee3-6344cbbd34fc",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"forgot-password-submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b62d83ae-1da9-d6bc-5628-51fc68188d3b",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=.alert",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "9d4c63b0-cf03-80ec-a6d0-b634e19b62d3",
+          "comment": "Poruka o uspjehu se ne smije prikazati",
+          "command": "assertElementNotPresent",
+          "target": "css=.alert-success",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0d8f3c21-5e21-0ebd-bd89-230882ed46f2",
+          "comment": "Poruka da je e-mail obavezan",
+          "command": "assertText",
+          "target": "css=[data-test=\"email-error\"]",
+          "targets": [],
+          "value": "E-mail is required."
+        }
+      ]
+    },
+    {
+      "id": "0d914af8-7944-4700-dcc1-733cefdd46bb",
+      "name": "TC-26 Slanje ispravne kontakt poruke",
+      "commands": [
+        {
+          "id": "8f369dc3-70b2-6760-54b3-c71744d94144",
+          "comment": "Pomoćna stranica, da se obriše sesija prethodnog testa",
+          "command": "open",
+          "target": "/?test=TC-26#/rentals",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a15c8d85-8fea-79e0-e547-2123c02429b3",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1db094b6-abcf-3bfd-b5da-2d5e64e03400",
+          "comment": "Sačekati da se pomoćna stranica učita",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "11a83c09-c2b5-9857-14e4-a5eec5208410",
+          "comment": "Preduslov: korisnik nije prijavljen, korpa je prazna",
+          "command": "executeScript",
+          "target": "window.localStorage.clear(); window.sessionStorage.clear(); return 'ok';",
+          "targets": [],
+          "value": "cisto"
+        },
+        {
+          "id": "35d69aae-c84f-90c6-011c-2cb9c5241cd9",
+          "comment": "Početna stranica testa, učitava se ispočetka",
+          "command": "open",
+          "target": "/?test=TC-26#/contact",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9b0d6464-7a9c-81d5-dce0-179ec1cafabc",
+          "comment": "",
+          "command": "waitForElementNotPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "8c0869ed-15f0-1a7a-d8c1-a07fa0185d4f",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"contact-submit\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "c05156a2-f1eb-b370-8303-d2b78086e9ed",
+          "comment": "Unos: Test",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('[data-test=\"first-name\"]'); e.dispatchEvent(new Event('focus')); e.value = 'Test'; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "1a5b1da0-814d-61e1-e4f0-4bf8a4b6b2a9",
+          "comment": "Unos: Korisnik",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('[data-test=\"last-name\"]'); e.dispatchEvent(new Event('focus')); e.value = 'Korisnik'; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "537767db-c4f5-40c1-ba5c-a47256fcceaf",
+          "comment": "Unos: test@example.com",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('[data-test=\"email\"]'); e.dispatchEvent(new Event('focus')); e.value = 'test@example.com'; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "12c6fef2-7cd0-3dd5-ae6f-e620e59dbab4",
+          "comment": "",
+          "command": "select",
+          "target": "css=[data-test=\"subject\"]",
+          "targets": [],
+          "value": "label=Webmaster"
+        },
+        {
+          "id": "b8c719bc-d5fd-e0d0-a94a-3bcb15006a4c",
+          "comment": "Unos: Ovo je testna poruka za provjeru kontakt forme u okviru vjezbe.",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('[data-test=\"message\"]'); e.dispatchEvent(new Event('focus')); e.value = 'Ovo je testna poruka za provjeru kontakt forme u okviru vjezbe.'; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "b577250b-7afa-0351-51ec-90d730c6a45f",
+          "comment": "Forma prihvata vrijednosti tek kad polje izgubi fokus",
+          "command": "executeScript",
+          "target": "document.querySelectorAll('form input, form select, form textarea').forEach(function (e) { e.dispatchEvent(new Event('blur')); }); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "48056df9-ed1d-506c-5d55-c94dda10b343",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"contact-submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "18caba7f-83fb-05ed-946b-cd94164e38f2",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=.alert-success",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "e1981015-9d46-3f20-fd2d-1271448dab1a",
+          "comment": "Prikazana je potvrda slanja",
+          "command": "assertText",
+          "target": "css=.alert-success",
+          "targets": [],
+          "value": "Thanks for your message! We will contact you shortly."
+        }
+      ]
+    },
+    {
+      "id": "bb425337-1629-cd73-31f2-a82fda0c0472",
+      "name": "TC-27 Slanje prazne kontakt forme",
+      "commands": [
+        {
+          "id": "b81ecc55-631a-6372-db36-59f292e96fd4",
+          "comment": "Pomoćna stranica, da se obriše sesija prethodnog testa",
+          "command": "open",
+          "target": "/?test=TC-27#/rentals",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f9936a1c-1ec0-9dde-3184-029e54f0382d",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c04467c7-331c-b169-7e10-a158ffbeb7aa",
+          "comment": "Sačekati da se pomoćna stranica učita",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "dbf0e451-c512-3d09-b73b-0534a497a07e",
+          "comment": "Preduslov: korisnik nije prijavljen, korpa je prazna",
+          "command": "executeScript",
+          "target": "window.localStorage.clear(); window.sessionStorage.clear(); return 'ok';",
+          "targets": [],
+          "value": "cisto"
+        },
+        {
+          "id": "67712e95-493f-4723-c43c-03a3e4b169a2",
+          "comment": "Početna stranica testa, učitava se ispočetka",
+          "command": "open",
+          "target": "/?test=TC-27#/contact",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ce17c28c-40ef-3279-2c93-4d84d5b6e05c",
+          "comment": "",
+          "command": "waitForElementNotPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "ec44c661-80f2-f7fd-fff5-21651e47b5ab",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"contact-submit\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "8b68a1f0-9fd4-ba27-2c9f-f0a3c2e6ae58",
+          "comment": "Sačekati da forma postavi obavezna polja",
+          "command": "pause",
+          "target": "1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "94153e57-a155-0d84-efa4-8c5388d94bfa",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"contact-submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ef4e74b9-af25-3a15-3cc2-bbe064018d86",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"message-error\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "baa55e64-2cc2-4873-eff3-d0034ffe69ba",
+          "comment": "Poruka za obavezno polje",
+          "command": "assertText",
+          "target": "css=[data-test=\"first-name-error\"]",
+          "targets": [],
+          "value": "First name is required"
+        },
+        {
+          "id": "c1995c7a-f637-50df-f9ed-96cc867062ac",
+          "comment": "Poruka za obavezno polje",
+          "command": "assertText",
+          "target": "css=[data-test=\"last-name-error\"]",
+          "targets": [],
+          "value": "Last name is required"
+        },
+        {
+          "id": "b827640c-1d44-6c1c-aecc-7e49c0b54404",
+          "comment": "Poruka za obavezno polje",
+          "command": "assertText",
+          "target": "css=[data-test=\"email-error\"]",
+          "targets": [],
+          "value": "Email is required"
+        },
+        {
+          "id": "53601cac-cd04-402f-a90d-53ebc761e5fb",
+          "comment": "Poruka za obavezno polje",
+          "command": "assertText",
+          "target": "css=[data-test=\"subject-error\"]",
+          "targets": [],
+          "value": "Subject is required"
+        },
+        {
+          "id": "6891dbdc-6080-d935-7d9b-fd2b0f8c8fa9",
+          "comment": "Poruka za obavezno polje",
+          "command": "assertText",
+          "target": "css=[data-test=\"message-error\"]",
+          "targets": [],
+          "value": "Message is required"
+        }
+      ]
+    },
+    {
+      "id": "c2b6576d-d80c-7273-e1b0-eff25a77dc3f",
+      "name": "TC-28 Minimalna dužina kontakt poruke (49 i 50 znakova)",
+      "commands": [
+        {
+          "id": "bb915d8f-27ec-32a8-f46d-c8a31a62aea0",
+          "comment": "Pomoćna stranica, da se obriše sesija prethodnog testa",
+          "command": "open",
+          "target": "/?test=TC-28#/rentals",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9c17da00-7ac7-3445-02ba-846a83cb9aaf",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6e579313-ac11-3901-1afd-c7f2f106410d",
+          "comment": "Sačekati da se pomoćna stranica učita",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "292aa62c-c88e-c098-5eb5-3cb965b57144",
+          "comment": "Preduslov: korisnik nije prijavljen, korpa je prazna",
+          "command": "executeScript",
+          "target": "window.localStorage.clear(); window.sessionStorage.clear(); return 'ok';",
+          "targets": [],
+          "value": "cisto"
+        },
+        {
+          "id": "67864ee9-1b01-3dca-6954-efdb94e640fa",
+          "comment": "Početna stranica testa, učitava se ispočetka",
+          "command": "open",
+          "target": "/?test=TC-28#/contact",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8a1b3066-46c1-58fa-2a38-0ac077e1f3dc",
+          "comment": "",
+          "command": "waitForElementNotPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "d4c1d917-0a58-addd-743f-6069c1c2e2a3",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"contact-submit\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "07ae3a9f-69d9-d6d7-927e-3c9f906f954c",
+          "comment": "Sačekati da forma postavi obavezna polja",
+          "command": "pause",
+          "target": "1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "62e0300a-caf8-eed8-cafc-276f1da5b7d2",
+          "comment": "49 znakova",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('[data-test=\"message\"]'); e.dispatchEvent(new Event('focus')); e.value = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "4e71a0af-3ce8-055a-d063-d5934683336f",
+          "comment": "Forma prihvata vrijednosti tek kad polje izgubi fokus",
+          "command": "executeScript",
+          "target": "document.querySelectorAll('form input, form select, form textarea').forEach(function (e) { e.dispatchEvent(new Event('blur')); }); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "1f0a8719-f811-68e2-a529-18ee9fe10dd3",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"contact-submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5113ceb0-b3c1-454e-4b81-9c6b42b855fe",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"message-error\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "59594a24-753e-3d0e-8323-76ffa14418eb",
+          "comment": "49 znakova: poruka je odbijena",
+          "command": "assertText",
+          "target": "css=[data-test=\"message-error\"]",
+          "targets": [],
+          "value": "Message must be minimal 50 characters"
+        },
+        {
+          "id": "2fb60ab5-fcd4-895f-2d45-af102145499c",
+          "comment": "50 znakova",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('[data-test=\"message\"]'); e.dispatchEvent(new Event('focus')); e.value = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "eb390b06-ad3f-bed8-acfc-d51cd4e028a3",
+          "comment": "Forma prihvata vrijednosti tek kad polje izgubi fokus",
+          "command": "executeScript",
+          "target": "document.querySelectorAll('form input, form select, form textarea').forEach(function (e) { e.dispatchEvent(new Event('blur')); }); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "3efe6c9f-8fa5-c21e-7a30-b4fda57ade07",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"contact-submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8405f4bc-d723-5a7b-f656-5f18a0cae672",
+          "comment": "",
+          "command": "pause",
+          "target": "500",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e595dbf7-e7ef-a90a-8beb-5677d99cd959",
+          "comment": "50 znakova: nema greške za dužinu",
+          "command": "assertElementNotPresent",
+          "target": "css=[data-test=\"message-error\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "128ec218-eeb9-a6dd-7f1b-939f00211674",
+          "comment": "Prikazano je da nedostaju ostala obavezna polja",
+          "command": "assertElementPresent",
+          "target": "css=[data-test=\"subject-error\"]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "6e7c4be2-0c69-027a-5cc1-17bcf86b65c7",
+      "name": "TC-29 Gost na checkoutu mora unijeti podatke za prijavu",
+      "commands": [
+        {
+          "id": "47ebc41d-bb81-5af3-238f-d22efe267b16",
+          "comment": "Pomoćna stranica, da se obriše sesija prethodnog testa",
+          "command": "open",
+          "target": "/?test=TC-29#/rentals",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3ec60e79-98bb-4528-b7af-03fcc1668a94",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "73f274ce-9e93-5460-4cd1-5bdff8002b87",
+          "comment": "Sačekati da se pomoćna stranica učita",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "ffa1c656-7293-1391-5261-c90aa6642d48",
+          "comment": "Preduslov: korisnik nije prijavljen, korpa je prazna",
+          "command": "executeScript",
+          "target": "window.localStorage.clear(); window.sessionStorage.clear(); return 'ok';",
+          "targets": [],
+          "value": "cisto"
+        },
+        {
+          "id": "99f41830-55cf-48b5-5930-33e03f0db2f6",
+          "comment": "Početna stranica testa, učitava se ispočetka",
+          "command": "open",
+          "target": "/?test=TC-29#/product/1",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e1244e6c-f71f-62ae-89b9-b9df681175d2",
+          "comment": "",
+          "command": "waitForElementNotPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "d9a4dccb-cfd5-f4d0-f939-5a2f47958957",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"add-to-cart\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "3b59d647-396d-43bf-efea-2a72f7853429",
+          "comment": "Prikazana je stranica proizvoda Combination Pliers",
+          "command": "assertText",
+          "target": "css=[data-test=\"product-name\"]",
+          "targets": [],
+          "value": "Combination Pliers"
+        },
+        {
+          "id": "967cf0c9-19bc-0865-85ff-004c83d34d52",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"add-to-cart\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "995758c2-1505-757a-32ad-d3844bf82b2c",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"nav-cart\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "2c465a54-ea41-c4c9-8b62-594fc02fa67f",
+          "comment": "Broj na ikoni korpe",
+          "command": "assertText",
+          "target": "css=[data-test=\"cart-quantity\"]",
+          "targets": [],
+          "value": "1"
+        },
+        {
+          "id": "0385a282-d395-6a30-2d64-de7f33992e8b",
+          "comment": "Poruka prekriva ikonu korpe, sačekati da nestane",
+          "command": "waitForElementNotPresent",
+          "target": "css=ngb-toast",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "dc425e15-1732-5d9b-5731-686eab00463e",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"nav-cart\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a2eaaf53-4e13-39c1-58b1-ca06c6f978b1",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"line-price\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "35727762-98e2-41bf-0263-421c9142e91b",
+          "comment": "Otvoren je korak Cart s proizvodom",
+          "command": "assertText",
+          "target": "css=[data-test=\"product-title\"]",
+          "targets": [],
+          "value": "Combination Pliers"
+        },
+        {
+          "id": "e2ed40e4-a3b4-878d-a698-d5bbd3690655",
+          "comment": "Količina u korpi",
+          "command": "assertValue",
+          "target": "css=[data-test=\"product-quantity\"]",
+          "targets": [],
+          "value": "1"
+        },
+        {
+          "id": "ee298bc0-5f14-923c-4866-1805dd8140a7",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"proceed-1\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "34ea6637-17d7-17a7-f6ae-8d6c6179deec",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=[data-test=\"login-submit\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "c86d1af0-c938-8f5d-41fc-5eda7b07a78f",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"login-submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8d4ce110-3a10-2481-8d18-ebcb9832970b",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=.alert-danger",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "c1a0b811-b6b6-72d2-3a1f-ca2583a9ea53",
+          "comment": "Poruka da je e-mail obavezan",
+          "command": "assertElementPresent",
+          "target": "xpath=//div[contains(@class,\"alert-danger\")][contains(.,\"Email is required.\")]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f9ec29ba-6d8c-3891-b62b-e65f385e2e81",
+          "comment": "Poruka da je lozinka obavezna",
+          "command": "assertElementPresent",
+          "target": "xpath=//div[contains(@class,\"alert-danger\")][contains(.,\"Password is required.\")]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b0f48b8c-978f-2577-eb3f-6b5bd2a17f6d",
+          "comment": "Korak Address nije otvoren",
+          "command": "waitForElementNotVisible",
+          "target": "css=[data-test=\"address\"]",
+          "targets": [],
+          "value": "3000"
+        }
+      ]
+    },
+    {
+      "id": "1f2f2208-162c-95d6-c1f6-859d687aac19",
+      "name": "TC-30 Uspješna narudžba prijavljenog korisnika",
+      "commands": [
+        {
+          "id": "1fbee47b-c294-1b08-16c3-79490b579ba2",
+          "comment": "Pomoćna stranica, da se obriše sesija prethodnog testa",
+          "command": "open",
+          "target": "/?test=TC-30#/rentals",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "991f2783-ad29-c44d-e172-57207eeb1926",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9e3f7a75-1752-66b5-186c-d30c8605b04a",
+          "comment": "Sačekati da se pomoćna stranica učita",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "fcd8af4a-30a2-8fed-4a71-f265caf2a65b",
+          "comment": "Preduslov: korisnik nije prijavljen, korpa je prazna",
+          "command": "executeScript",
+          "target": "window.localStorage.clear(); window.sessionStorage.clear(); return 'ok';",
+          "targets": [],
+          "value": "cisto"
+        },
+        {
+          "id": "717ed592-41a2-74e7-88a2-d6005ec88099",
+          "comment": "Početna stranica testa, učitava se ispočetka",
+          "command": "open",
+          "target": "/?test=TC-30#/auth/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e293a35b-c2c0-f8f9-e3cb-a88768f7d0f4",
+          "comment": "",
+          "command": "waitForElementNotPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "268a4a32-3ad0-aadc-ee12-6f559bbfd898",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"login-submit\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "49ce5176-736e-0794-eaaa-fa9e20b19cac",
+          "comment": "Unos: customer@practicesoftwaretesting.com",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('[data-test=\"email\"]'); e.dispatchEvent(new Event('focus')); e.value = 'customer@practicesoftwaretesting.com'; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "bb6a51dd-0d36-8022-3fdf-dfeb18ac8809",
+          "comment": "Unos: welcome01",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('input[data-test=\"password\"]'); e.dispatchEvent(new Event('focus')); e.value = 'welcome01'; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "eb0e126e-23ec-3eef-4f9c-31592fef6e8c",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"login-submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ad61b421-1433-842c-6fb2-fdcdaf195f9b",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[text()=\"My account\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "8c5df011-090d-648c-b70c-21b37ecad09d",
+          "comment": "Korisnik je prijavljen",
+          "command": "open",
+          "target": "/#/product/1",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a2345350-504c-06c2-868d-03fb56b9ccb9",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"add-to-cart\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "2f56e9d9-e1be-b1da-7314-e70439e4e17b",
+          "comment": "Prikazana je stranica proizvoda Combination Pliers",
+          "command": "assertText",
+          "target": "css=[data-test=\"product-name\"]",
+          "targets": [],
+          "value": "Combination Pliers"
+        },
+        {
+          "id": "e5922e26-e7d9-36d7-a681-afbfbb80ac9e",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"add-to-cart\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c75c6055-b64e-9afe-9837-95e7966287d8",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"nav-cart\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "05b141a6-9d37-2d72-c653-b21b19e3abe4",
+          "comment": "Broj na ikoni korpe",
+          "command": "assertText",
+          "target": "css=[data-test=\"cart-quantity\"]",
+          "targets": [],
+          "value": "1"
+        },
+        {
+          "id": "e8007585-6951-662c-420b-385cd5ddc074",
+          "comment": "Poruka prekriva ikonu korpe, sačekati da nestane",
+          "command": "waitForElementNotPresent",
+          "target": "css=ngb-toast",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "d4321e9a-9e09-5b9a-dfb7-787293131d40",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"nav-cart\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c50a36a9-5424-1d44-e2a4-8abc31462434",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"line-price\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "72cf14ac-cece-04c5-d0c3-1ae7229e34ba",
+          "comment": "Otvoren je korak Cart s proizvodom",
+          "command": "assertText",
+          "target": "css=[data-test=\"product-title\"]",
+          "targets": [],
+          "value": "Combination Pliers"
+        },
+        {
+          "id": "93100cdd-24bd-79e3-85c2-699c8a49dedb",
+          "comment": "Količina u korpi",
+          "command": "assertValue",
+          "target": "css=[data-test=\"product-quantity\"]",
+          "targets": [],
+          "value": "1"
+        },
+        {
+          "id": "395d351e-dad7-0e82-e695-c5a1fb711cbe",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"proceed-1\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "37c036ad-d73b-cdc2-9c82-3a3426d9d22e",
+          "comment": "Podaci korisnika su učitani",
+          "command": "waitForElementPresent",
+          "target": "xpath=//p[contains(.,\"Hello Jane\")]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "381db183-2a54-753a-a83b-42315bd4c041",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=[data-test=\"proceed-2\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "35a03831-755f-45d9-1db8-4bc94a921ce3",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"proceed-2\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a2b7ffa5-dced-e8dc-5dc9-455072aba0d3",
+          "comment": "Otvoren je korak Address",
+          "command": "waitForElementVisible",
+          "target": "css=[data-test=\"address\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "688a5b3c-3bcb-a868-d622-953a11cb7563",
+          "comment": "Unos: Testna 1",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('[data-test=\"address\"]'); e.dispatchEvent(new Event('focus')); e.value = 'Testna 1'; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "98e0d6ae-dd13-2bd3-51c9-6c9b6202d327",
+          "comment": "Unos: Sarajevo",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('[data-test=\"city\"]'); e.dispatchEvent(new Event('focus')); e.value = 'Sarajevo'; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "54f654f1-e624-966e-944d-31dd25574caf",
+          "comment": "Unos: FBiH",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('[data-test=\"state\"]'); e.dispatchEvent(new Event('focus')); e.value = 'FBiH'; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "28182726-3294-6b57-1c0f-d3511b31da65",
+          "comment": "Unos: Bosnia and Herzegovina",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('[data-test=\"country\"]'); e.dispatchEvent(new Event('focus')); e.value = 'Bosnia and Herzegovina'; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "85ada921-8833-6699-4a20-41f9753db5bb",
+          "comment": "Unos: 71000",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('[data-test=\"postcode\"]'); e.dispatchEvent(new Event('focus')); e.value = '71000'; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "7aee3964-d236-7202-05a8-af42864feac9",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"proceed-3\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c9cb80e5-63f9-e9ef-1694-83f4c0e83c0e",
+          "comment": "Otvoren je korak Payment",
+          "command": "waitForElementVisible",
+          "target": "css=[data-test=\"payment-method\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "c059e35b-2d18-c65e-53ec-9dd8004b4c20",
+          "comment": "",
+          "command": "select",
+          "target": "css=[data-test=\"payment-method\"]",
+          "targets": [],
+          "value": "label=Cash on Delivery"
+        },
+        {
+          "id": "cedfab23-618c-53bd-43e5-30e702b0aaa5",
+          "comment": "Unos: Test Korisnik",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('[data-test=\"account-name\"]'); e.dispatchEvent(new Event('focus')); e.value = 'Test Korisnik'; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "502225ee-7602-6381-6d8f-b531449cd7c8",
+          "comment": "Unos: 123456",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('[data-test=\"account-number\"]'); e.dispatchEvent(new Event('focus')); e.value = '123456'; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "011c4334-c201-671f-c841-add6401808c2",
+          "comment": "Jednom kliknuti Confirm",
+          "command": "click",
+          "target": "css=[data-test=\"finish\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "64642a91-e14e-0aad-4f9a-0300af4f7899",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=.alert-success, #order-confirmation",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "d3d23382-4c9f-ce73-5613-746b64fbd9b2",
+          "comment": "",
+          "command": "pause",
+          "target": "2000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3404cb9a-4152-48c7-7bb8-b173028c33fd",
+          "comment": "Prikazana je poruka Thanks for your order! s brojem fakture",
+          "command": "assertElementPresent",
+          "target": "id=order-confirmation",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e551f46c-837b-6f98-6004-5d5b31ffd83b",
+          "comment": "Tekst poruke",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[@id=\"order-confirmation\"][contains(.,\"Thanks for your order!\")]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "d656dcee-4bdb-bd39-d3ab-1d606513134a",
+      "name": "TC-31 Gost ne može dodati proizvod u favorite",
+      "commands": [
+        {
+          "id": "9b799806-22ab-ce89-96ed-39e2c2a37cd9",
+          "comment": "Pomoćna stranica, da se obriše sesija prethodnog testa",
+          "command": "open",
+          "target": "/?test=TC-31#/rentals",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6d4b6e50-6986-3d7f-f0e0-980c4eef3cd4",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "528a0645-e02c-a59b-3516-b7e0bf42b4b0",
+          "comment": "Sačekati da se pomoćna stranica učita",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "c2eb8558-04a3-c1ca-8f39-9c44eac5d51b",
+          "comment": "Preduslov: korisnik nije prijavljen, korpa je prazna",
+          "command": "executeScript",
+          "target": "window.localStorage.clear(); window.sessionStorage.clear(); return 'ok';",
+          "targets": [],
+          "value": "cisto"
+        },
+        {
+          "id": "2089463a-c03a-a03b-a471-cb3098d264ce",
+          "comment": "Početna stranica testa, učitava se ispočetka",
+          "command": "open",
+          "target": "/?test=TC-31#/product/1",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "35363e6d-d05f-b38e-49de-0f48512a5eda",
+          "comment": "",
+          "command": "waitForElementNotPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "0bdd54d4-30c7-1e87-25a7-a78b932687ba",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"add-to-cart\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "425210a7-cf4f-d7e2-efb9-722444b5734d",
+          "comment": "Prikazana je stranica proizvoda Combination Pliers",
+          "command": "assertText",
+          "target": "css=[data-test=\"product-name\"]",
+          "targets": [],
+          "value": "Combination Pliers"
+        },
+        {
+          "id": "b567245a-53fa-3f6b-0c68-907ea7cb0462",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"add-to-favorites\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3651ef5d-8d35-1767-1e49-1afe1c29f961",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=ngb-toast",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "6d0cfd9d-d05e-9c58-b2f6-5f166a103009",
+          "comment": "Prikazana je poruka da gost nema pravo",
+          "command": "assertText",
+          "target": "css=ngb-toast .toast-body",
+          "targets": [],
+          "value": "Unauthorized, can not add product to your favorite list."
+        }
+      ]
+    },
+    {
+      "id": "77820319-51a7-c1e7-df2c-1e2360029c6a",
+      "name": "TC-32 Prijavljeni korisnik dodaje proizvod u favorite",
+      "commands": [
+        {
+          "id": "36d30a5a-46c4-a264-aeb2-9027f75ae45e",
+          "comment": "Pomoćna stranica, da se obriše sesija prethodnog testa",
+          "command": "open",
+          "target": "/?test=TC-32#/rentals",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2bdf758e-3c8e-08a3-952d-3732381c0ac5",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "534a0bc6-5a3b-2cbe-9b02-fb4db6b7cc80",
+          "comment": "Sačekati da se pomoćna stranica učita",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "a27598dd-5e3a-94e1-add3-3c01a29c31b6",
+          "comment": "Preduslov: korisnik nije prijavljen, korpa je prazna",
+          "command": "executeScript",
+          "target": "window.localStorage.clear(); window.sessionStorage.clear(); return 'ok';",
+          "targets": [],
+          "value": "cisto"
+        },
+        {
+          "id": "497445db-7a9a-39c6-693c-5889513dd4a3",
+          "comment": "Početna stranica testa, učitava se ispočetka",
+          "command": "open",
+          "target": "/?test=TC-32#/auth/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0349ab6b-5bf6-7485-1b09-40cc9440030e",
+          "comment": "",
+          "command": "waitForElementNotPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "5a66b71a-6d73-0397-8062-6b11c004011c",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"login-submit\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "d9cfbf69-cf0f-70fe-1f78-fefde2c586d6",
+          "comment": "Unos: customer@practicesoftwaretesting.com",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('[data-test=\"email\"]'); e.dispatchEvent(new Event('focus')); e.value = 'customer@practicesoftwaretesting.com'; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "126121ef-ee83-ca14-025c-ba3263ea082e",
+          "comment": "Unos: welcome01",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('input[data-test=\"password\"]'); e.dispatchEvent(new Event('focus')); e.value = 'welcome01'; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "cab55d7c-df5d-656f-76c4-630cecce2f4b",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"login-submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2e0eca6d-cc16-b775-82e4-42bdaf7abd60",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[text()=\"My account\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "fedce0c9-3753-4e48-4fb6-98183ac2a9cf",
+          "comment": "Preduslov: proizvod nije u favoritima",
+          "command": "open",
+          "target": "/#/account/favorites",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5aea2f14-b59d-7dbf-0c2f-7e156c1712fb",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[text()=\"Favorites\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "9544306f-9ec0-e34e-8b35-8c1857acd2c0",
+          "comment": "",
+          "command": "pause",
+          "target": "2000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4e058cfd-d42f-f397-c465-60760866833b",
+          "comment": "Ako je proizvod ostao u favoritima, ukloniti ga",
+          "command": "executeScript",
+          "target": "var b = document.querySelector('[data-test=\"favorite-1\"] [data-test=\"delete\"]'); if (b) { b.click(); } return 'ok';",
+          "targets": [],
+          "value": "preduslov"
+        },
+        {
+          "id": "49e62490-ebf6-e967-47ee-7df89f68b6c8",
+          "comment": "",
+          "command": "pause",
+          "target": "1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "801cc642-5c4b-c72f-e20d-b75ed8fc7d96",
+          "comment": "",
+          "command": "open",
+          "target": "/#/product/1",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "63fad500-7d78-db99-9183-b5122447e3a5",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"add-to-cart\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "8f6405de-17ad-1aeb-2d6e-3411a433cbb5",
+          "comment": "Prikazana je stranica proizvoda Combination Pliers",
+          "command": "assertText",
+          "target": "css=[data-test=\"product-name\"]",
+          "targets": [],
+          "value": "Combination Pliers"
+        },
+        {
+          "id": "5c94806c-7b4b-13b9-ac89-84eac192b720",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"add-to-favorites\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3a567629-9470-bd96-151d-a5688ccd0114",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=ngb-toast",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "0afdf16d-feb8-6a2e-a73b-2c1580f4081a",
+          "comment": "Prikazana je poruka o uspjehu",
+          "command": "verifyText",
+          "target": "css=ngb-toast .toast-body",
+          "targets": [],
+          "value": "Product added to your favorites list."
+        },
+        {
+          "id": "fa9fac1a-4a9c-4cab-2d13-5e44f56469e3",
+          "comment": "Poruka prekriva meni, sačekati da nestane",
+          "command": "waitForElementNotPresent",
+          "target": "css=ngb-toast",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "e76a982c-e542-0f14-4e59-7d4f10003b04",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"nav-user-menu\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ce130958-6644-3b26-0927-a4a3ee78286d",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"nav-my-favorites\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d6b59b07-7c82-608e-a742-b930981be392",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"favorite-1\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "5fc24e74-365e-9a1e-657b-c690f3a7e2a8",
+          "comment": "Proizvod je na listi favorita",
+          "command": "assertText",
+          "target": "css=[data-test=\"favorite-1\"] [data-test=\"product-name\"]",
+          "targets": [],
+          "value": "Combination Pliers"
+        }
+      ]
+    },
+    {
+      "id": "98636f7f-a5dd-e275-7d6d-a3b61099e14f",
+      "name": "TC-33 Profil prikazuje ispravno ime i prezime",
+      "commands": [
+        {
+          "id": "d4aeac62-2a91-2c09-de96-8d63271f64c4",
+          "comment": "Pomoćna stranica, da se obriše sesija prethodnog testa",
+          "command": "open",
+          "target": "/?test=TC-33#/rentals",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "bf695790-0995-db48-9bc1-a71e60d4fb46",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4310750e-0a84-2429-378a-5f95a7b1e969",
+          "comment": "Sačekati da se pomoćna stranica učita",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "e72aa6fb-51fb-c117-e2d3-a3c259a77f70",
+          "comment": "Preduslov: korisnik nije prijavljen, korpa je prazna",
+          "command": "executeScript",
+          "target": "window.localStorage.clear(); window.sessionStorage.clear(); return 'ok';",
+          "targets": [],
+          "value": "cisto"
+        },
+        {
+          "id": "4f44b20f-e869-fe46-b74e-e4c4c35f6781",
+          "comment": "Početna stranica testa, učitava se ispočetka",
+          "command": "open",
+          "target": "/?test=TC-33#/auth/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b4f038ce-2938-ba6c-60fd-4881d5a966d7",
+          "comment": "",
+          "command": "waitForElementNotPresent",
+          "target": "xpath=//h1[text()=\"Rentals\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "c1db3f64-2682-345d-d974-c2540afec3b9",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"login-submit\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "89224dba-6189-6733-32cf-b0219d964f46",
+          "comment": "Unos: customer@practicesoftwaretesting.com",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('[data-test=\"email\"]'); e.dispatchEvent(new Event('focus')); e.value = 'customer@practicesoftwaretesting.com'; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "9eac761f-0a48-20e5-575b-01703faf16ab",
+          "comment": "Unos: welcome01",
+          "command": "executeScript",
+          "target": "var e = document.querySelector('input[data-test=\"password\"]'); e.dispatchEvent(new Event('focus')); e.value = 'welcome01'; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok';",
+          "targets": [],
+          "value": "unos"
+        },
+        {
+          "id": "bef0dea6-11ff-1202-83bb-258d7cd8b142",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"login-submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "61cbbe58-b4ac-5c9b-5e3f-80ddf0c788dc",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[text()=\"My account\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "cccae460-46cb-8e05-a015-954717971c5b",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"nav-user-menu\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "b92d0f55-7cd3-0069-c03f-b02ff9293cb6",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"nav-user-menu\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c7ea04fb-81b7-dc3d-3f73-fda87128697d",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test=\"nav-my-profile\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0086613f-5c4c-eb85-98db-abfba5d5eecf",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test=\"first-name\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "9e70f62a-5a58-79ec-7645-9c40032eeb1a",
+          "comment": "Sačekati da se podaci učitaju",
+          "command": "pause",
+          "target": "2000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1f48f6e9-167f-ad2f-5e36-7c78cac547d8",
+          "comment": "Polje First Name",
+          "command": "verifyValue",
+          "target": "css=[data-test=\"first-name\"]",
+          "targets": [],
+          "value": "Jane"
+        },
+        {
+          "id": "8f237f92-1585-ba9c-b6ee-a97859db8800",
+          "comment": "Polje Last Name",
+          "command": "verifyValue",
+          "target": "css=[data-test=\"last-name\"]",
+          "targets": [],
+          "value": "Doe"
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "a0f1490a-20d0-211c-997b-44bc357e1972",
+      "name": "Projekat 3 - svi testovi",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "3d2f0dda-b43c-bb16-ee06-56ff0cbff478",
+        "9f43553e-bc18-5ed5-bece-439df7863edf",
+        "bfb569fa-9a38-d587-69fe-f12a73284e9b",
+        "dfd628b1-ac8f-ff42-72d1-db51fd076413",
+        "dcbbd45a-6435-3c65-22fc-ce2c0f4abaa4",
+        "d43abf12-a82e-2c88-ddb0-431afbc2c28c",
+        "14020c6a-386d-8f89-d4c2-d01087ea4942",
+        "45de8f7d-b3e5-fd9f-e089-b966c76cfc51",
+        "6b0eeb4f-a98e-2b4a-812f-a66fec8fdb9b",
+        "56638def-91e6-86a7-7271-4e64ad641fa6",
+        "a12c5707-106b-bb5f-787f-35df3141e09d",
+        "8cd4f473-c68a-1cbc-6afb-946ce81cafd7",
+        "9779ca07-a6de-fc5d-5fd7-6824f8ecfa65",
+        "5e47772b-6a57-9b4e-59ff-bc080c366b2b",
+        "df23a5c3-cac5-3672-fbd0-ec39c14ff30e",
+        "be739e02-3973-a438-6e3a-8033b98cac4a",
+        "a8eef38f-ecd2-df7e-ce4f-d66544f87430",
+        "bbb53d3a-581f-af2c-6550-db080da2a11b",
+        "498e421a-d685-508c-a2b3-1b8199abb875",
+        "faa5a553-46ac-6328-dc8e-1d8223a655b1",
+        "c3a010a1-797a-c61e-5a7b-14d839b0062f",
+        "cf726059-54ce-99f7-0d3b-fb7f86919cfe",
+        "1915d3f4-90f2-fb76-abf5-bf7cb5e5e977",
+        "109628a6-972f-8faa-2081-43246d0d384e",
+        "68e3562d-79fe-6ea0-e5f0-b304af0677bb",
+        "0d914af8-7944-4700-dcc1-733cefdd46bb",
+        "bb425337-1629-cd73-31f2-a82fda0c0472",
+        "c2b6576d-d80c-7273-e1b0-eff25a77dc3f",
+        "6e7c4be2-0c69-027a-5cc1-17bcf86b65c7",
+        "1f2f2208-162c-95d6-c1f6-859d687aac19",
+        "d656dcee-4bdb-bd39-d3ab-1d606513134a",
+        "77820319-51a7-c1e7-df2c-1e2360029c6a",
+        "98636f7f-a5dd-e275-7d6d-a3b61099e14f"
+      ]
+    }
+  ],
+  "urls": [
+    "https://with-bugs.practicesoftwaretesting.com/"
+  ],
+  "plugins": []
+}

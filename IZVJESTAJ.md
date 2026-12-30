@@ -137,16 +137,48 @@ Bugovi su prijavljeni iz neuspjelih rezultata test runa u Testinyju kao GitHub i
 
 ### 2.1. Selenium IDE
 
-* **Putanja do .side fajla:** `[npr. /selenium-ide/projekat.side]`
-
+* **Putanja do .side fajla:** `/selenium-ide/projekat3.side`
+ 
 | Testiny ID | Naziv testa u Selenium IDE | Rezultat izvršavanja |
 | :---: | :--- | :---: |
-| `[TC-1]` | `[TC-1 Prijava validnim podacima]` | `[Passed/Failed]` |
-| `[...]` | `[...]` | `[...]` |
-
+| TC-1 | TC-1 Link Home vodi na početnu stranicu | Failed |
+| TC-2 | TC-2 Kategorija Hand Tools prikazuje proizvode | Passed |
+| TC-3 | TC-3 Kategorija Chainsaws otvara stranicu kategorije | Failed |
+| TC-4 | TC-4 Pretraga po postojećem nazivu | Passed |
+| TC-5 | TC-5 Pretraga po nepostojećem nazivu | Passed |
+| TC-6 | TC-6 Minimalna dužina pojma za pretragu (2 i 3 znaka) | Passed |
+| TC-7 | TC-7 Sortiranje po nazivu od A do Z | Failed |
+| TC-8 | TC-8 Filtriranje po kategoriji Hammer | Passed |
+| TC-9 | TC-9 Filtriranje po maksimalnoj cijeni | Failed |
+| TC-10 | TC-10 Prikaz detalja proizvoda | Passed |
+| TC-11 | TC-11 Dugme plus povećava količinu | Failed |
+| TC-12 | TC-12 Granične vrijednosti količine (0, 1, 99, 100) | Passed |
+| TC-13 | TC-13 Proizvod kojeg nema na stanju ne može u korpu | Passed |
+| TC-14 | TC-14 Dodavanje proizvoda u korpu prikazuje poruku o uspjehu | Failed |
+| TC-15 | TC-15 Ukupan iznos stavke u korpi | Failed |
+| TC-16 | TC-16 Promjena količine u korpi mijenja ukupan iznos | Passed |
+| TC-17 | TC-17 Uklanjanje proizvoda iz korpe | Failed |
+| TC-18 | TC-18 Registracija s ispravnim podacima | Passed |
+| TC-19 | TC-19 Registracija s praznim obaveznim poljima | Passed |
+| TC-20 | TC-20 Minimalna dužina lozinke (9 i 10 znakova) | Failed |
+| TC-21 | TC-21 Prijava s ispravnim podacima | Passed |
+| TC-22 | TC-22 Prijava s neregistrovanim e-mailom | Passed |
+| TC-23 | TC-23 Prijava s praznim poljima | Failed |
+| TC-24 | TC-24 Odjava korisnika | Passed |
+| TC-25 | TC-25 Zahtjev za novu lozinku bez e-maila | Failed |
+| TC-26 | TC-26 Slanje ispravne kontakt poruke | Passed |
+| TC-27 | TC-27 Slanje prazne kontakt forme | Passed |
+| TC-28 | TC-28 Minimalna dužina kontakt poruke (49 i 50 znakova) | Passed |
+| TC-29 | TC-29 Gost na checkoutu mora unijeti podatke za prijavu | Passed |
+| TC-30 | TC-30 Uspješna narudžba prijavljenog korisnika | Failed |
+| TC-31 | TC-31 Gost ne može dodati proizvod u favorite | Passed |
+| TC-32 | TC-32 Prijavljeni korisnik dodaje proizvod u favorite | Failed |
+| TC-33 | TC-33 Profil prikazuje ispravno ime i prezime | Failed |
+ 
 **Screenshot izvršavanja test suitea:**
-  `(slika)`
-
+ 
+![Izvršavanje test suitea u Selenium IDE](dodatak_izvjestaju/selenium-ide-suite.png)
+ 
 ### 2.2. NUnit Selenium
 
 * **Putanja do NUnit projekta:** `[npr. /nunit/ProjekatIII.Tests]`
